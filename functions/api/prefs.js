@@ -1,7 +1,13 @@
 // Préférences d'un lecteur, stockées dans le KV « PREFS » (binding à créer dans Cloudflare Pages).
-// shortcut: pas d'authentification (app familiale, id aléatoire gardé sur le téléphone) ; ajouter un code d'accès si l'app devient publique.
 import catalog from '../../categories.json';
-import { norm, recoveryCode } from '../../lib/readers.js';
+import { norm } from '../../lib/readers.js';
+
+const PIN = /^\d{4}$/;
+const pub = (id, v) => ({ id, name: v.name, cats: v.cats, gold: v.gold, hasPin: !!v.pin });
+async function hashPin(id, pin) { // salé par l'identifiant : le même code ne donne pas la même empreinte d'un profil à l'autre
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + ':' + pin));
+  return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
 
 const VALID = new Set(catalog.groups.flatMap(g => g.cats.map(c => c.id)));
 const ID = /^[a-z0-9-]{8,64}$/;
@@ -12,7 +18,7 @@ export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get('id') || '';
   if (!ID.test(id)) return json({ error: 'id invalide' }, 400);
   const v = await env.PREFS.get('u:' + id, 'json');
-  return v ? json(v) : json({ error: 'inconnu' }, 404);
+  return v ? json(pub(id, v)) : json({ error: 'inconnu' }, 404);
 }
 
 export async function onRequestPost({ request, env }) {
@@ -26,12 +32,13 @@ export async function onRequestPost({ request, env }) {
     return json({ error: `choisis entre ${catalog.min} et ${catalog.max} catégories` }, 400);
   if (!cats.includes(b.gold)) return json({ error: "la catégorie d'or doit faire partie de tes choix" }, 400);
 
-  // Un pseudo = une personne. Pris par un autre appareil : il faut son code de récupération pour le reprendre.
+  // Un pseudo = une personne, protégée par un code à 4 chiffres (pour la retrouver sur un autre téléphone).
   const nk = 'n:' + norm(name), owner = await env.PREFS.get(nk);
-  if (owner && owner !== b.id) {
-    if (String(b.claim || '').trim().toUpperCase() !== recoveryCode(owner)) return json({ error: 'pseudo déjà pris', taken: true }, 409);
-    await env.PREFS.delete('u:' + owner); // le profil passe sur ce nouvel appareil
-  }
+  if (owner && owner !== b.id) return json({ error: 'pseudo déjà pris', taken: true }, 409);
+  const mine = await env.PREFS.get('u:' + b.id, 'json');
+  const pin = String(b.pin || '');
+  if (pin && !PIN.test(pin)) return json({ error: 'le code doit faire 4 chiffres' }, 400);
+  if (!pin && !mine?.pin) return json({ error: 'choisis un code à 4 chiffres', needPin: true }, 400);
   if (!owner) { // anciennes inscriptions en double sous ce pseudo (avant l'index) : on les fusionne dans celle-ci
     let cursor;
     do {
@@ -44,12 +51,30 @@ export async function onRequestPost({ request, env }) {
       cursor = page.list_complete ? null : page.cursor;
     } while (cursor);
   }
-  const prev = await env.PREFS.get('u:' + b.id, 'json'); // changement de pseudo : libérer l'ancien
+  const prev = mine; // changement de pseudo : libérer l'ancien
   if (prev && norm(prev.name) !== norm(name) && await env.PREFS.get('n:' + norm(prev.name)) === b.id) await env.PREFS.delete('n:' + norm(prev.name));
-  const rec = { name, cats, gold: b.gold, updated: new Date().toISOString() };
+  const rec = { name, cats, gold: b.gold, pin: pin ? await hashPin(b.id, pin) : mine.pin, updated: new Date().toISOString() };
   await env.PREFS.put('u:' + b.id, JSON.stringify(rec));
   await env.PREFS.put(nk, b.id);
-  return json(rec);
+  return json(pub(b.id, rec));
+}
+
+// Connexion depuis un autre téléphone : pseudo + code → on renvoie l'identifiant et les choix du profil.
+// 5 essais ratés par pseudo bloquent 15 minutes (un code à 4 chiffres se devine sinon en 10 000 essais).
+export async function onRequestPut({ request, env }) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'JSON invalide' }, 400); }
+  const n = norm(b.name), pin = String(b.pin || '');
+  if (!n || !PIN.test(pin)) return json({ error: 'pseudo ou code invalide' }, 400);
+  const tk = 't:' + n, tries = +(await env.PREFS.get(tk) || 0);
+  if (tries >= 5) return json({ error: 'trop d’essais, réessaie dans 15 minutes' }, 429);
+  const id = await env.PREFS.get('n:' + n), v = id && await env.PREFS.get('u:' + id, 'json');
+  if (!v?.pin || v.pin !== await hashPin(id, pin)) {
+    await env.PREFS.put(tk, String(tries + 1), { expirationTtl: 900 });
+    return json({ error: v && !v.pin ? "ce profil n'a pas encore de code : choisis-en un sur ton premier téléphone" : 'pseudo ou code incorrect' }, 401);
+  }
+  await env.PREFS.delete(tk);
+  return json(pub(id, v));
 }
 
 // Suppression de ses propres données (bouton « Supprimer mes données »).

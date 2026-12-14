@@ -256,8 +256,9 @@ function updatePicker() {
   g.innerHTML = n ? '<option value="">Choisis-la ici</option>' + chosen.map(c => `<option value="${c}">${esc(THEMES[c])}</option>`).join('')
     : '<option value="">Coche tes catégories ↓</option>';
   g.value = chosen.includes(keep) ? keep : '';
-  const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim() && g.value;
-  $('#pkCount').textContent = n < CATALOG.min ? `${n}/${CATALOG.max} · encore ${CATALOG.min - n}` : !g.value ? "Choisis ta catégorie d'or en haut" : `${n}/${CATALOG.max} catégories`;
+  const pinOk = /^\d{4}$/.test($('#pkPin').value) || (prefs?.hasPin && !$('#pkPin').value);
+  const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim() && g.value && pinOk;
+  $('#pkCount').textContent = !pinOk && n >= CATALOG.min && g.value ? 'Choisis ton code à 4 chiffres en haut' : n < CATALOG.min ? `${n}/${CATALOG.max} · encore ${CATALOG.min - n}` : !g.value ? "Choisis ta catégorie d'or en haut" : `${n}/${CATALOG.max} catégories`;
   $('#pkSave').disabled = !ok;
   for (const b of document.querySelectorAll('#pkGroups [aria-pressed=false]')) b.disabled = n >= CATALOG.max;
 }
@@ -265,6 +266,7 @@ async function syncPrefs() {
   try {
     const r = await fetch('api/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(prefs) });
     prefs.synced = r.ok;
+    if (r.status === 400 && (await r.json()).needPin) askPin(); // ancien profil sans code
   } catch { prefs.synced = false; } // hors ligne : on réessaie au prochain lancement
   savePrefs();
 }
@@ -273,24 +275,42 @@ $('#pkGroups').addEventListener('click', e => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); updatePicker();
 });
 $('#pkName').addEventListener('input', updatePicker);
+$('#pkPin').addEventListener('input', () => { $('#pkPin').value = $('#pkPin').value.replace(/\D/g, ''); updatePicker(); });
+const pkMsg = t => { $('#pkMsg').textContent = t; $('#pkMsg').hidden = !t; if (t) $('#pkMsg').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+function openPicker(msg = '') {
+  renderPicker(); $('#pkDelete').hidden = !prefs; $('#pkPin').value = '';
+  $('#pkPin').placeholder = prefs?.hasPin ? '•••• (inchangé)' : '••••';
+  $('#pkLogin').hidden = !!prefs?.hasPin; pkMsg(msg); updatePicker();
+  if (!$('#picker').open) $('#picker').showModal();
+}
+const askPin = () => openPicker('Nouveau : choisis un code à 4 chiffres. Avec ton pseudo, il te permet de retrouver ton profil sur un autre téléphone.');
+$('#pkLogin').onclick = async () => {
+  const name = $('#pkName').value.trim(), pin = $('#pkPin').value;
+  if (!name || !/^\d{4}$/.test(pin)) return pkMsg('Tape ton pseudo et ton code à 4 chiffres, puis appuie ici.');
+  let r;
+  try { r = await fetch('api/prefs', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, pin }) }); }
+  catch { return pkMsg('Pas de connexion. Réessaie.'); }
+  const v = await r.json();
+  if (!r.ok) return pkMsg(v.error);
+  const firstTime = !prefs;
+  prefs = { ...v, synced: true }; savePrefs();
+  $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
+  if (firstTime) setTimeout(() => info('Une notif chaque matin ?', 'Reçois « Tes news du jour sont prêtes » vers 6h30, dès que ton édition est publiée. Tu pourras les couper quand tu veux.', true), 500);
+};
 $('#pkGold').addEventListener('change', updatePicker);
 $('#pkSave').onclick = async () => {
   const cats = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
   const firstTime = !prefs;
   const next = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
-  const claim = $('#pkCode').value.trim();
+  const pin = $('#pkPin').value;
   $('#pkSave').disabled = true;
-  let r = null;
-  try { r = await fetch('api/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...next, claim }) }); } catch {}
+  let r = null, v = {};
+  try { r = await fetch('api/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...next, pin }) }); v = await r.json(); } catch {}
   $('#pkSave').disabled = false;
-  if (r?.status === 409) { // pseudo déjà pris par quelqu'un d'autre (ou par toi sur un autre appareil)
-    $('#pkClaimText').textContent = claim ? 'Code incorrect. Vérifie-le dans les réglages de ton autre appareil, ou choisis un autre pseudo.'
-      : "Ce pseudo est déjà pris. Si c'est toi sur un autre appareil, entre ton code de récupération (il est dans les réglages de cet appareil). Sinon, choisis un autre pseudo.";
-    $('#pkClaim').hidden = false; $('#pkName').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return;
-  }
-  $('#pkClaim').hidden = true; $('#pkCode').value = '';
-  prefs = { ...next, synced: !!r?.ok }; // hors ligne : réessayé au prochain lancement
+  if (r?.status === 409) return pkMsg("Ce pseudo est déjà pris. Si c'est toi (sur un autre téléphone), tape ton code et appuie sur « Me connecter » ci-dessous. Sinon, choisis un autre pseudo.");
+  if (r && !r.ok) return pkMsg(v.error || 'Erreur, réessaie.');
+  if (!r && firstTime) return pkMsg('Pas de connexion : il en faut une pour créer ton profil.');
+  prefs = { ...next, hasPin: v.hasPin ?? prefs?.hasPin, synced: !!r?.ok }; // hors ligne : réessayé au prochain lancement
   savePrefs();
   $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
   if (firstTime) setTimeout(() => info('Une notif chaque matin ?', 'Reçois « Tes news du jour sont prêtes » vers 6h30, dès que ton édition est publiée. Tu pourras les couper quand tu veux.', true), 500);
@@ -299,12 +319,7 @@ $('#pkSave').onclick = async () => {
 $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
-$('#prefsBtn').onclick = () => {
-  renderPicker(); $('#pkDelete').hidden = !prefs; $('#pkClaim').hidden = true;
-  $('#pkMyCode').hidden = !prefs;
-  if (prefs) $('#pkMyCode').innerHTML = `Ton code pour retrouver ton profil sur un autre téléphone : <b>${prefs.id.replace(/-/g, '').slice(-6).toUpperCase()}</b>`;
-  $('#picker').showModal();
-};
+$('#prefsBtn').onclick = () => openPicker();
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
@@ -329,7 +344,8 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
   getJSON('api/readers').then(r => { READERS = r; paintCounts(); if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
-  if (!prefs) setTimeout(() => { renderPicker(); $('#picker').showModal(); }, SPLASH_MS); // après l'écran d'accueil
+  if (!prefs) setTimeout(() => openPicker(), SPLASH_MS); // après l'écran d'accueil
+  else if (!prefs.hasPin) setTimeout(() => syncPrefs().then(() => { if (!prefs.hasPin && !$('#picker').open) askPin(); }), SPLASH_MS);
   else if (!prefs.synced) syncPrefs();
   try {
     editions = (await getJSON('data/index.json')).editions;
