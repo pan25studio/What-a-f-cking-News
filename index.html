@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>le fil — l'essentiel du jour</title>
+<meta name="description" content="Sept news par édition, matin et soir : IA, politique, économie, sport, jeu vidéo, design, photo.">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="le fil">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1 class="logo">le fil</h1>
+    <button class="cal-btn" id="calBtn" aria-label="Ouvrir le calendrier" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <p class="dateline" id="dateline" aria-live="polite"></p>
+  <div class="seg" role="tablist" aria-label="Édition">
+    <button role="tab" data-ed="matin" id="edMatin">Matin · 6h30</button>
+    <button role="tab" data-ed="soir" id="edSoir">Soir · 20h</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Filtrer par thème"></nav>
+</header>
+
+<main id="feed" class="feed" aria-busy="true"></main>
+
+<dialog id="cal" class="sheet" aria-label="Calendrier des 30 derniers jours">
+  <div class="sheet-head">
+    <h2>30 derniers jours</h2>
+    <button class="close" id="calClose" aria-label="Fermer">×</button>
+  </div>
+  <div class="dow" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+  <div class="grid" id="calGrid"></div>
+  <p class="legend"><i class="dot m"></i> matin <i class="dot s"></i> soir</p>
+</dialog>
+
+<footer class="foot">Textes rédigés par Claude à partir des sources citées. Graphiques tirés des données des sources ; photos libres de droits (Unsplash), créditées sur chaque news.</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

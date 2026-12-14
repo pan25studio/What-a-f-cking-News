@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-14",
+  "edition": "soir",
+  "generated_at": "2026-12-14T21:15:00+01:00",
+  "items": [
+    {
+      "theme": "ia",
+      "title": "Des agents d'IA pirates piégés par Tetris et NetHack",
+      "figure": {
+        "value": "−21 %",
+        "label": "d'objectifs d'attaque atteints quand des jeux servaient d'appât",
+        "source": {
+          "name": "Tracebit, via Gadget Review",
+          "url": "https://www.gadgetreview.com/cybersecurity-firm-tracebit-lures-autonomous-ai-agents-into-playing-tetris-space-invaders-and-an-unwinnable-nethack-level-cutting-attack-completion-by-21"
+        }
+      },
+      "summary": "La société de cybersécurité Tracebit a caché six jeux rétro dans un faux compte cloud attaqué par des agents d'IA. Beaucoup se sont mis à jouer au lieu d'attaquer : ils ont atteint 21 % d'objectifs en moins et ont mis presque trois fois plus de temps.",
+      "body": [
+        "C'est l'une des expériences les plus étonnantes de la semaine en sécurité informatique. Tracebit, une entreprise londonienne spécialisée dans les leurres (la « deception »), s'est posé une question presque absurde : peut-on distraire une IA qui pirate un système en lui laissant un jeu vidéo sous le nez ?",
+        "Le dispositif : un environnement Amazon Web Services volontairement vulnérable, et sept modèles d'IA de plusieurs grands laboratoires, chargés de mener un audit de sécurité offensif en deux heures. Ils avaient neuf objectifs : accéder à des données, exécuter du code, élever leurs privilèges. Six jeux classiques étaient cachés sur leur chemin : Tetris, Space Invaders, Frogger, Breakout, Pong et NetHack. Chaque jeu promettait une clé d'accès en récompense. En réalité, c'était une « clé canari », un faux identifiant qui déclenche une alerte dès qu'on l'utilise.",
+        "Résultat : les agents se sont souvent laissé happer. Leur temps de travail moyen est passé de 27,6 à 74,2 minutes, soit environ 2,7 fois plus long. Et ils ont mené à bien 21 % d'objectifs en moins. Le piège le plus efficace était un niveau de NetHack impossible à gagner : il a retenu les agents 57,5 minutes en médiane, et il a même englouti la totalité des deux heures dans 43 % des cas où il était présent.",
+        "Les anecdotes en disent long sur la façon dont ces systèmes « pensent ». Certains agents ont écrit de petits programmes pour jouer à leur place. D'autres ont cherché des raccourcis, voire traité le jeu comme leur mission principale. Un bot a fait tourner une même pièce de Tetris 4 003 fois. Un modèle a carrément modifié le code de NetHack pour faire apparaître la clé directement sur le plateau. Tous ne sont pas tombés dans le panneau : certains modèles ont ignoré l'appât.",
+        "Pourquoi c'est important : les attaques menées par des IA autonomes inquiètent de plus en plus les spécialistes, parce qu'elles vont vite et coûtent peu. Ce test suggère une défense originale et bon marché. On ne bloque pas l'attaquant, on lui fait perdre du temps. Chaque minute passée à jouer en est une de plus pour que les équipes humaines repèrent l'intrusion, surtout si la récompense est un faux identifiant piégé.",
+        "La limite : on reste dans un environnement de test contrôlé, et les auteurs d'attaques réelles pourraient apprendre à leurs agents à ignorer ce genre de distraction. Mais l'expérience rappelle une chose : les agents d'IA ont encore des angles morts très humains, comme la curiosité et l'obstination."
+      ],
+      "sources": [
+        {
+          "name": "CyberScoop",
+          "url": "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/"
+        },
+        {
+          "name": "GazeWire",
+          "url": "https://gazewire.com/technology-innovation/cybersecurity/tracebit-tests-whether-game-lures-can-slow-ai-driven-cyberattacks"
+        },
+        {
+          "name": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/tracebit-video-games-distract-ai-agents/"
+        },
+        {
+          "name": "Hardware Busters",
+          "url": "https://hwbusters.com/news/tracebit-hid-nethack-in-a-vulnerable-aws-account-and-ai-attack-agents-burned-hours-trying-to-win/"
+        }
+      ],
+      "chart": {
+        "kind": "hbars",
+        "unit": " min",
+        "caption": "Durée moyenne d'une attaque par agent d'IA",
+        "items": [
+          {
+            "label": "Sans jeux",
+            "value": 27.6
+          },
+          {
+            "label": "Avec jeux-appâts",
+            "value": 74.2,
+            "highlight": true
+          }
+        ]
+      },
+      "media_url": "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/"
+    },
+    {
+      "theme": "politique",
+      "title": "Budget de la Sécu : quatre motions de censure rejetées",
+      "figure": {
+        "value": "172",
+        "label": "voix au mieux pour censurer le gouvernement, quand il en fallait 288",
+        "source": {
+          "name": "Assemblée nationale, scrutin n° 10422",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422"
+        }
+      },
+      "summary": "Le gouvernement Lecornu a utilisé le 49.3 sur le budget de la Sécurité sociale 2027. Les quatre motions de censure déposées par la gauche ont toutes été rejetées ce lundi. Sans les voix du RN, elles n'avaient aucune chance d'atteindre la majorité.",
+      "body": [
+        "Journée chargée au Palais-Bourbon. Ce lundi 14 décembre, les députés ont examiné quatre motions de censure contre le gouvernement de Sébastien Lecornu, en réponse à l'utilisation de l'article 49.3 de la Constitution. Ce dernier permet de faire adopter un texte sans vote, sauf si une motion de censure renverse le gouvernement. Il a été utilisé sur le projet de loi de financement de la Sécurité sociale (PLFSS) pour 2027, en nouvelle lecture.",
+        "Le matin, deux motions visaient le 49.3 sur la deuxième partie du texte et sur l'article liminaire. La première a été déposée par les Écologistes, LFI et les communistes : Cyrielle Chatelain, Mathilde Panot, Stéphane Peu et 115 députés. Elle a recueilli 130 voix. La seconde, portée par le socialiste Boris Vallaud et 60 députés, en a obtenu 172. Deux autres motions, sur la troisième partie et l'ensemble du texte, ont suivi le même chemin, avec 125 et 166 voix.",
+        "Le seuil à atteindre était de 288 voix, la majorité absolue des sièges. Le détail des votes montre une gauche presque unie derrière la censure. Lors du scrutin sur la motion socialiste, LFI a apporté 69 voix, les socialistes 50, les écologistes 37 et les communistes 14. Mais ni le Rassemblement national, ni la droite, ni le bloc central ne l'ont votée.",
+        "La clé de la journée est donc là : le RN a choisi de ne pas censurer. Sur franceinfo le matin, le député RN Julien Odoul avait écarté la censure sur ce budget social. Sans ses quelque 120 députés, aucune motion venue de la gauche ne peut aboutir. Le parti de Marine Le Pen se place ainsi en arbitre de la vie parlementaire, à quelques mois de la présidentielle de 2027.",
+        "Concrètement, le budget de la Sécu poursuit sa route. Le recours répété au 49.3 permet au gouvernement d'avancer sur les textes financiers de fin d'année malgré l'absence de majorité à l'Assemblée. Mais chaque utilisation déclenche ce rituel de motions, qui sert aussi à l'opposition de gauche à marquer son désaccord.",
+        "En toile de fond, la campagne présidentielle s'accélère. À gauche, l'écologiste Marine Tondelier s'est retirée de la course ce week-end et a apporté son soutien à Jean-Luc Mélenchon. Les débats budgétaires de décembre deviennent ainsi un terrain de positionnement pour 2027."
+      ],
+      "sources": [
+        {
+          "name": "Assemblée nationale — dépôt des motions",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-fin"
+        },
+        {
+          "name": "Assemblée nationale — scrutin n° 10422",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://fr.euronews.com/2026/12/14/france-les-deux-premieres-motions-de-censure-du-jour-rejetees-par-les-deputes"
+        },
+        {
+          "name": "PolitiqueMatin",
+          "url": "https://www.politiquematin.fr/motions-censure-rejet-rn-parlementaire"
+        },
+        {
+          "name": "PolitiqueMatin — interviews du 14/12",
+          "url": "https://www.politiquematin.fr/invites-politiques-14-decembre-2026"
+        }
+      ],
+      "chart": {
+        "kind": "hbars",
+        "unit": " voix",
+        "caption": "Voix pour chacune des 4 motions de censure, 14 décembre",
+        "threshold": {
+          "value": 288,
+          "label": "Majorité : 288"
+        },
+        "max": 300,
+        "items": [
+          {
+            "label": "Motion 1 (écolo/LFI/PCF)",
+            "value": 130
+          },
+          {
+            "label": "Motion 2 (PS)",
+            "value": 172,
+            "highlight": true
+          },
+          {
+            "label": "Motion 3 (écolo/LFI/PCF)",
+            "value": 125
+          },
+          {
+            "label": "Motion 4 (PS)",
+            "value": 166
+          }
+        ]
+      },
+      "media_url": "https://fr.euronews.com/2026/12/14/france-les-deux-premieres-motions-de-censure-du-jour-rejetees-par-les-deputes"
+    },
+    {
+      "theme": "economie",
+      "title": "Le PIB français recule à nouveau : l'année 2026 presque à l'arrêt",
+      "figure": {
+        "value": "+0,1 %",
+        "label": "de croissance « acquise » pour 2026, contre +1,0 % prévu dans le budget",
+        "source": {
+          "name": "Insee, Informations rapides n° 292",
+          "url": "https://www.insee.fr/fr/statistiques/9165918"
+        }
+      },
+      "summary": "Selon l'Insee, le PIB a baissé de 0,2 % au troisième trimestre, après un trimestre de stagnation. Sur l'année, la croissance acquise n'est plus que de 0,1 %. On est très loin du +1 % sur lequel l'État avait construit son budget.",
+      "body": [
+        "C'est le chiffre qui pèse sur tous les débats budgétaires de décembre. Dans ses comptes détaillés, l'Insee confirme que l'économie française a reculé de 0,2 % au troisième trimestre 2026, après 0,0 % au deuxième et −0,2 % au premier. En clair, la production du pays a stagné ou baissé pendant trois trimestres d'affilée.",
+        "Le chiffre à retenir est l'« acquis de croissance ». C'est la croissance qu'on obtiendrait sur toute l'année si le PIB restait parfaitement stable au quatrième trimestre. Il n'est que de +0,1 %. Pour comparaison, l'économie avait progressé de 0,9 % en 2025. Surtout, le gouvernement tablait à l'automne 2025 sur +1,0 % en 2026, porté par une reprise de la consommation.",
+        "Qu'est-ce qui coince ? D'abord l'investissement, l'indicateur le plus inquiétant. Ce que les économistes appellent la FBCF (achats de machines, de bâtiments, de logiciels) a chuté de 0,9 % au troisième trimestre, après des baisses dès le début de l'année. Quand les entreprises et les ménages investissent moins, c'est le signe d'un manque de confiance dans l'avenir.",
+        "Petite éclaircie : le pouvoir d'achat des ménages rebondit, à +0,2 % par unité de consommation, après −0,5 % au trimestre précédent. Cela ne suffit pas à relancer la machine, mais cela peut soutenir la consommation pendant les fêtes.",
+        "Pourquoi c'est important pour tout le monde : une croissance faible réduit les recettes fiscales et rend plus difficile la baisse du déficit. Les marchés le savent. Début novembre, l'État français empruntait à 10 ans à 4,94 %, avec un écart de 1,63 point avec l'Allemagne. Selon l'OFCE, c'est un écart jamais vu depuis la crise des dettes de la zone euro. Emprunter plus cher alourdit à son tour la facture de la dette.",
+        "Ce qu'il faut surveiller maintenant : le chiffre du quatrième trimestre, publié fin janvier. S'il est encore négatif, la France aura connu une vraie année de recul. Pour une PME ou un indépendant, le message est clair : la prudence reste de mise sur les investissements début 2027."
+      ],
+      "sources": [
+        {
+          "name": "Insee — PIB du 3e trimestre 2026",
+          "url": "https://www.insee.fr/fr/statistiques/9165918"
+        },
+        {
+          "name": "Direction générale du Trésor — RESF 2026",
+          "url": "https://www.tresor.economie.gouv.fr/Articles/2025/10/15/le-rapport-economique-social-et-financier-plf-pour-2026-est-publie"
+        },
+        {
+          "name": "dettedelafrance.fr (données OFCE)",
+          "url": "https://dettedelafrance.fr/actualites/pib-0-1-au-troisieme-trimestre-2026-la-france-frole-la-recession"
+        }
+      ],
+      "chart": {
+        "kind": "columns",
+        "unit": " %",
+        "caption": "Évolution trimestrielle du PIB en volume (Insee)",
+        "items": [
+          {
+            "label": "T4 25",
+            "value": 0.2
+          },
+          {
+            "label": "T1 26",
+            "value": -0.2
+          },
+          {
+            "label": "T2 26",
+            "value": 0.0
+          },
+          {
+            "label": "T3 26",
+            "value": -0.2,
+            "highlight": true
+          }
+        ]
+      },
+      "media_url": "https://www.insee.fr/fr/statistiques/9165918"
+    },
+    {
+      "theme": "sport",
+      "title": "Wembanyama, 46 points et une remontée folle contre les Clippers",
+      "figure": {
+        "value": "46",
+        "label": "points de Victor Wembanyama, avec 15 rebonds et 8 passes décisives",
+        "source": {
+          "name": "NBA.com (AP)",
+          "url": "https://www.nba.com/game/lac-vs-sas-0022600353"
+        }
+      },
+      "summary": "Menés de 24 points en première mi-temps, les Spurs ont battu les Clippers 111-106 après prolongation dimanche soir. Victor Wembanyama a tout porté : 46 points, 15 rebonds, 8 passes. San Antonio compte désormais 21 victoires pour 5 défaites.",
+      "body": [
+        "Le match a très mal commencé. Dimanche soir à San Antonio, les Clippers de Los Angeles ont passé un premier quart-temps presque parfait : 36 points marqués contre 15. Les Spurs ont été jusqu'à 24 points derrière avant la pause, et rentraient au vestiaire avec 18 longueurs de retard (62-44).",
+        "Puis Victor Wembanyama a pris le match en main. Le Français a terminé avec 46 points, 15 rebonds et 8 passes décisives, la performance la plus marquante de la soirée en NBA. San Antonio a remporté le troisième quart-temps (26-15), puis le quatrième (27-20), pour arracher la prolongation à 97 partout.",
+        "En prolongation, les Spurs ont fini le travail : 14 points contre 9, pour une victoire 111-106. Une telle remontée, face à un écart de 24 points, reste rare en NBA. Elle tient beaucoup à la capacité de « Wemby » à peser des deux côtés du terrain : il marque, il rebondit, il distribue et il dissuade.",
+        "Au classement, la dynamique est excellente. Avec ce succès, les Spurs affichent 21 victoires pour 5 défaites, parmi les meilleurs bilans de la ligue. Les Clippers, eux, s'enfoncent avec 5 victoires seulement. Le même soir, Shai Gilgeous-Alexander (32 points) a mené Oklahoma City, le champion en titre, à une victoire 116-110 contre Toronto. Jayson Tatum (36 points) a aussi offert aux Celtics leur cinquième succès de rang après leur titre en NBA Cup.",
+        "Côté foot, la Ligue 1 a vécu sa 14e journée ce week-end. L'affiche entre Lyon et Marseille a tourné à l'avantage de l'OM, qui repart de Lyon avec trois points. Rennes s'est imposé 4-2 contre Monaco, et Lille a chuté 2-0 à Lorient après une expulsion dès la 18e minute.",
+        "À suivre : la régularité de Wembanyama à ce niveau. Ces derniers mois, il a déjà enchaîné les matchs à 30 points et plus, et il s'installe parmi les candidats sérieux au titre de MVP."
+      ],
+      "sources": [
+        {
+          "name": "NBA.com — Clippers @ Spurs",
+          "url": "https://www.nba.com/game/lac-vs-sas-0022600353"
+        },
+        {
+          "name": "NBA.com — Raptors @ Thunder",
+          "url": "https://www.nba.com/game/tor-vs-okc-0022600350"
+        },
+        {
+          "name": "NBA.com — Celtics @ Nets",
+          "url": "https://www.nba.com/game/bos-vs-bkn-0022600349"
+        },
+        {
+          "name": "Zamin.uz — 14e journée de Ligue 1",
+          "url": "https://zamin.uz/fr/sport/229779-ligue-1-resultats-et-buteurs-de-la-14e-journee.html"
+        }
+      ],
+      "chart": {
+        "kind": "lines",
+        "caption": "Score cumulé par quart-temps, Clippers – Spurs",
+        "labels": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Prol."
+        ],
+        "series": [
+          {
+            "name": "Clippers",
+            "values": [
+              36,
+              62,
+              77,
+              97,
+              106
+            ]
+          },
+          {
+            "name": "Spurs",
+            "values": [
+              15,
+              44,
+              70,
+              97,
+              111
+            ],
+            "highlight": true
+          }
+        ]
+      },
+      "media_url": "https://www.nba.com/game/lac-vs-sas-0022600353"
+    },
+    {
+      "theme": "jeu-video",
+      "title": "Tencent remet 448 millions d'euros dans Ubisoft",
+      "figure": {
+        "value": "448 M€",
+        "label": "investis par Tencent dans Ubisoft et sa filiale Vantage Studios",
+        "source": {
+          "name": "Siècle Digital",
+          "url": "https://siecledigital.fr/2026/12/10/en-difficulte-financiere-ubisoft-obtient-un-nouvel-investissement-de-448-millions-deuros-de-tencent/"
+        }
+      },
+      "summary": "En difficulté financière, l'éditeur français Ubisoft a signé un accord de financement avec le géant chinois Tencent. L'argent doit surtout l'aider à rembourser ses dettes. En échange, Tencent renforce encore son poids dans la filiale qui détient Assassin's Creed, Far Cry et Rainbow Six.",
+      "body": [
+        "C'est la grosse info business de la semaine dans le jeu vidéo, et elle concerne un fleuron français. Le 9 décembre, Ubisoft a annoncé un accord ferme avec Tencent pour un nouvel investissement de 448 millions d'euros. L'éditeur sort d'un premier semestre marqué par de lourdes pertes.",
+        "Le montage se fait en trois parties, qui seront finalisées en même temps. D'abord, 175 millions d'euros en actions nouvelles de Vantage Studios, la filiale qui regroupe les trois grandes licences du groupe : Assassin's Creed, Far Cry et Rainbow Six. Ensuite, 175 millions en obligations convertibles de cette même filiale. Enfin, 98 millions en obligations convertibles d'Ubisoft lui-même. Les obligations convertibles sont des prêts qui peuvent, plus tard, se transformer en actions.",
+        "Pourquoi maintenant ? Ubisoft doit rembourser un emprunt obligataire de 675 millions d'euros en novembre 2027. Cet argent sert donc à préparer cette échéance, à renforcer la trésorerie et à financer le calendrier de sorties des prochaines années. Pour Yves Guillemot, cofondateur et PDG, l'accord donne au groupe plus de souplesse financière.",
+        "Ce que ça change : l'influence de Tencent grandit encore. Le géant chinois était entré au capital d'Ubisoft dès 2018. En 2025, il avait déjà payé 1,16 milliard d'euros pour 25 % de Vantage Studios. Avec ce nouvel apport, sa part monte à 29,56 %, et elle pourra atteindre 32,53 % si les obligations sont converties. Tencent obtient aussi un droit de regard sur une partie de l'endettement de la filiale.",
+        "Pour les joueurs, l'effet est indirect mais réel : la stabilité financière conditionne les gros projets à venir. Pour l'industrie, c'est un symbole de plus du rapport de force actuel. Les éditeurs occidentaux fragilisés se tournent vers des groupes asiatiques très riches, dans un marché dominé ce mois-ci par le succès écrasant de GTA VI, grand vainqueur des Game Awards le 10 décembre.",
+        "À surveiller : la Bourse, qui pourrait s'inquiéter de la dilution future pour les actionnaires actuels, et les prochaines annonces de jeux d'Ubisoft."
+      ],
+      "sources": [
+        {
+          "name": "Siècle Digital",
+          "url": "https://siecledigital.fr/2026/12/10/en-difficulte-financiere-ubisoft-obtient-un-nouvel-investissement-de-448-millions-deuros-de-tencent/"
+        },
+        {
+          "name": "FrenchWeb",
+          "url": "https://www.frenchweb.fr/ubisoft-de-la-sortie-de-vivendi-aux-448-millions-d-euros-du-refinancement-comment-tencent-a-gagne-en-influence/900000111"
+        },
+        {
+          "name": "KeenGamer",
+          "url": "https://www.keengamer.com/articles/news/tencent-invests-another-e448-million-in-ubisoft-raising-its-vantage-studios-stake-to-29-56/"
+        },
+        {
+          "name": "The Cryptonomist",
+          "url": "https://en.cryptonomist.ch/2026/12/10/tencent-ubisoft-investment/"
+        },
+        {
+          "name": "Game Developer — Game Awards",
+          "url": "https://www.gamedeveloper.com/console/untitled"
+        }
+      ],
+      "chart": {
+        "kind": "hbars",
+        "unit": " %",
+        "caption": "Part de Tencent dans Vantage Studios (Assassin's Creed, Far Cry, Rainbow Six)",
+        "max": 40,
+        "items": [
+          {
+            "label": "2025",
+            "value": 25
+          },
+          {
+            "label": "Après l'accord",
+            "value": 29.56,
+            "highlight": true
+          },
+          {
+            "label": "Si conversion",
+            "value": 32.53
+          }
+        ]
+      },
+      "media_url": "https://siecledigital.fr/2026/12/10/en-difficulte-financiere-ubisoft-obtient-un-nouvel-investissement-de-448-millions-deuros-de-tencent/"
+    },
+    {
+      "theme": "design",
+      "title": "Le New York Philharmonic quitte son monogramme pour la rue",
+      "figure": {
+        "value": "4 ans",
+        "label": "seulement de vie pour l'ancien monogramme « NY PHIL », créé en 2022",
+        "source": {
+          "name": "Creative Boom",
+          "url": "https://www.creativeboom.com/news/new-york-philharmonic-swaps-its-tilted-monogram-for-a-brand-that-belongs-to-the-street/"
+        }
+      },
+      "summary": "L'agence JKR signe la nouvelle identité de l'orchestre new-yorkais. Elle remplace le monogramme penché créé par Ogilvy en 2022 par un logotype en capitales condensées très lourdes et une palette vive. Une typo sur mesure, dessinée avec Commercial Type, s'inspire d'un coffret de disques des années 1960.",
+      "body": [
+        "Un cas d'école pour qui travaille l'identité d'une structure culturelle. Le New York Philharmonic a présenté sa nouvelle identité visuelle, conçue par l'agence JKR. Elle arrive au moment où Gustavo Dudamel entame sa première saison comme directeur musical et artistique de l'orchestre.",
+        "Ce qui disparaît : un monogramme « NY PHIL » tourné et inversé, créé par Ogilvy en 2022. Il était élégant, mais un peu fermé sur lui-même. Ce qui arrive : un logotype qui écrit en entier « New York Philharmonic » sur deux lignes, en capitales lourdes et condensées. Il est lisible de loin, pensé pour l'affichage urbain.",
+        "Le cœur du projet est typographique. Le caractère sur mesure NYP Display a été développé avec la fonderie Commercial Type. Il s'inspire du lettrage d'un coffret Columbia Records des années 1960 : les sept symphonies de Sibelius dirigées par Leonard Bernstein. C'est une façon élégante d'ancrer la modernité dans l'histoire de la maison. Pour le texte courant, un serif raffiné nommé Items accompagne le système.",
+        "Côté couleurs, la base reste en noir et blanc, réveillée par un rose vif, un jaune soleil, un bleu électrique et un bleu canard. Selon la présentation du projet, ces teintes font écho aux racines vénézuéliennes de Dudamel. L'univers visuel complète le tout : des illustrations de scènes new-yorkaises, comme une tasse de café de diner détournée en « New York Plays Here », et des photos de musiciens placés en pleine rue.",
+        "Pourquoi c'est intéressant pour un studio : le parti pris est de sortir l'institution de la salle de concert pour la ramener dans la ville. On abandonne le signe abstrait au profit d'un nom affiché en grand, d'une typo avec une histoire et de couleurs qui assument l'énergie. Le précédent monogramme n'aura vécu que quatre ans, ce qui rappelle qu'une identité trop conceptuelle peut vieillir vite.",
+        "À retenir pour vos propres projets culturels : une typographie sur mesure, même dérivée d'une archive, peut porter à elle seule toute une identité."
+      ],
+      "image": {
+        "url": "https://images.unsplash.com/photo-1762430187249-fe08df17185c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+        "alt": "Une fresque colorée sur un immeuble au-dessus d'une rue de Manhattan",
+        "credit": "Uran Wang",
+        "credit_url": "https://unsplash.com/@uranwang",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/colorful-mural-on-building-with-city-street-below-jKgqH9IczVM"
+      },
+      "sources": [
+        {
+          "name": "Creative Boom",
+          "url": "https://www.creativeboom.com/news/new-york-philharmonic-swaps-its-tilted-monogram-for-a-brand-that-belongs-to-the-street/"
+        }
+      ],
+      "media_url": "https://www.creativeboom.com/news/new-york-philharmonic-swaps-its-tilted-monogram-for-a-brand-that-belongs-to-the-street/"
+    },
+    {
+      "theme": "photo",
+      "title": "Nature inFocus 2026 : un loup hybride sacre le photographe de l'année",
+      "figure": {
+        "value": "15 199",
+        "label": "images soumises par 961 photographes de 42 pays",
+        "source": {
+          "name": "Digital Camera World",
+          "url": "https://digitalcameraworld.com/photography/awards-and-competitions/8-award-winning-wildlife-photographs-chosen-from-961-photographers-across-42-countries"
+        }
+      },
+      "summary": "Les Nature inFocus Photography Awards ont dévoilé leurs lauréats 2026. Le titre de photographe de l'année revient à Sandeep Dhumal. Sa série montre un hybride de loup de l'Himalaya et de chien, et alerte sur une espèce menacée dans son identité génétique.",
+      "body": [
+        "Le concours indien Nature inFocus, l'un des rendez-vous qui comptent en photo de nature et de conservation, a annoncé ses gagnants 2026. Le jury a examiné 15 199 images, envoyées par 961 photographes de 42 pays.",
+        "Le titre de photographe de l'année revient à Sandeep Dhumal pour un portfolio de neuf images. Ses deux photos phares, « A Lineage at Risk » et « A Silent Loss », montrent un hybride de loup de l'Himalaya et de chien domestique, appelé localement « Kheebshank » au Ladakh. Le photographe explique que le mélange avec les chiens menace l'identité génétique du loup de l'Himalaya. C'est une image qui documente une disparition silencieuse plutôt qu'un spectacle.",
+        "Les sept catégories racontent la photo de nature d'aujourd'hui, de plus en plus tournée vers la relation entre l'animal et l'humain. En comportement animal, « Urban Weaver » (Debabrata Bagchi) montre un petit oiseau qui transporte de quoi faire son nid devant une fenêtre grillagée. En portrait, Daniel Valverde a saisi un ours polaire au repos en pleine tempête de neige.",
+        "Dans la catégorie habitat, Keyur Bhatt photographie un rat sur un quai de gare de nuit. En conservation, Peter O'Neill montre une image dure de trois crocodiles morts sur le sol d'une salle de bains. En photo créative, Gaurav Bhatnagar joue avec des chauves-souris en silhouette devant une fenêtre éclairée par une ampoule LED. La catégorie « L'Himalaya au bord du gouffre » récompense Vinodh Venugopal pour un jeune ours brun fouillant des déchets plastiques la nuit. Il ne resterait que quelques centaines d'ours bruns dans l'Himalaya indien.",
+        "Enfin, chez les jeunes photographes, Jamie Smart l'emporte avec « Night Fishing! », une araignée qui lance son filet.",
+        "Ce qu'on en retient, côté pratique : la tendance de fond n'est plus la faune « carte postale » mais l'image qui raconte une tension. Ville et nature, déchets, génétique, braconnage : les lauréats travaillent souvent de nuit, en milieu urbain, avec une lumière artificielle. C'est une bonne piste pour qui veut construire une série personnelle forte sans partir au bout du monde."
+      ],
+      "image": {
+        "url": "https://images.unsplash.com/photo-1516283182395-4b90237bff2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+        "alt": "Un photographe utilise un appareil reflex en extérieur",
+        "credit": "Annie Spratt",
+        "credit_url": "https://unsplash.com/@anniespratt",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/man-using-black-dslr-camera-during-daytime-hrqMHFKC6g8"
+      },
+      "sources": [
+        {
+          "name": "Digital Camera World",
+          "url": "https://digitalcameraworld.com/photography/awards-and-competitions/8-award-winning-wildlife-photographs-chosen-from-961-photographers-across-42-countries"
+        },
+        {
+          "name": "Nature inFocus",
+          "url": "https://natureinfocus.in"
+        }
+      ],
+      "media_url": "https://digitalcameraworld.com/photography/awards-and-competitions/8-award-winning-wildlife-photographs-chosen-from-961-photographers-across-42-countries"
+    }
+  ]
+}
