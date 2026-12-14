@@ -1,9 +1,10 @@
 # Guide de rédaction — le fil
 
-Chaque édition (matin 6h30, soir 20h, heure de Paris) = **7 news, une par thème**, dans `data/AAAA-MM-JJ-matin.json` ou `data/AAAA-MM-JJ-soir.json`.
+Chaque édition (matin 6h30, soir 20h, heure de Paris) = **9 news, une par thème, dans l'ordre ci-dessous**, dans `data/AAAA-MM-JJ-matin.json` ou `data/AAAA-MM-JJ-soir.json`.
 Modèle de référence : le fichier d'édition le plus récent dans `data/`.
 
-## Thèmes (clé → contenu)
+## Thèmes (clé → contenu), dans cet ordre
+- `good-news` : **en premier**, une vraie bonne nouvelle récente (science, environnement, santé, solidarité…), vérifiée
 - `ia` : intelligence artificielle et ses avancées
 - `politique` : politique française
 - `economie` : économie française
@@ -11,6 +12,7 @@ Modèle de référence : le fichier d'édition le plus récent dans `data/`.
 - `jeu-video` : industrie et actu du jeu vidéo
 - `design` : design graphique (identités, typo, affiches, outils)
 - `photo` : photographie (concours, matériel, expositions, photographes)
+- `deces` : **en dernier**, le décès du jour : la personnalité la plus marquante morte depuis l'édition précédente, confirmée par au moins un média reconnu ou une source officielle. Ton sobre et respectueux : parcours, œuvre, héritage. Pas de détails médicaux au-delà de ce qui est publié. Visuel : photo libre de droits liée à son domaine ou à son combat, **jamais un portrait**.
 
 ## Règles éditoriales
 - **Fraîcheur** : édition du matin = ce qui s'est passé depuis la veille au soir (dont les matchs NBA de la nuit) ; édition du soir = l'actu de la journée. Ne jamais reprendre une news déjà publiée dans les 2 dernières éditions, sauf développement nouveau.

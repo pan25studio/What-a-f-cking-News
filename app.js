@@ -1,6 +1,6 @@
 const THEMES = {
-  ia: 'IA', politique: 'Politique', economie: 'Économie', sport: 'NBA · Foot',
-  'jeu-video': 'Jeu vidéo', design: 'Design graphique', photo: 'Photographie'
+  'good-news': 'Good News', ia: 'IA', politique: 'Politique', economie: 'Économie', sport: 'NBA · Foot',
+  'jeu-video': 'Jeu vidéo', design: 'Design graphique', photo: 'Photographie', deces: 'Le décès du jour'
 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

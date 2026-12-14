@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 KEEP_DAYS = 30
-THEMES = {"ia", "politique", "economie", "sport", "jeu-video", "design", "photo"}
+THEMES = {"good-news", "ia", "politique", "economie", "sport", "jeu-video", "design", "photo", "deces"}
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-(matin|soir)\.json$")
 
 
@@ -19,7 +19,8 @@ def check_edition(d: dict, fname: str) -> None:
     """Lève une erreur si l'édition est mal formée (le site casserait sinon)."""
     assert d.get("date") and d.get("edition") in ("matin", "soir"), f"{fname}: date/edition"
     items = d.get("items") or []
-    assert len(items) == 7, f"{fname}: 7 news attendues, {len(items)} trouvées"
+    assert len(items) == len(THEMES), f"{fname}: {len(THEMES)} news attendues, {len(items)} trouvées"
+    assert [i["theme"] for i in items][0] == "good-news" and items[-1]["theme"] == "deces", f"{fname}: Good News en premier, décès en dernier"
     assert {i["theme"] for i in items} == THEMES, f"{fname}: il faut un thème de chaque"
     for i in items:
         for k in ("title", "summary", "body", "figure", "sources", "media_url"):
