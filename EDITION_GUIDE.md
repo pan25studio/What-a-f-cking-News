@@ -6,7 +6,8 @@
 - Lire la liste des catégories actives avec **WebFetch** sur `https://waf-news.pages.dev/api/active` (demander le texte brut, mot pour mot).
   Format : une ligne par catégorie, `identifiant nombre_de_lecteurs [or]`.
   - Les lignes marquées `or` sont les **catégories d'or** : chaque lecteur en a choisi une, elle doit **toujours** être couverte.
-  - Les autres lignes sont les **4 catégories les plus cochées** par l'ensemble des lecteurs.
+  - Les lignes marquées `tirage` sont les **4 catégories « À la une »**, tirées au sort parmi les 5 plus suivies : elles sont montrées à **tous** les lecteurs. Ajouter `"common": true` à chacune de ces news dans le JSON.
+  - Ne pas refaire le tirage : utiliser la liste telle quelle (un seul appel).
 - **Ne faire aucune recherche pour une catégorie qui n'est pas dans cette liste.** Seules les catégories cochées par au moins un lecteur sont rédigées.
 - Si la liste est vide (`# lecteurs: 0` ou aucune ligne de catégorie) **ou** si l'adresse ne répond pas après 2 essais : **arrêter tout de suite**. Pas de recherche, pas de fichier, pas de commit.
 - **Une news par catégorie active.** Les identifiants et leurs noms sont dans `categories.json` (100 catégories classées par genre).

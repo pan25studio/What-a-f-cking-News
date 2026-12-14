@@ -85,7 +85,7 @@ function card(it, i) {
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
   const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
   return `<article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
-    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : ''}</div>
+    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : it.common ? '<span class="une">À la une</span>' : ''}</div>
     ${im ? `<figure class="photo"><img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
       <figcaption>Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : ''}
     <div class="body">
@@ -120,11 +120,11 @@ function renderFeed(data) {
   lastData = data;
   const mine = new Set(prefs?.cats || []);
   const items = data.items
-    .filter(it => theme === 'all' || (theme === 'mine' ? mine.has(it.theme) : it.theme === theme))
+    .filter(it => theme === 'all' || (theme === 'mine' ? mine.has(it.theme) || it.common : it.theme === theme))
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
   feed.innerHTML = items.length ? items.map(card).join('')
-    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, l'édition couvre ta catégorie d'or et les 4 catégories les plus choisies par l'ensemble des lecteurs.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
+    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, tu reçois ta catégorie d'or et 4 catégories « À la une », tirées au sort parmi les 5 plus suivies.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
 }
 
