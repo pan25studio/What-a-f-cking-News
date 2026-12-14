@@ -21,6 +21,8 @@ Fichier : `data/AAAA-MM-JJ-matin.json` ou `data/AAAA-MM-JJ-soir.json`. Modèle :
 - **Sources** : 1 à 5 liens dans `sources`, et `media_url` = l'article où voir les photos de l'événement (bouton « Voir les photos »).
 - **`good-news`** : une vraie bonne nouvelle récente et vérifiée (science, environnement, santé, solidarité…).
 - **`deces`** : la personnalité la plus marquante morte depuis l'édition précédente, confirmée par un média reconnu ou une source officielle. Ton sobre : parcours, œuvre, héritage. Pas de détails médicaux au-delà de ce qui est publié. Visuel : photo libre liée à son domaine, **jamais un portrait**.
+- **`industrie-x`** (18+) : uniquement l'angle actu (économie, plateformes, régulation, vérification de l'âge, droits des travailleurs, procès). Ton neutre et factuel, aucun contenu explicite ni description sexuelle, aucun nom de film ou de lien vers un site X. Visuel : un graphique de préférence, sinon une photo totalement neutre (bâtiment, smartphone, tribunal…).
+- **Catégories « Fun & insolite »** : ton léger mais faits vérifiés ; `rumeurs` = démonter une rumeur qui circule avec des sources fiables ; `mysteres` = rester factuel, sans présenter une théorie non prouvée comme vraie.
 - **`strasbourg-alsace`** et **`racing-strasbourg`** : sources locales (DNA, Rue89 Strasbourg, France 3 Grand Est, site du club, Ville de Strasbourg).
 
 ## 3. Visuel (mix)

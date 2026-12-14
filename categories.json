@@ -39,10 +39,6 @@
      "name": "Strasbourg & Alsace"
     },
     {
-     "id": "insolite",
-     "name": "Insolite"
-    },
-    {
      "id": "medias",
      "name": "Médias & journalisme"
     }
@@ -450,6 +446,47 @@
     {
      "id": "droits",
      "name": "Vos droits & démarches"
+    }
+   ]
+  },
+  {
+   "name": "Fun & insolite",
+   "cats": [
+    {
+     "id": "insolite",
+     "name": "Insolite"
+    },
+    {
+     "id": "industrie-x",
+     "name": "Industrie du X (18+)"
+    },
+    {
+     "id": "wtf",
+     "name": "Faits divers WTF"
+    },
+    {
+     "id": "records",
+     "name": "Records du monde"
+    },
+    {
+     "id": "lois-absurdes",
+     "name": "Lois & procès absurdes"
+    },
+    {
+     "id": "mysteres",
+     "name": "OVNI & mystères"
+    },
+    {
+     "id": "rumeurs",
+     "name": "Rumeurs démontées"
+    },
+    {
+     "id": "bad-buzz",
+     "name": "Bad buzz & gros ratés"
+    },
+    {
+     "id": "memes",
+     "name": "Mèmes & tendances du web"
     }
    ]
   }
