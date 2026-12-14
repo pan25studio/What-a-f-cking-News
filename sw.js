@@ -1,5 +1,5 @@
 // Coquille en cache pour l'ouverture hors ligne ; données toujours récupérées en priorité sur le réseau.
-const CACHE = 'wafn-v4';
+const CACHE = 'wafn-v5';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

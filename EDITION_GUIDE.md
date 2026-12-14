@@ -3,6 +3,7 @@
 **Une édition par jour, à 6h30** (heure de Paris). Fichier : `data/AAAA-MM-JJ-matin.json`. Modèle : l'édition la plus récente dans `data/`.
 
 ## 1. Quelles catégories rédiger
+- Si `data/AAAA-MM-JJ-matin.json` existe déjà pour la date du jour (édition spéciale publiée plus tôt dans la nuit) : **arrêter tout de suite**, rien à faire.
 - Lire la liste des catégories actives avec **WebFetch** sur `https://waf-news.pages.dev/api/active` (demander le texte brut, mot pour mot).
   Format : une ligne par catégorie, `identifiant nombre_de_lecteurs [or]`.
   - Les lignes marquées `or` sont les **catégories d'or** : chaque lecteur en a choisi une, elle doit **toujours** être couverte.

@@ -344,16 +344,16 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
   getJSON('api/readers').then(r => { READERS = r; paintCounts(); if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
+  if (prefs) { // profil effacé côté serveur (remise à zéro, suppression) : on repart de l'inscription
+    try { const r = await fetch('api/prefs?id=' + prefs.id); if (r.status === 404) { prefs = null; try { localStorage.removeItem('lefil-prefs'); } catch {} } } catch {}
+  }
   if (!prefs) setTimeout(() => openPicker(), SPLASH_MS); // après l'écran d'accueil
   else if (!prefs.hasPin) setTimeout(() => syncPrefs().then(() => { if (!prefs.hasPin && !$('#picker').open) askPin(); }), SPLASH_MS);
   else if (!prefs.synced) syncPrefs();
-  try {
-    editions = (await getJSON('data/index.json')).editions;
-  } catch {
-    $('#feed').innerHTML = '<p class="empty">Pas encore d\'édition publiée.</p>'; return;
-  }
+  navigator.serviceWorker?.register('sw.js').then(paintBell).catch(() => {}); // refusé dans l'aperçu Claude : sans conséquence
+  try { editions = (await getJSON('data/index.json')).editions; } catch { editions = []; }
+  if (!editions.length) { $('#feed').innerHTML = '<p class="empty">Pas encore d\'édition.<br>Tes premières news arrivent bientôt, puis chaque matin à 6h30.</p>'; return; }
   const [hd, he] = location.hash.slice(1).split('/');
   const first = editions[0];
   show(editions.some(e => e.date === hd) ? hd : first.date, he || first.edition);
-  navigator.serviceWorker?.register('sw.js').then(paintBell).catch(() => {}); // refusé dans l'aperçu Claude : sans conséquence
 })();
