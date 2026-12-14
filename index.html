@@ -17,6 +17,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="splash" class="splash" aria-hidden="true"><p id="splashText"></p></div>
+<script>
+// Écran d'accueil à chaque ouverture : affiché avant tout le reste, retiré par app.js.
+{ let n = ''; try { n = JSON.parse(localStorage.getItem('lefil-prefs'))?.name || ''; } catch {}
+  const t = (n ? `Hello ${n},` : 'Hello,') + ' prêt pour tes news ?';
+  document.getElementById('splashText').innerHTML = t.split(' ').map((w, i) =>
+    `<span style="--d:${i * 110}ms">${w.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}</span>`).join(' '); }
+</script>
 <header class="top">
   <div class="bar">
     <h1 class="logo">What a f*cking-News</h1>
@@ -53,6 +61,10 @@
     <button class="close" id="infoClose" aria-label="Fermer">×</button>
   </div>
   <p id="infoText" class="readers-hint"></p>
+  <div class="info-actions" id="infoActions" hidden>
+    <button type="button" class="pk-save" id="infoYes">Activer les notifications</button>
+    <button type="button" class="pk-share" id="infoNo">Plus tard</button>
+  </div>
 </dialog>
 
 <dialog id="readersDlg" class="sheet" aria-labelledby="readersTitle">

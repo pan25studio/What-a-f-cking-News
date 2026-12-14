@@ -173,7 +173,12 @@ $('#chips').addEventListener('click', e => {
   renderFeed(lastData); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 // ---------- notifications ----------
-function info(title, text) { $('#infoTitle').textContent = title; $('#infoText').textContent = text; $('#infoDlg').showModal(); }
+function info(title, text, ask = false) {
+  $('#infoTitle').textContent = title; $('#infoText').textContent = text; $('#infoActions').hidden = !ask;
+  if (!$('#infoDlg').open) $('#infoDlg').showModal();
+}
+$('#infoYes').onclick = () => enablePush();
+$('#infoNo').onclick = () => $('#infoDlg').close();
 $('#infoClose').onclick = () => $('#infoDlg').close();
 $('#infoDlg').addEventListener('click', e => { if (e.target === $('#infoDlg')) $('#infoDlg').close(); });
 const b64ToBytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
@@ -184,7 +189,8 @@ async function paintBell() {
   $('#bellBtn').classList.toggle('on', on);
   return on;
 }
-$('#bellBtn').onclick = async () => {
+$('#bellBtn').onclick = () => enablePush();
+async function enablePush() {
   if (!('PushManager' in window) || !('serviceWorker' in navigator)) {
     return info('Notifications', /iPhone|iPad/.test(navigator.userAgent) && !standalone()
       ? "Ajoute d'abord l'app à ton écran d'accueil (bouton Partager → « Sur l'écran d'accueil »), ouvre-la depuis l'icône, puis touche à nouveau la cloche."
@@ -201,7 +207,7 @@ $('#bellBtn').onclick = async () => {
     await paintBell();
     info('C\'est noté !', 'Tu recevras une notification chaque matin vers 6h30, dès que tes news sont prêtes.');
   } catch { info('Oups', "L'activation n'a pas marché. Réessaie depuis l'app installée sur l'écran d'accueil."); }
-};
+}
 
 // ---------- suppression de ses données ----------
 $('#pkDelete').onclick = async () => {
@@ -270,9 +276,11 @@ $('#pkName').addEventListener('input', updatePicker);
 $('#pkGold').addEventListener('change', updatePicker);
 $('#pkSave').onclick = async () => {
   const cats = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
+  const firstTime = !prefs;
   prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
   savePrefs();
   $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
+  if (firstTime) setTimeout(() => info('Une notif chaque matin ?', 'Reçois « Tes news du jour sont prêtes » vers 6h30, dès que ton édition est publiée. Tu pourras les couper quand tu veux.', true), 500);
   syncPrefs().then(() => getJSON('api/readers')).then(r => { READERS = r; if (lastData) renderFeed(lastData); }).catch(() => {});
 };
 $('#pkShare').onclick = () => navigator.share
@@ -292,6 +300,10 @@ $('#feed').addEventListener('click', e => {
   }
 });
 
+// fin de l'écran d'accueil : on laisse l'animation se jouer, puis fondu
+const SPLASH_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 1900;
+setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(() => s.remove(), 500); }, SPLASH_MS);
+
 (async function init() {
   CATALOG = await getJSON('categories.json');
   ORDER = CATALOG.groups.flatMap(g => g.cats.map(c => c.id));
@@ -299,7 +311,7 @@ $('#feed').addEventListener('click', e => {
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
   getJSON('api/readers').then(r => { READERS = r; paintCounts(); if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
-  if (!prefs) { renderPicker(); $('#picker').showModal(); }
+  if (!prefs) setTimeout(() => { renderPicker(); $('#picker').showModal(); }, SPLASH_MS); // après l'écran d'accueil
   else if (!prefs.synced) syncPrefs();
   try {
     editions = (await getJSON('data/index.json')).editions;
