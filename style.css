@@ -30,11 +30,9 @@ a{color:var(--blue);text-decoration:none}
 .cal-btn svg{width:19px;height:19px}
 .dateline{margin-top:2px;margin-bottom:14px;font-size:clamp(30px,8vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
 .dateline:first-letter{text-transform:uppercase}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:2px var(--pad)}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;padding:8px 16px;border-radius:99px;background:var(--fill);font-size:15px;font-weight:600;transition:background .25s,color .25s,transform .2s}
-.chips button:active{transform:scale(.96)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--fill)}
+.chips button{padding:9px 8px;border-radius:10px;font-size:15px;font-weight:600;color:var(--muted);transition:background .25s,color .25s}
+.chips button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 
 /* fil */
 .feed{max-width:680px;margin:auto;padding:12px var(--pad) 48px;display:grid;gap:28px}
@@ -42,9 +40,10 @@ a{color:var(--blue);text-decoration:none}
   animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}}
 .meta{display:flex;align-items:center;gap:8px;padding:18px var(--pad) 14px;font-size:13px;font-weight:600}
-.cat{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:5px 11px;border-radius:99px}
+.cat{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:5px 11px;border-radius:99px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 .time{color:var(--muted)}
-.gold{margin-left:auto;white-space:nowrap;background:linear-gradient(135deg,#ffd60a,#f5a623);color:#3a2a00;padding:5px 11px;border-radius:99px}
+.badge{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.gold{background:linear-gradient(135deg,#ffd60a,#f5a623);color:#3a2a00}
 .photo{margin:0}
 .photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--fill)}
 .photo figcaption{padding:8px var(--pad) 0;font-size:12px;color:var(--muted)}
@@ -137,12 +136,17 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .pk-save:disabled{background:var(--fill);color:var(--muted)}
 
 /* lecteurs d'une catégorie */
-.readers{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:var(--fill);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;transition:transform .2s}
+.readers{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:var(--fill);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;transition:transform .2s}
 .readers:active{transform:scale(.95)}
 .readers-hint{margin:6px 0 14px;color:var(--muted);font-size:15px}
 .readers-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .readers-list li{padding:9px 15px;border-radius:99px;background:var(--fill);font-weight:600;font-size:15px}
 .readers-list span{color:var(--muted);font-weight:500}
-.une{margin-left:auto;white-space:nowrap;background:var(--ink);color:var(--bg);padding:5px 11px;border-radius:99px}
+.une{background:var(--ink);color:var(--bg)}
 .how{margin:0 0 16px;padding:16px 16px 16px 34px;background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.45;display:grid;gap:8px}
 .how b{color:var(--ink)}
+.pills button{display:inline-flex;align-items:center;gap:7px}
+.cnt:empty{display:none}
+.cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--fill);color:var(--muted);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.pills button[aria-pressed=true] .cnt{background:rgba(255,255,255,.25);color:#fff}
+.pk-gold select{padding-right:40px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}

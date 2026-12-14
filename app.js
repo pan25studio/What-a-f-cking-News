@@ -75,9 +75,11 @@ function readTime(it) {
 }
 
 const PEOPLE = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 16.5c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="7.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 12.3c2 .2 3.4 1.6 3.8 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const STAR = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/></svg>';
+const FLAME = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10.6 1.5c.4 3-1.7 4.3-2.8 6-.7-1-1-2-1-3-2 1.8-3.3 4.2-3.3 6.8 0 3.8 2.9 6.7 6.5 6.7s6.5-2.9 6.5-6.7c0-4.4-3.2-7.6-5.9-9.8zm-.6 14.7c-1.6 0-2.8-1.2-2.8-2.8 0-1.8 1.4-2.9 2.5-4.3.3 1.1 1 1.8 1.8 2.5.8.6 1.3 1.2 1.3 1.8 0 1.6-1.2 2.8-2.8 2.8z" fill="currentColor"/></svg>';
 const readersBtn = t => {
   const n = READERS[t]?.length;
-  return n ? `<button class="readers" data-r="${esc(t)}" aria-haspopup="dialog">${PEOPLE}${n} lecteur${n > 1 ? 's' : ''}</button>` : '';
+  return n ? `<button class="readers" data-r="${esc(t)}" aria-haspopup="dialog" aria-label="${n} lecteur${n > 1 ? 's' : ''}, voir qui">${PEOPLE}${n}</button>` : '';
 };
 
 function card(it, i) {
@@ -85,7 +87,7 @@ function card(it, i) {
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
   const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
   return `<article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
-    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : it.common ? '<span class="une">À la une</span>' : ''}</div>
+    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
     ${im ? `<figure class="photo"><img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
       <figcaption>Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : ''}
     <div class="body">
@@ -108,8 +110,7 @@ function card(it, i) {
 }
 
 function renderChips() {
-  const mine = (prefs?.cats || []).slice().sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
-  const all = [['mine', 'Pour moi'], ...mine.map(c => [c, THEMES[c] || c]), ['all', "Toute l'édition"]];
+  const all = [['mine', 'Pour moi'], ['all', "Toute l'édition"]];
   $('#chips').innerHTML = all.map(([k, v]) => `<button data-t="${k}" aria-pressed="${k === theme}">${v}</button>`).join('');
 }
 
@@ -191,14 +192,23 @@ function renderPicker() {
   const sel = new Set(prefs?.cats || []);
   $('#pkName').value = prefs?.name || '';
   $('#pkGroups').innerHTML = CATALOG.groups.map((g, gi) => `<section style="--c:var(--g${gi})"><h3>${esc(g.name)}</h3><div class="pills">${
-    g.cats.map(c => `<button type="button" data-c="${c.id}" aria-pressed="${sel.has(c.id)}">${esc(c.name)}</button>`).join('')}</div></section>`).join('');
+    g.cats.map(c => `<button type="button" data-c="${c.id}" aria-pressed="${sel.has(c.id)}">${esc(c.name)}<span class="cnt"></span></button>`).join('')}</div></section>`).join('');
+  paintCounts();
   updatePicker();
+}
+// petit chiffre sur chaque catégorie de l'écran de choix : combien de lecteurs la suivent déjà
+function paintCounts() {
+  for (const b of document.querySelectorAll('#pkGroups button[data-c]')) {
+    const n = READERS[b.dataset.c]?.length || 0;
+    const s = b.querySelector('.cnt');
+    s.textContent = n || ''; s.title = n ? `${n} lecteur${n > 1 ? 's' : ''}` : '';
+  }
 }
 function updatePicker() {
   const chosen = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
   const n = chosen.length, g = $('#pkGold'), keep = g.value || prefs?.gold || '';
-  g.innerHTML = n ? '<option value="">Choisis-la parmi tes catégories</option>' + chosen.map(c => `<option value="${c}">${esc(THEMES[c])}</option>`).join('')
-    : '<option value="">Coche d\'abord tes catégories ci-dessous</option>';
+  g.innerHTML = n ? '<option value="">Choisis-la ici</option>' + chosen.map(c => `<option value="${c}">${esc(THEMES[c])}</option>`).join('')
+    : '<option value="">Coche tes catégories ↓</option>';
   g.value = chosen.includes(keep) ? keep : '';
   const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim() && g.value;
   $('#pkCount').textContent = n < CATALOG.min ? `${n}/${CATALOG.max} · encore ${CATALOG.min - n}` : !g.value ? "Choisis ta catégorie d'or en haut" : `${n}/${CATALOG.max} catégories`;
@@ -248,7 +258,7 @@ $('#feed').addEventListener('click', e => {
   THEMES = Object.fromEntries(CATALOG.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
-  getJSON('api/readers').then(r => { READERS = r; if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
+  getJSON('api/readers').then(r => { READERS = r; paintCounts(); if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
   if (!prefs) { renderPicker(); $('#picker').showModal(); }
   else if (!prefs.synced) syncPrefs();
   try {
