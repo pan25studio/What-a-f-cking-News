@@ -1,4 +1,4 @@
-# Guide de rédaction — What a f*cking-News
+# Guide de rédaction : What a f*cking-News
 
 **Une édition par jour, à 6h30** (heure de Paris). Fichier : `data/AAAA-MM-JJ-matin.json`. Modèle : l'édition la plus récente dans `data/`.
 
@@ -15,7 +15,11 @@
 
 ## 2. Règles éditoriales
 - **Fraîcheur** : ce qui s'est passé dans les dernières 24 h (dont les matchs de la nuit). Ne pas reprendre une news des 2 dernières éditions, sauf fait nouveau.
-- **Recherche économe** : 2 à 3 recherches web par catégorie maximum, sources officielles et médias reconnus en priorité. Ne lire une page en entier que si les extraits ne suffisent pas.
+- **Recherche avec le skill `anthropic-skills:deep-research`** : le charger avec l'outil Skill et suivre sa méthode, adaptée ainsi :
+  - pas de question à l'utilisateur (personne n'est là) ; titre de recherche `Edition AAAA-MM-JJ` ;
+  - **un chercheur par catégorie active, et seulement celles-là**, tous lancés en parallèle dans le même tour. Le prompt de chaque chercheur reprend les règles de ce guide qui le concernent : fraîcheur (24 h), sources officielles et médias reconnus, chiffre clé avec sa source exacte, et la recherche d'une photo libre selon la section 3 (Wikimedia Commons d'abord) ;
+  - pas de seconde vague de recherche, et pas de rapport final : l'étape « report writer » est remplacée par l'écriture du JSON (section 4), faite à partir des notes des chercheurs.
+- **Écriture avec le skill `humanizer:humanizer`** : le charger avant d'écrire, en mode « embedded », et l'appliquer à chaque `title`, `subtitle` et paragraphe de `body` (pas de « ce n'est pas X mais Y », pas de tirets cadratins, pas de formules creuses ni de conclusion qui répète). Les chiffres, noms, dates et sources ne doivent pas changer.
 - **Chiffre clé** (`figure`) : une donnée chiffrée vérifiée, avec la source exacte (`figure.source.url`).
 - **Structure d'une news** (la carte se lit en 1 min, l'article déplié en 2-3 min) :
   - `title` : gros titre court et informatif (60 à 80 caractères).
