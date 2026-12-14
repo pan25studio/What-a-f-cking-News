@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
 const fmt = n => String(n).replace('.', ',');
 
-let editions = [], current = null, theme = 'mine', lastData = null;
+let editions = [], current = null, theme = 'mine', lastData = null, READERS = {};
 
 async function getJSON(url) {
   const r = await fetch(url, { cache: 'no-cache' });
@@ -74,12 +74,18 @@ function readTime(it) {
   return Math.max(1, Math.round(words / 200));
 }
 
+const PEOPLE = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 16.5c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="7.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 12.3c2 .2 3.4 1.6 3.8 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const readersBtn = t => {
+  const n = READERS[t]?.length;
+  return n ? `<button class="readers" data-r="${esc(t)}" aria-haspopup="dialog">${PEOPLE}${n} lecteur${n > 1 ? 's' : ''}</button>` : '';
+};
+
 function card(it, i) {
   const host = it.media_url ? new URL(it.media_url).hostname.replace(/^www\./, '') : '';
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
   const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
   return `<article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
-    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : ''}</div>
+    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : ''}</div>
     ${im ? `<figure class="photo"><img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
       <figcaption>Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : ''}
     <div class="body">
@@ -165,6 +171,14 @@ $('#chips').addEventListener('click', e => {
   theme = b.dataset.t; renderChips();
   renderFeed(lastData); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+$('#readersClose').onclick = () => $('#readersDlg').close();
+$('#readersDlg').addEventListener('click', e => { if (e.target === $('#readersDlg')) $('#readersDlg').close(); });
+function showReaders(t) {
+  const names = READERS[t] || [];
+  $('#readersTitle').textContent = `${names.length} lecteur${names.length > 1 ? 's' : ''} · ${THEMES[t] || t}`;
+  $('#readersList').innerHTML = names.map(n => `<li>${esc(n)}${n === prefs?.name ? ' <span>(toi)</span>' : ''}</li>`).join('');
+  $('#readersDlg').showModal();
+}
 $('#calBtn').onclick = () => { renderCalendar(); $('#cal').showModal(); };
 $('#calClose').onclick = () => $('#cal').close();
 $('#cal').addEventListener('click', e => {
@@ -210,7 +224,7 @@ $('#pkSave').onclick = async () => {
   prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
   savePrefs();
   $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
-  syncPrefs();
+  syncPrefs().then(() => getJSON('api/readers')).then(r => { READERS = r; if (lastData) renderFeed(lastData); }).catch(() => {});
 };
 $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
@@ -219,6 +233,8 @@ $('#prefsBtn').onclick = () => { renderPicker(); $('#picker').showModal(); };
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
+  const r = e.target.closest('.readers');
+  if (r) return showReaders(r.dataset.r);
   const t = e.target.closest('.toggle');
   if (t) {
     const card = t.closest('.card'), open = card.classList.toggle('open');
@@ -233,6 +249,7 @@ $('#feed').addEventListener('click', e => {
   THEMES = Object.fromEntries(CATALOG.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
+  getJSON('api/readers').then(r => { READERS = r; if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
   if (!prefs) { renderPicker(); $('#picker').showModal(); }
   else if (!prefs.synced) syncPrefs();
   try {
