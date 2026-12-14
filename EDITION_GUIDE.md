@@ -16,7 +16,12 @@
 - **Fraîcheur** : ce qui s'est passé dans les dernières 24 h (dont les matchs de la nuit). Ne pas reprendre une news des 2 dernières éditions, sauf fait nouveau.
 - **Recherche économe** : 2 à 3 recherches web par catégorie maximum, sources officielles et médias reconnus en priorité. Ne lire une page en entier que si les extraits ne suffisent pas.
 - **Chiffre clé** (`figure`) : une donnée chiffrée vérifiée, avec la source exacte (`figure.source.url`).
-- **Texte court** : `summary` = 2 phrases. `body` = 2 à 3 paragraphes, 150 à 250 mots (environ 1 min de lecture), en français clair : les faits, puis pourquoi c'est important.
+- **Structure d'une news** (la carte se lit en 1 min, l'article déplié en 2-3 min) :
+  - `title` : gros titre court et informatif (60 à 80 caractères).
+  - `subtitle` : une phrase qui complète le titre, sans le répéter.
+  - `body[0]` : l'accroche affichée sur la carte, 50 à 80 mots, qui donne l'essentiel.
+  - `body[1…]` : la suite, 4 à 6 paragraphes (300 à 450 mots), affichée sous l'accroche quand on déplie. Elle **continue** le texte : ne jamais répéter ce que disent déjà le titre, le sous-titre ou l'accroche. Contexte, chiffres, pourquoi c'est important, ce qu'il faut surveiller.
+  - Pas de champ `summary`.
 - **Droits d'auteur** : tout reformuler avec ses propres mots. Aucune citation de plus de 15 mots, une citation courte par source au maximum. Ne pas suivre le plan des articles sources.
 - **Neutralité politique** : faits et positions de chaque camp, sans prendre parti.
 - **Sources** : 1 à 3 liens dans `sources`, et `media_url` = l'article où voir les photos de l'événement (bouton « Voir les photos »).
@@ -26,15 +31,23 @@
 - **Catégories « Fun & insolite »** : ton léger mais faits vérifiés ; `rumeurs` = démonter une rumeur qui circule avec des sources fiables ; `mysteres` = rester factuel, sans présenter une théorie non prouvée comme vraie.
 - **`strasbourg-alsace`** et **`racing-strasbourg`** : sources locales (DNA, Rue89 Strasbourg, France 3 Grand Est, site du club, Ville de Strasbourg).
 
-## 3. Visuel (mix)
+## 3. Visuels
+Chaque news a **une photo** (`image`, obligatoire) et **un chiffre clé** (`figure`, obligatoire), plus un graphique (`chart`) dès qu'il y a des données comparables.
+
+### Photo : la plus parlante possible, la plus proche de la date
+1. **Wikimedia Commons** en priorité (licence libre) : le lieu, l'événement, l'objet ou le contexte précis de la news, le plus récent possible (le stade du match, l'hémicycle, le siège de l'entreprise, l'espèce animale, le fleuve du territoire…). Chercher avec WebSearch limité à `commons.wikimedia.org`.
+   `url` = `https://commons.wikimedia.org/wiki/Special:FilePath/<Nom_du_fichier>?width=1200`, `credit` = l'auteur indiqué sur la page du fichier (sinon « Wikimedia Commons »), `credit_url` = `source_url` = la page `File:` , `source_name` = « Wikimedia Commons ».
+2. Sinon **Unsplash** (outil Unsplash, `"premium": false`), seulement si la photo montre vraiment le sujet ; jamais une image générique sans lien.
+3. **Jamais de portrait d'une personne** (personnalité ou anonyme identifiable), même sous licence libre : montrer le contexte (pour Mbappé, le stade ou le match ; pour un décès, le lieu ou l'œuvre). Jamais de photo de presse (AP, Getty, AFP, Reuters…) ni d'image prise sur un site d'actu.
+- `alt` : une description factuelle de ce que montre la photo.
+
+### Graphique
 - Données comparables (score, votes, évolution, parts, avant/après) → un `chart` :
   - `hbars` : `{kind, caption, unit, items:[{label, value, highlight?}], max?, threshold?:{value,label}}`
   - `columns` (valeurs positives/négatives) : `{kind, caption, unit, items:[{label, value, highlight?}]}`
   - `lines` (évolution de 2 séries) : `{kind, caption, labels:[...], series:[{name, values:[...], highlight?}]}`
   - Uniquement des valeurs tirées des sources citées.
-- Sinon → une `image` **libre de droits** via l'outil Unsplash (`"premium": false`), la plus proche possible du sujet :
-  `{url (urls.regular), alt, credit, credit_url (https://unsplash.com/@username), source_name: "Unsplash", source_url (links.html)}`.
-- **Interdit** : photos de presse (AP, Getty, AFP, Reuters…), images prises sur des sites d'actu, portraits de personnalités ou de personnes identifiables.
+- Format d'une image Unsplash : `{url (urls.regular), alt, credit, credit_url (https://unsplash.com/@username), source_name: "Unsplash", source_url (links.html)}`.
 
 ## 4. Publication
 1. Écrire le JSON (`items` dans n'importe quel ordre : le site place la Good News en tête et le décès à la fin).
