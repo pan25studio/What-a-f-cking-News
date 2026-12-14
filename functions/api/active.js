@@ -1,4 +1,4 @@
-// Catégories à rédiger : union des choix de tous les lecteurs, triée par popularité, plafonnée.
+// Catégories à rédiger : uniquement celles cochées par au moins un lecteur, triées par popularité, plafonnées.
 // Réponse en texte brut (une ligne par catégorie : « id nombre_de_lecteurs ») pour être lue facilement par la tâche planifiée.
 import catalog from '../../categories.json';
 
@@ -18,7 +18,7 @@ export async function onRequestGet({ env }) {
 
   const order = catalog.groups.flatMap(g => g.cats.map(c => c.id));
   const ids = Object.keys(count).sort((a, b) => count[b] - count[a] || order.indexOf(a) - order.indexOf(b));
-  const active = ids.length ? ids.slice(0, catalog.per_edition_cap) : catalog.default;
+  const active = ids.slice(0, catalog.per_edition_cap); // personne n'a rien coché : liste vide, aucune recherche
   const body = `# lecteurs: ${readers}\n` + active.map(c => `${c} ${count[c] || 0}`).join('\n') + '\n';
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }

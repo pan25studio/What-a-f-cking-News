@@ -6,7 +6,8 @@ Fichier : `data/AAAA-MM-JJ-matin.json` ou `data/AAAA-MM-JJ-soir.json`. Modèle :
 ## 1. Quelles catégories rédiger
 - Lire la liste des catégories actives avec **WebFetch** sur `SITE_URL/api/active` (demander le texte brut, mot pour mot).
   Format : une ligne par catégorie, `identifiant nombre_de_lecteurs`, déjà triée par popularité et plafonnée.
-- Si l'adresse ne répond pas : reprendre les catégories de l'édition précédente.
+- **Ne faire aucune recherche pour une catégorie qui n'est pas dans cette liste.** Seules les catégories cochées par au moins un lecteur sont rédigées.
+- Si la liste est vide (`# lecteurs: 0` ou aucune ligne de catégorie) **ou** si l'adresse ne répond pas après 2 essais : **arrêter tout de suite**. Pas de recherche, pas de fichier, pas de commit.
 - **Une news par catégorie active.** Les identifiants et leurs noms sont dans `categories.json` (100 catégories classées par genre).
 - Si une catégorie n'a vraiment aucune actu digne de ce nom depuis 3 jours, la sauter plutôt que d'inventer.
 
