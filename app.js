@@ -110,8 +110,8 @@ function renderChips() {
   $('#chips').innerHTML = all.map(([k, v]) => `<button data-t="${k}" aria-pressed="${k === theme}">${v}</button>`).join('');
 }
 
-// Good News en tête, puis la catégorie d'or du lecteur ; décès du jour à la fin ; le reste dans l'ordre du catalogue.
-const rank = t => t === 'good-news' ? -2 : t === prefs?.gold ? -1 : t === 'deces' ? 1e3 : ORDER.indexOf(t);
+// Catégorie d'or toujours en premier, puis Good News ; décès du jour à la fin ; le reste dans l'ordre du catalogue.
+const rank = t => t === prefs?.gold ? -2 : t === 'good-news' ? -1 : t === 'deces' ? 1e3 : ORDER.indexOf(t);
 
 function renderFeed(data) {
   lastData = data;
