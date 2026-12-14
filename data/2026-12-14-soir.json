@@ -108,7 +108,7 @@
       "media_url": "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/"
     },
     {
-      "theme": "politique",
+      "theme": "politique-fr",
       "title": "Budget de la Sécu : quatre motions de censure rejetées",
       "figure": {
         "value": "172",
@@ -181,7 +181,7 @@
       "media_url": "https://fr.euronews.com/2026/12/14/france-les-deux-premieres-motions-de-censure-du-jour-rejetees-par-les-deputes"
     },
     {
-      "theme": "economie",
+      "theme": "economie-fr",
       "title": "Le PIB français recule à nouveau : l'année 2026 presque à l'arrêt",
       "figure": {
         "value": "+0,1 %",
@@ -241,7 +241,7 @@
       "media_url": "https://www.insee.fr/fr/statistiques/9165918"
     },
     {
-      "theme": "sport",
+      "theme": "nba",
       "title": "Wembanyama, 46 points et une remontée folle contre les Clippers",
       "figure": {
         "value": "46",
@@ -380,7 +380,7 @@
       "media_url": "https://siecledigital.fr/2026/12/10/en-difficulte-financiere-ubisoft-obtient-un-nouvel-investissement-de-448-millions-deuros-de-tencent/"
     },
     {
-      "theme": "design",
+      "theme": "design-graphique",
       "title": "Le New York Philharmonic quitte son monogramme pour la rue",
       "figure": {
         "value": "4 ans",

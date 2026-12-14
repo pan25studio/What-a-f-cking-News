@@ -11,7 +11,8 @@ from zoneinfo import ZoneInfo
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 KEEP_DAYS = 30
-THEMES = {"good-news", "ia", "politique", "economie", "sport", "jeu-video", "design", "photo", "deces"}
+CATALOG = json.loads((DATA.parent / "categories.json").read_text(encoding="utf-8"))
+THEMES = {c["id"] for g in CATALOG["groups"] for c in g["cats"]}
 NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-(matin|soir)\.json$")
 
 
@@ -19,9 +20,10 @@ def check_edition(d: dict, fname: str) -> None:
     """Lève une erreur si l'édition est mal formée (le site casserait sinon)."""
     assert d.get("date") and d.get("edition") in ("matin", "soir"), f"{fname}: date/edition"
     items = d.get("items") or []
-    assert len(items) == len(THEMES), f"{fname}: {len(THEMES)} news attendues, {len(items)} trouvées"
-    assert [i["theme"] for i in items][0] == "good-news" and items[-1]["theme"] == "deces", f"{fname}: Good News en premier, décès en dernier"
-    assert {i["theme"] for i in items} == THEMES, f"{fname}: il faut un thème de chaque"
+    themes = [i.get("theme") for i in items]
+    assert 1 <= len(items) <= CATALOG["per_edition_cap"], f"{fname}: entre 1 et {CATALOG['per_edition_cap']} news"
+    assert set(themes) <= THEMES, f"{fname}: catégories inconnues {set(themes) - THEMES}"
+    assert len(themes) == len(set(themes)), f"{fname}: une seule news par catégorie"
     for i in items:
         for k in ("title", "summary", "body", "figure", "sources", "media_url"):
             assert i.get(k), f"{fname}/{i['theme']}: champ '{k}' manquant"

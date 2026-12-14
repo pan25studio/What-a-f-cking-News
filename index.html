@@ -19,9 +19,14 @@
 <header class="top">
   <div class="bar">
     <h1 class="logo">le fil</h1>
+    <div class="actions">
+    <button class="cal-btn" id="prefsBtn" aria-label="Mes catégories" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
     <button class="cal-btn" id="calBtn" aria-label="Ouvrir le calendrier" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+    </div>
   </div>
   <p class="dateline" id="dateline" aria-live="polite"></p>
   <div class="seg" role="tablist" aria-label="Édition">
@@ -41,6 +46,20 @@
   <div class="dow" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
   <div class="grid" id="calGrid"></div>
   <p class="legend"><i class="dot m"></i> matin <i class="dot s"></i> soir</p>
+</dialog>
+
+<dialog id="picker" class="picker" aria-labelledby="pkTitle">
+  <div class="pk-head">
+    <h2 id="pkTitle">Tes news, tes sujets</h2>
+    <p>Choisis 3 à 10 catégories. Tu pourras les changer quand tu veux.</p>
+    <label class="pk-name">Ton prénom<input id="pkName" maxlength="30" autocomplete="given-name" placeholder="Prénom"></label>
+  </div>
+  <div id="pkGroups" class="pk-groups"></div>
+  <div class="pk-foot">
+    <button type="button" id="pkShare" class="pk-share">Partager l'app</button>
+    <span id="pkCount" aria-live="polite"></span>
+    <button type="button" id="pkSave" class="pk-save">C'est parti</button>
+  </div>
 </dialog>
 
 <footer class="foot">Textes rédigés par Claude à partir des sources citées. Graphiques tirés des données des sources ; photos libres de droits (Unsplash), créditées sur chaque news.</footer>

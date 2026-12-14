@@ -1,13 +1,13 @@
-const THEMES = {
-  'good-news': 'Good News', ia: 'IA', politique: 'Politique', economie: 'Économie', sport: 'NBA · Foot',
-  'jeu-video': 'Jeu vidéo', design: 'Design graphique', photo: 'Photographie', deces: 'Le décès du jour'
-};
+let THEMES = {}, ORDER = [], CATALOG = null;
+const PREFS_KEY = 'lefil-prefs';
+const loadPrefs = () => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)); } catch { return null; } };
+let prefs = loadPrefs();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
 const fmt = n => String(n).replace('.', ',');
 
-let editions = [], current = null, theme = 'all';
+let editions = [], current = null, theme = 'mine', lastData = null;
 
 async function getJSON(url) {
   const r = await fetch(url, { cache: 'no-cache' });
@@ -105,14 +105,23 @@ function card(it, i) {
 }
 
 function renderChips() {
-  const all = [['all', 'Tout'], ...Object.entries(THEMES)];
+  const mine = (prefs?.cats || []).slice().sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const all = [['mine', 'Pour moi'], ...mine.map(c => [c, THEMES[c] || c]), ['all', "Toute l'édition"]];
   $('#chips').innerHTML = all.map(([k, v]) => `<button data-t="${k}" aria-pressed="${k === theme}">${v}</button>`).join('');
 }
 
+// Good News toujours en tête, décès du jour toujours à la fin, le reste dans l'ordre du catalogue.
+const rank = t => t === 'good-news' ? -1 : t === 'deces' ? 1e3 : ORDER.indexOf(t);
+
 function renderFeed(data) {
-  const items = data.items.filter(it => theme === 'all' || it.theme === theme);
+  lastData = data;
+  const mine = new Set(prefs?.cats || []);
+  const items = data.items
+    .filter(it => theme === 'all' || (theme === 'mine' ? mine.has(it.theme) : it.theme === theme))
+    .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
-  feed.innerHTML = items.length ? items.map(card).join('') : '<p class="empty">Rien sur ce thème dans cette édition.</p>';
+  feed.innerHTML = items.length ? items.map(card).join('')
+    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Les nouvelles catégories cochées arrivent à la prochaine édition (6h30 ou 20h).<br><button class="photos" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
 }
 
@@ -161,7 +170,7 @@ function renderCalendar() {
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   theme = b.dataset.t; renderChips();
-  getJSON(`data/${current.date}-${current.edition}.json`).then(d => { renderFeed(d); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  renderFeed(lastData); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 document.querySelector('.seg').addEventListener('click', e => {
   const b = e.target.closest('button'); if (b && !b.disabled) show(current.date, b.dataset.ed);
@@ -174,8 +183,56 @@ $('#cal').addEventListener('click', e => {
   if (b) { $('#cal').close(); show(b.dataset.d, current.edition); }
 });
 
+// ---------- choix des catégories ----------
+function renderPicker() {
+  const sel = new Set(prefs?.cats || []);
+  $('#pkName').value = prefs?.name || '';
+  $('#pkGroups').innerHTML = CATALOG.groups.map(g => `<section><h3>${esc(g.name)}</h3><div class="pills">${
+    g.cats.map(c => `<button type="button" data-c="${c.id}" aria-pressed="${sel.has(c.id)}">${esc(c.name)}</button>`).join('')}</div></section>`).join('');
+  updatePicker();
+}
+function updatePicker() {
+  const n = document.querySelectorAll('#pkGroups [aria-pressed=true]').length;
+  const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim();
+  $('#pkCount').textContent = `${n} / ${CATALOG.max}` + (n < CATALOG.min ? ` · encore ${CATALOG.min - n} minimum` : '');
+  $('#pkSave').disabled = !ok;
+  for (const b of document.querySelectorAll('#pkGroups [aria-pressed=false]')) b.disabled = n >= CATALOG.max;
+}
+async function syncPrefs() {
+  try {
+    const r = await fetch('api/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(prefs) });
+    prefs.synced = r.ok;
+  } catch { prefs.synced = false; } // hors ligne : on réessaie au prochain lancement
+  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+}
+$('#pkGroups').addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]'); if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); updatePicker();
+});
+$('#pkName').addEventListener('input', updatePicker);
+$('#pkSave').onclick = async () => {
+  const cats = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
+  prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats };
+  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
+  syncPrefs();
+};
+$('#pkShare').onclick = () => navigator.share
+  ? navigator.share({ title: 'le fil', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname })
+  : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
+$('#prefsBtn').onclick = () => { renderPicker(); $('#picker').showModal(); };
+$('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
+$('#feed').addEventListener('click', e => {
+  if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
+});
+
 (async function init() {
+  CATALOG = await getJSON('categories.json');
+  ORDER = CATALOG.groups.flatMap(g => g.cats.map(c => c.id));
+  THEMES = Object.fromEntries(CATALOG.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
   renderChips();
+  if (!prefs) { renderPicker(); $('#picker').showModal(); }
+  else if (!prefs.synced) syncPrefs();
   try {
     editions = (await getJSON('data/index.json')).editions;
   } catch {
