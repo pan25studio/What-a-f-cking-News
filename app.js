@@ -2,6 +2,7 @@ let THEMES = {}, ORDER = [], CATALOG = null;
 const PREFS_KEY = 'lefil-prefs';
 const loadPrefs = () => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)); } catch { return null; } };
 let prefs = loadPrefs();
+const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} }; // stockage parfois indisponible (aperçu Claude, navigation privée)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
@@ -78,7 +79,7 @@ function visual(it) {
     return `<div class="visual chart"><p class="chart-cap">${esc(it.chart.caption)}</p>${CHARTS[it.chart.kind](it.chart)}</div>`;
   }
   if (it.image) {
-    return `<div class="visual"><img src="${safeUrl(it.image.url)}" alt="${esc(it.image.alt)}" loading="lazy" decoding="async"></div>`;
+    return `<div class="visual"><img src="${safeUrl(it.image.url)}" alt="${esc(it.image.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>`;
   }
   return '';
 }
@@ -200,7 +201,7 @@ async function syncPrefs() {
     const r = await fetch('api/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(prefs) });
     prefs.synced = r.ok;
   } catch { prefs.synced = false; } // hors ligne : on réessaie au prochain lancement
-  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  savePrefs();
 }
 $('#pkGroups').addEventListener('click', e => {
   const b = e.target.closest('button[data-c]'); if (!b) return;
@@ -211,7 +212,7 @@ $('#pkGold').addEventListener('change', updatePicker);
 $('#pkSave').onclick = async () => {
   const cats = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
   prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
-  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  savePrefs();
   $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
   syncPrefs();
 };
@@ -239,5 +240,5 @@ $('#feed').addEventListener('click', e => {
   const [hd, he] = location.hash.slice(1).split('/');
   const first = editions[0];
   show(editions.some(e => e.date === hd) ? hd : first.date, he || first.edition);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker?.register('sw.js').catch(() => {}); // refusé dans l'aperçu Claude : sans conséquence
 })();
