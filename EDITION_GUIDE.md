@@ -1,4 +1,4 @@
-# Guide de rédaction — le fil
+# Guide de rédaction — What a f*cking News
 
 **Une édition par jour, à 6h30** (heure de Paris). Fichier : `data/AAAA-MM-JJ-matin.json`. Modèle : l'édition la plus récente dans `data/`.
 

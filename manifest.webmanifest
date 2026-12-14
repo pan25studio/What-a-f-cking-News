@@ -1,6 +1,6 @@
 {
-  "name": "le fil — l'essentiel du jour",
-  "short_name": "le fil",
+  "name": "What a f*cking News",
+  "short_name": "WAF News",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
