@@ -118,9 +118,8 @@ const rank = t => t === prefs?.gold ? -2 : t === 'good-news' ? -1 : t === 'deces
 
 function renderFeed(data) {
   lastData = data;
-  const mine = new Set(prefs?.cats || []);
   const items = data.items
-    .filter(it => theme === 'all' || (theme === 'mine' ? mine.has(it.theme) || it.common : it.theme === theme))
+    .filter(it => theme === 'all' || (theme === 'mine' ? it.theme === prefs?.gold || it.common : it.theme === theme))
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
   feed.innerHTML = items.length ? items.map(card).join('')
