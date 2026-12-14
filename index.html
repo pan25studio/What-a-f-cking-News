@@ -21,6 +21,9 @@
   <div class="bar">
     <h1 class="logo">What a f*cking-News</h1>
     <div class="actions">
+    <button class="cal-btn" id="bellBtn" aria-label="Notifications du matin" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
     <button class="cal-btn" id="prefsBtn" aria-label="Mes catégories" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
@@ -42,6 +45,14 @@
   </div>
   <div class="dow" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
   <div class="grid" id="calGrid"></div>
+</dialog>
+
+<dialog id="infoDlg" class="sheet" aria-labelledby="infoTitle">
+  <div class="sheet-head">
+    <h2 id="infoTitle"></h2>
+    <button class="close" id="infoClose" aria-label="Fermer">×</button>
+  </div>
+  <p id="infoText" class="readers-hint"></p>
 </dialog>
 
 <dialog id="readersDlg" class="sheet" aria-labelledby="readersTitle">
@@ -67,6 +78,7 @@
     <label class="pk-name pk-gold">Ta catégorie d'or
       <select id="pkGold"><option value="">Coche tes catégories ↓</option></select></label>
     <button type="button" id="pkShare" class="pk-share">Partager l'app avec tes proches</button>
+    <button type="button" id="pkDelete" class="pk-delete" hidden>Supprimer mes données</button>
   </div>
   <div id="pkGroups"></div>
   </div>
@@ -76,7 +88,7 @@
   </div>
 </dialog>
 
-<footer class="foot">Textes rédigés par Claude à partir des sources citées. Graphiques tirés des données des sources ; photos libres de droits (Unsplash), créditées sur chaque news.</footer>
+<footer class="foot">Textes rédigés par une IA (Claude) à partir des sources citées, sans relecture humaine avant publication. Photos sous licence libre, créditées sur chaque news. <a href="mentions-legales.html">Mentions légales</a></footer>
 <script src="app.js" defer></script>
 </body>
 </html>

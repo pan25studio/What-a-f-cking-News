@@ -28,3 +28,11 @@ export async function onRequestPost({ request, env }) {
   await env.PREFS.put('u:' + b.id, JSON.stringify(rec));
   return json(rec);
 }
+
+// Suppression de ses propres données (bouton « Supprimer mes données »).
+export async function onRequestDelete({ request, env }) {
+  const id = new URL(request.url).searchParams.get('id') || '';
+  if (!ID.test(id)) return json({ error: 'id invalide' }, 400);
+  await env.PREFS.delete('u:' + id);
+  return json({ ok: true });
+}

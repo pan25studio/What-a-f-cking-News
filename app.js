@@ -77,6 +77,7 @@ function readTime(it) {
 const PEOPLE = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 16.5c.6-2.8 2.7-4.3 5.2-4.3s4.6 1.5 5.2 4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="7.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.5 12.3c2 .2 3.4 1.6 3.8 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const STAR = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/></svg>';
 const FLAME = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10.6 1.5c.4 3-1.7 4.3-2.8 6-.7-1-1-2-1-3-2 1.8-3.3 4.2-3.3 6.8 0 3.8 2.9 6.7 6.5 6.7s6.5-2.9 6.5-6.7c0-4.4-3.2-7.6-5.9-9.8zm-.6 14.7c-1.6 0-2.8-1.2-2.8-2.8 0-1.8 1.4-2.9 2.5-4.3.3 1.1 1 1.8 1.8 2.5.8.6 1.3 1.2 1.3 1.8 0 1.6-1.2 2.8-2.8 2.8z" fill="currentColor"/></svg>';
+const SPARK = '<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M10 1.5l1.9 5.1 5.1 1.9-5.1 1.9L10 15.5l-1.9-5.1L3 8.5l5.1-1.9zM16 13l.8 2.2 2.2.8-2.2.8L16 19l-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></svg>';
 const readersBtn = t => {
   const n = READERS[t]?.length;
   return n ? `<button class="readers" data-r="${esc(t)}" aria-haspopup="dialog" aria-label="${n} lecteur${n > 1 ? 's' : ''}, voir qui">${PEOPLE}${n}</button>` : '';
@@ -89,7 +90,7 @@ function card(it, i) {
   return `<article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
     <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
     ${im ? `<figure class="photo"><img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
-      <figcaption>Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : ''}
+      <figcaption><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span> · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : '<p class="ai-only"><span class="ai">' + SPARK + 'Rédigé par IA</span></p>'}
     <div class="body">
       <h2>${esc(it.title)}</h2>
       ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
@@ -171,6 +172,45 @@ $('#chips').addEventListener('click', e => {
   theme = b.dataset.t; renderChips();
   renderFeed(lastData); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+// ---------- notifications ----------
+function info(title, text) { $('#infoTitle').textContent = title; $('#infoText').textContent = text; $('#infoDlg').showModal(); }
+$('#infoClose').onclick = () => $('#infoDlg').close();
+$('#infoDlg').addEventListener('click', e => { if (e.target === $('#infoDlg')) $('#infoDlg').close(); });
+const b64ToBytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+async function paintBell() {
+  const reg = await navigator.serviceWorker?.getRegistration();
+  const on = !!(await reg?.pushManager?.getSubscription());
+  $('#bellBtn').classList.toggle('on', on);
+  return on;
+}
+$('#bellBtn').onclick = async () => {
+  if (!('PushManager' in window) || !('serviceWorker' in navigator)) {
+    return info('Notifications', /iPhone|iPad/.test(navigator.userAgent) && !standalone()
+      ? "Ajoute d'abord l'app à ton écran d'accueil (bouton Partager → « Sur l'écran d'accueil »), ouvre-la depuis l'icône, puis touche à nouveau la cloche."
+      : "Ton navigateur ne permet pas les notifications. Essaie depuis l'app installée sur l'écran d'accueil.");
+  }
+  if (await paintBell()) return info('Notifications activées', 'Tu reçois une notification chaque matin dès que tes news sont prêtes. Pour les couper : Réglages du téléphone → Notifications → What a f*cking-News.');
+  try {
+    if (await Notification.requestPermission() !== 'granted') return info('Notifications refusées', 'Tu peux les autoriser plus tard dans les réglages du téléphone, rubrique Notifications.');
+    const reg = await navigator.serviceWorker.ready;
+    const { pub } = await getJSON('api/push');
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(pub) });
+    const r = await fetch('api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub) });
+    if (!r.ok) throw new Error(r.status);
+    await paintBell();
+    info('C\'est noté !', 'Tu recevras une notification chaque matin vers 6h30, dès que tes news sont prêtes.');
+  } catch { info('Oups', "L'activation n'a pas marché. Réessaie depuis l'app installée sur l'écran d'accueil."); }
+};
+
+// ---------- suppression de ses données ----------
+$('#pkDelete').onclick = async () => {
+  if (!prefs) return;
+  try { await fetch('api/prefs?id=' + encodeURIComponent(prefs.id), { method: 'DELETE' }); } catch {}
+  try { localStorage.removeItem(PREFS_KEY); } catch {}
+  location.reload();
+};
+
 $('#readersClose').onclick = () => $('#readersDlg').close();
 $('#readersDlg').addEventListener('click', e => { if (e.target === $('#readersDlg')) $('#readersDlg').close(); });
 function showReaders(t) {
@@ -238,7 +278,7 @@ $('#pkSave').onclick = async () => {
 $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
-$('#prefsBtn').onclick = () => { renderPicker(); $('#picker').showModal(); };
+$('#prefsBtn').onclick = () => { renderPicker(); $('#pkDelete').hidden = !prefs; $('#picker').showModal(); };
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
@@ -269,5 +309,5 @@ $('#feed').addEventListener('click', e => {
   const [hd, he] = location.hash.slice(1).split('/');
   const first = editions[0];
   show(editions.some(e => e.date === hd) ? hd : first.date, he || first.edition);
-  navigator.serviceWorker?.register('sw.js').catch(() => {}); // refusé dans l'aperçu Claude : sans conséquence
+  navigator.serviceWorker?.register('sw.js').then(paintBell).catch(() => {}); // refusé dans l'aperçu Claude : sans conséquence
 })();

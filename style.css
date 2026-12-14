@@ -150,3 +150,8 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--fill);color:var(--muted);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
 .pills button[aria-pressed=true] .cnt{background:rgba(255,255,255,.25);color:#fff}
 .pk-gold select{padding-right:40px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.cal-btn.on{background:var(--ink);color:var(--bg)}
+.ai{display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.ai-only{margin:0;padding:0 var(--pad);font-size:12px;color:var(--muted)}
+.pk-delete{display:block;margin-top:6px;font-size:14px;font-weight:600;color:#d70015;padding:4px 0}
+.foot a{color:inherit;text-decoration:underline}

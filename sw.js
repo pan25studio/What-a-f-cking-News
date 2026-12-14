@@ -1,5 +1,5 @@
 // Coquille en cache pour l'ouverture hors ligne ; données toujours récupérées en priorité sur le réseau.
-const CACHE = 'wafn-v2';
+const CACHE = 'wafn-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -18,4 +18,15 @@ self.addEventListener('fetch', e => {
       return r;
     }).catch(() => caches.match(e.request))
   );
+});
+
+// Notification du matin (envoyée sans contenu : le texte est ici).
+self.addEventListener('push', e => {
+  e.waitUntil(self.registration.showNotification('What a f*cking-News', {
+    body: 'Tes news du jour sont prêtes ☕', icon: 'icons/icon-192.png?v=2', badge: 'icons/icon-192.png?v=2', tag: 'edition'
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(ws => ws.length ? ws[0].focus() : clients.openWindow('./')));
 });

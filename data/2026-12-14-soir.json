@@ -197,7 +197,8 @@
         "credit_url": "https://commons.wikimedia.org/wiki/File:Hemicycle_assemblee_nationale.JPG",
         "source_name": "Wikimedia Commons",
         "source_url": "https://commons.wikimedia.org/wiki/File:Hemicycle_assemblee_nationale.JPG"
-      }
+      },
+      "common": true
     },
     {
       "theme": "economie-fr",
@@ -349,7 +350,8 @@
         "credit_url": "https://commons.wikimedia.org/wiki/File:2014_NBA_Playoffs_Dallas_Mavericks_vs._San_Antonio_Spurs.jpg",
         "source_name": "Wikimedia Commons",
         "source_url": "https://commons.wikimedia.org/wiki/File:2014_NBA_Playoffs_Dallas_Mavericks_vs._San_Antonio_Spurs.jpg"
-      }
+      },
+      "common": true
     },
     {
       "theme": "jeu-video",
@@ -423,7 +425,8 @@
         "credit_url": "https://commons.wikimedia.org/wiki/File:Ubisoft_Montreal.jpg",
         "source_name": "Wikimedia Commons",
         "source_url": "https://commons.wikimedia.org/wiki/File:Ubisoft_Montreal.jpg"
-      }
+      },
+      "common": true
     },
     {
       "theme": "design-graphique",
@@ -562,7 +565,8 @@
           "url": "https://fr.wikipedia.org/wiki/Raoni_Metuktire"
         }
       ],
-      "subtitle": "Le chef kayapo s'est éteint au Mato Grosso, sur la terre qu'il a défendue toute sa vie."
+      "subtitle": "Le chef kayapo s'est éteint au Mato Grosso, sur la terre qu'il a défendue toute sa vie.",
+      "common": true
     }
   ]
 }

@@ -54,3 +54,5 @@ Chaque news a **une photo** (`image`, obligatoire) et **un chiffre clé** (`figu
 1. Écrire le JSON (`items` dans n'importe quel ordre : le site place la Good News en tête et le décès à la fin).
 2. `python3 scripts/update_index.py` : valide le fichier, supprime les éditions de plus de 30 jours, régénère `data/index.json`. S'il échoue, corriger et relancer.
 3. `git add -A && git commit -m "Édition du <date> (<matin|soir>)" && git push`. Cloudflare Pages republie automatiquement.
+4. **Notifications** : attendre 60 secondes (le temps que Cloudflare republie), puis WebFetch sur `https://waf-news.pages.dev/api/notify?d=AAAA-MM-JJ` (date de l'édition). Si la réponse dit « pas encore publiée », attendre 60 secondes et réessayer, 5 fois au maximum. Une réponse « déjà notifié » est normale : ne rien faire de plus.
+5. **Mention IA** : ne rien ajouter dans les textes, le site affiche déjà « Rédigé par IA » sur chaque news.
