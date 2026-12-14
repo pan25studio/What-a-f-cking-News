@@ -21,7 +21,7 @@ def check_edition(d: dict, fname: str) -> None:
     assert d.get("date") and d.get("edition") in ("matin", "soir"), f"{fname}: date/edition"
     items = d.get("items") or []
     themes = [i.get("theme") for i in items]
-    assert 1 <= len(items) <= CATALOG["per_edition_cap"], f"{fname}: entre 1 et {CATALOG['per_edition_cap']} news"
+    assert items, f"{fname}: aucune news"
     assert set(themes) <= THEMES, f"{fname}: catégories inconnues {set(themes) - THEMES}"
     assert len(themes) == len(set(themes)), f"{fname}: une seule news par catégorie"
     for i in items:

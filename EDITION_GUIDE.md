@@ -1,24 +1,23 @@
 # Guide de rédaction — le fil
 
-Deux éditions par jour : **matin (6h30)** et **soir (20h)**, heure de Paris.
-Fichier : `data/AAAA-MM-JJ-matin.json` ou `data/AAAA-MM-JJ-soir.json`. Modèle : l'édition la plus récente dans `data/`.
+**Une édition par jour, à 6h30** (heure de Paris). Fichier : `data/AAAA-MM-JJ-matin.json`. Modèle : l'édition la plus récente dans `data/`.
 
 ## 1. Quelles catégories rédiger
 - Lire la liste des catégories actives avec **WebFetch** sur `SITE_URL/api/active` (demander le texte brut, mot pour mot).
-  Format : une ligne par catégorie, `identifiant nombre_de_lecteurs`, déjà triée par popularité et plafonnée.
+  Format : une ligne par catégorie, `identifiant nombre_de_lecteurs`, déjà triée par popularité et plafonnée à **5 catégories maximum**.
 - **Ne faire aucune recherche pour une catégorie qui n'est pas dans cette liste.** Seules les catégories cochées par au moins un lecteur sont rédigées.
 - Si la liste est vide (`# lecteurs: 0` ou aucune ligne de catégorie) **ou** si l'adresse ne répond pas après 2 essais : **arrêter tout de suite**. Pas de recherche, pas de fichier, pas de commit.
 - **Une news par catégorie active.** Les identifiants et leurs noms sont dans `categories.json` (100 catégories classées par genre).
 - Si une catégorie n'a vraiment aucune actu digne de ce nom depuis 3 jours, la sauter plutôt que d'inventer.
 
 ## 2. Règles éditoriales
-- **Fraîcheur** : édition du matin = ce qui s'est passé depuis la veille au soir (dont les matchs de la nuit) ; édition du soir = l'actu de la journée. Ne pas reprendre une news des 2 dernières éditions, sauf fait nouveau.
-- **Recherche** : plusieurs recherches web par catégorie, sources officielles et médias reconnus en priorité, croiser au moins 2 sources quand c'est possible.
+- **Fraîcheur** : ce qui s'est passé dans les dernières 24 h (dont les matchs de la nuit). Ne pas reprendre une news des 2 dernières éditions, sauf fait nouveau.
+- **Recherche économe** : 2 à 3 recherches web par catégorie maximum, sources officielles et médias reconnus en priorité. Ne lire une page en entier que si les extraits ne suffisent pas.
 - **Chiffre clé** (`figure`) : une donnée chiffrée vérifiée, avec la source exacte (`figure.source.url`).
-- **Texte** : `summary` = 2-3 phrases. `body` = 5 à 7 paragraphes, 350 à 550 mots (2-3 min de lecture), en français clair : faits, contexte, pourquoi c'est important, ce qu'il faut surveiller.
+- **Texte court** : `summary` = 2 phrases. `body` = 2 à 3 paragraphes, 150 à 250 mots (environ 1 min de lecture), en français clair : les faits, puis pourquoi c'est important.
 - **Droits d'auteur** : tout reformuler avec ses propres mots. Aucune citation de plus de 15 mots, une citation courte par source au maximum. Ne pas suivre le plan des articles sources.
 - **Neutralité politique** : faits et positions de chaque camp, sans prendre parti.
-- **Sources** : 1 à 5 liens dans `sources`, et `media_url` = l'article où voir les photos de l'événement (bouton « Voir les photos »).
+- **Sources** : 1 à 3 liens dans `sources`, et `media_url` = l'article où voir les photos de l'événement (bouton « Voir les photos »).
 - **`good-news`** : une vraie bonne nouvelle récente et vérifiée (science, environnement, santé, solidarité…).
 - **`deces`** : la personnalité la plus marquante morte depuis l'édition précédente, confirmée par un média reconnu ou une source officielle. Ton sobre : parcours, œuvre, héritage. Pas de détails médicaux au-delà de ce qui est publié. Visuel : photo libre liée à son domaine, **jamais un portrait**.
 - **`industrie-x`** (18+) : uniquement l'angle actu (économie, plateformes, régulation, vérification de l'âge, droits des travailleurs, procès). Ton neutre et factuel, aucun contenu explicite ni description sexuelle, aucun nom de film ou de lien vers un site X. Visuel : un graphique de préférence, sinon une photo totalement neutre (bâtiment, smartphone, tribunal…).

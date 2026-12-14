@@ -121,7 +121,7 @@ function renderFeed(data) {
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
   feed.innerHTML = items.length ? items.map(card).join('')
-    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Les nouvelles catégories cochées arrivent à la prochaine édition (6h30 ou 20h).<br><button class="photos" data-show-all>Voir toute l'édition</button></p>`;
+    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, l'édition couvre les 5 catégories les plus choisies par l'ensemble des lecteurs.<br><button class="photos" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
 }
 
@@ -135,11 +135,7 @@ async function show(date, ed) {
   if (!avail.includes(ed)) ed = avail.includes('soir') ? 'soir' : avail[0];
   current = { date, edition: ed };
   history.replaceState(null, '', `#${date}/${ed}`);
-  for (const b of document.querySelectorAll('.seg button')) {
-    b.disabled = !avail.includes(b.dataset.ed);
-    b.setAttribute('aria-selected', b.dataset.ed === ed);
-  }
-  $('#dateline').textContent = `${longDate(date)} · édition du ${ed}`;
+  $('#dateline').textContent = longDate(date);
   $('#feed').setAttribute('aria-busy', 'true');
   try {
     renderFeed(await getJSON(`data/${date}-${ed}.json`));
@@ -160,7 +156,7 @@ function renderCalendar() {
     const iso = d.toLocaleDateString('sv-SE'); // AAAA-MM-JJ en heure locale
     const eds = byDate[iso];
     html += eds
-      ? `<button data-d="${iso}" ${current?.date === iso ? 'aria-current="date"' : ''}>${d.getDate()}<span class="dots">${eds.includes('matin') ? '<i class="dot m"></i>' : ''}${eds.includes('soir') ? '<i class="dot s"></i>' : ''}</span></button>`
+      ? `<button data-d="${iso}" ${current?.date === iso ? 'aria-current="date"' : ''}>${d.getDate()}</button>`
       : `<span>${d.getDate()}</span>`;
   }
   $('#calGrid').innerHTML = html;
@@ -171,9 +167,6 @@ $('#chips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   theme = b.dataset.t; renderChips();
   renderFeed(lastData); window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-document.querySelector('.seg').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (b && !b.disabled) show(current.date, b.dataset.ed);
 });
 $('#calBtn').onclick = () => { renderCalendar(); $('#cal').showModal(); };
 $('#calClose').onclick = () => $('#cal').close();
