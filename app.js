@@ -88,7 +88,7 @@ function card(it, i) {
   return `<article class="card" style="--i:${i}" data-theme="${esc(it.theme)}">
     ${visual(it)}
     <div class="body">
-      <div class="meta"><span class="t">${esc(THEMES[it.theme] || it.theme)}</span><span>· ${readTime(it)} min</span></div>
+      <div class="meta"><span class="t">${esc(THEMES[it.theme] || it.theme)}</span><span>· ${readTime(it)} min</span>${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : ''}</div>
       <div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>
         <a href="${safeUrl(it.figure.source.url)}" target="_blank" rel="noopener">Source : ${esc(it.figure.source.name)}</a></div>
       <h2>${esc(it.title)}</h2>
@@ -110,8 +110,8 @@ function renderChips() {
   $('#chips').innerHTML = all.map(([k, v]) => `<button data-t="${k}" aria-pressed="${k === theme}">${v}</button>`).join('');
 }
 
-// Good News toujours en tête, décès du jour toujours à la fin, le reste dans l'ordre du catalogue.
-const rank = t => t === 'good-news' ? -1 : t === 'deces' ? 1e3 : ORDER.indexOf(t);
+// Good News en tête, puis la catégorie d'or du lecteur ; décès du jour à la fin ; le reste dans l'ordre du catalogue.
+const rank = t => t === 'good-news' ? -2 : t === prefs?.gold ? -1 : t === 'deces' ? 1e3 : ORDER.indexOf(t);
 
 function renderFeed(data) {
   lastData = data;
@@ -121,7 +121,7 @@ function renderFeed(data) {
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
   feed.innerHTML = items.length ? items.map(card).join('')
-    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, l'édition couvre les 5 catégories les plus choisies par l'ensemble des lecteurs.<br><button class="photos" data-show-all>Voir toute l'édition</button></p>`;
+    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, l'édition couvre ta catégorie d'or et les 4 catégories les plus choisies par l'ensemble des lecteurs.<br><button class="photos" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
 }
 
@@ -185,9 +185,13 @@ function renderPicker() {
   updatePicker();
 }
 function updatePicker() {
-  const n = document.querySelectorAll('#pkGroups [aria-pressed=true]').length;
-  const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim();
-  $('#pkCount').textContent = `${n} / ${CATALOG.max}` + (n < CATALOG.min ? ` · encore ${CATALOG.min - n} minimum` : '');
+  const chosen = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
+  const n = chosen.length, g = $('#pkGold'), keep = g.value || prefs?.gold || '';
+  g.innerHTML = n ? '<option value="">Choisis-la parmi tes catégories</option>' + chosen.map(c => `<option value="${c}">${esc(THEMES[c])}</option>`).join('')
+    : '<option value="">Coche d\'abord tes catégories ci-dessous</option>';
+  g.value = chosen.includes(keep) ? keep : '';
+  const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim() && g.value;
+  $('#pkCount').textContent = `${n} / ${CATALOG.max}` + (n < CATALOG.min ? ` · encore ${CATALOG.min - n} minimum` : !g.value ? " · choisis ta catégorie d'or" : '');
   $('#pkSave').disabled = !ok;
   for (const b of document.querySelectorAll('#pkGroups [aria-pressed=false]')) b.disabled = n >= CATALOG.max;
 }
@@ -203,9 +207,10 @@ $('#pkGroups').addEventListener('click', e => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); updatePicker();
 });
 $('#pkName').addEventListener('input', updatePicker);
+$('#pkGold').addEventListener('change', updatePicker);
 $('#pkSave').onclick = async () => {
   const cats = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
-  prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats };
+  prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
   localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
   syncPrefs();

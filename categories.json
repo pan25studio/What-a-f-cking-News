@@ -1,7 +1,6 @@
 {
  "min": 3,
  "max": 10,
- "per_edition_cap": 5,
  "groups": [
   {
    "name": "Actu & société",
@@ -490,5 +489,6 @@
     }
    ]
   }
- ]
+ ],
+ "popular_cap": 4
 }

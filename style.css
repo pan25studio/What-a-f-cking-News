@@ -117,3 +117,9 @@ details .art{animation:fade .35s ease both}
 .pk-save{background:var(--accent);color:#fff;font-weight:700;padding:12px 20px;border-radius:99px}
 .pk-save:disabled{background:var(--line);color:var(--muted)}
 .empty .photos{margin-top:16px;cursor:pointer}
+
+.pk-gold{margin-top:14px}
+.pk-gold select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.meta .gold{margin-left:auto;background:#f5c542;color:#111;padding:3px 8px;border-radius:99px;letter-spacing:.04em}

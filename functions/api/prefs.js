@@ -23,7 +23,8 @@ export async function onRequestPost({ request, env }) {
   if (!name) return json({ error: 'prénom manquant' }, 400);
   if (cats.length < catalog.min || cats.length > catalog.max)
     return json({ error: `choisis entre ${catalog.min} et ${catalog.max} catégories` }, 400);
-  const rec = { name, cats, updated: new Date().toISOString() };
+  if (!cats.includes(b.gold)) return json({ error: "la catégorie d'or doit faire partie de tes choix" }, 400);
+  const rec = { name, cats, gold: b.gold, updated: new Date().toISOString() };
   await env.PREFS.put('u:' + b.id, JSON.stringify(rec));
   return json(rec);
 }

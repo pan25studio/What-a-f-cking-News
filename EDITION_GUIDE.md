@@ -4,7 +4,9 @@
 
 ## 1. Quelles catégories rédiger
 - Lire la liste des catégories actives avec **WebFetch** sur `SITE_URL/api/active` (demander le texte brut, mot pour mot).
-  Format : une ligne par catégorie, `identifiant nombre_de_lecteurs`, déjà triée par popularité et plafonnée à **5 catégories maximum**.
+  Format : une ligne par catégorie, `identifiant nombre_de_lecteurs [or]`.
+  - Les lignes marquées `or` sont les **catégories d'or** : chaque lecteur en a choisi une, elle doit **toujours** être couverte.
+  - Les autres lignes sont les **4 catégories les plus cochées** par l'ensemble des lecteurs.
 - **Ne faire aucune recherche pour une catégorie qui n'est pas dans cette liste.** Seules les catégories cochées par au moins un lecteur sont rédigées.
 - Si la liste est vide (`# lecteurs: 0` ou aucune ligne de catégorie) **ou** si l'adresse ne répond pas après 2 essais : **arrêter tout de suite**. Pas de recherche, pas de fichier, pas de commit.
 - **Une news par catégorie active.** Les identifiants et leurs noms sont dans `categories.json` (100 catégories classées par genre).
