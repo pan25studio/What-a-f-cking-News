@@ -1,6 +1,6 @@
 # Guide de rédaction : What a f*cking-News
 
-**Une édition par jour, à 6h30** (heure de Paris). Fichier : `data/AAAA-MM-JJ-matin.json`. Modèle : l'édition la plus récente dans `data/`.
+**Une édition par jour, à 6h30** (heure de Paris). Fichier : `data/AAAA-MM-JJ-matin.json`. Modèle de format : `docs/exemple-edition.json` (exemple uniquement, ne jamais le publier ni le recopier).
 
 ## 1. Quelles catégories rédiger
 - Si `data/AAAA-MM-JJ-matin.json` existe déjà pour la date du jour (édition spéciale publiée plus tôt dans la nuit) : **arrêter tout de suite**, rien à faire.
