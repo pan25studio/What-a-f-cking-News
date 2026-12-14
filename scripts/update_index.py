@@ -25,10 +25,10 @@ def check_edition(d: dict, fname: str) -> None:
     assert set(themes) <= THEMES, f"{fname}: catégories inconnues {set(themes) - THEMES}"
     assert len(themes) == len(set(themes)), f"{fname}: une seule news par catégorie"
     for i in items:
-        for k in ("title", "summary", "body", "figure", "sources", "media_url"):
+        for k in ("title", "subtitle", "body", "figure", "sources", "media_url", "image"):
             assert i.get(k), f"{fname}/{i['theme']}: champ '{k}' manquant"
         assert i["figure"].get("source", {}).get("url", "").startswith("https://"), f"{fname}/{i['theme']}: source du chiffre"
-        assert i.get("chart") or i.get("image"), f"{fname}/{i['theme']}: ni graphique ni image"
+        assert len(i["body"]) >= 2, f"{fname}/{i['theme']}: il faut une accroche + la suite"
         if i.get("image"):
             assert i["image"].get("credit") and i["image"].get("source_url"), f"{fname}/{i['theme']}: crédit photo"
         if i.get("chart"):

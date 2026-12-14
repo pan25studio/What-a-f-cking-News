@@ -45,16 +45,18 @@
 </dialog>
 
 <dialog id="picker" class="picker" aria-labelledby="pkTitle">
+  <div class="pk-groups">
   <div class="pk-head">
     <h2 id="pkTitle">Tes news, tes sujets</h2>
     <p>Choisis 3 à 10 catégories. Tu pourras les changer quand tu veux.</p>
     <label class="pk-name">Ton prénom<input id="pkName" maxlength="30" autocomplete="given-name" placeholder="Prénom"></label>
     <label class="pk-name pk-gold">Ta catégorie d'or · couverte chaque matin, quoi qu'il arrive
       <select id="pkGold"><option value="">Coche d'abord tes catégories ci-dessous</option></select></label>
+    <button type="button" id="pkShare" class="pk-share">Partager l'app avec tes proches</button>
   </div>
-  <div id="pkGroups" class="pk-groups"></div>
+  <div id="pkGroups"></div>
+  </div>
   <div class="pk-foot">
-    <button type="button" id="pkShare" class="pk-share">Partager l'app</button>
     <span id="pkCount" aria-live="polite"></span>
     <button type="button" id="pkSave" class="pk-save">C'est parti</button>
   </div>

@@ -24,12 +24,12 @@
         "Prochaine étape : transformer cette reconnaissance scientifique en protection concrète, car les mesures pour le lagon restent pour l'instant à l'état de propositions. La Manta Trust invite aussi les plongeurs et les hôtels à partager leurs photos pour repérer d'autres nurseries."
       ],
       "image": {
-        "url": "https://images.unsplash.com/photo-1567784055803-b9d0a50d88e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-        "alt": "Une raie manta photographiée aux Maldives",
-        "credit": "Ishan @seefromthesky",
-        "credit_url": "https://unsplash.com/@seefromthesky",
-        "source_name": "Unsplash",
-        "source_url": "https://unsplash.com/photos/black-and-white-stingray-3rSr37wFxKQ"
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manta_alfredi_fushivaru_thila.jpg?width=1200",
+        "alt": "Raie manta de récif aux Maldives",
+        "credit": "asands",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Manta_alfredi_fushivaru_thila.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Manta_alfredi_fushivaru_thila.jpg"
       },
       "media_url": "https://www.karmactive.com/maldives-manta-ray-nursery-maamunagau-lagoon-confirmed/",
       "sources": [
@@ -49,7 +49,8 @@
           "name": "Karmactive",
           "url": "https://www.karmactive.com/maldives-manta-ray-nursery-maamunagau-lagoon-confirmed/"
         }
-      ]
+      ],
+      "subtitle": "La survie des raies mantas passe désormais par un lagon précis de l'atoll de Raa."
     },
     {
       "theme": "ia",
@@ -105,7 +106,16 @@
           }
         ]
       },
-      "media_url": "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/"
+      "media_url": "https://cyberscoop.com/tracebit-research-retro-video-games-distract-ai-hacking-agents/",
+      "subtitle": "Face à six jeux rétro, des IA chargées d'attaquer un serveur ont préféré jouer.",
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/NetHack_3.4.3_Tile_capture_ecran.png?width=1200",
+        "alt": "Capture d'écran du jeu NetHack",
+        "credit": "bayo, d'après le jeu des développeurs de NetHack",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:NetHack_3.4.3_Tile_capture_ecran.png",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:NetHack_3.4.3_Tile_capture_ecran.png"
+      }
     },
     {
       "theme": "politique-fr",
@@ -178,7 +188,16 @@
           }
         ]
       },
-      "media_url": "https://fr.euronews.com/2026/12/14/france-les-deux-premieres-motions-de-censure-du-jour-rejetees-par-les-deputes"
+      "media_url": "https://fr.euronews.com/2026/12/14/france-les-deux-premieres-motions-de-censure-du-jour-rejetees-par-les-deputes",
+      "subtitle": "Sans les voix du RN, la gauche reste loin des 288 voix nécessaires pour renverser le gouvernement.",
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hemicycle_assemblee_nationale.JPG?width=1200",
+        "alt": "L'hémicycle de l'Assemblée nationale",
+        "credit": "Coucouoeuf",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Hemicycle_assemblee_nationale.JPG",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hemicycle_assemblee_nationale.JPG"
+      }
     },
     {
       "theme": "economie-fr",
@@ -238,7 +257,16 @@
           }
         ]
       },
-      "media_url": "https://www.insee.fr/fr/statistiques/9165918"
+      "media_url": "https://www.insee.fr/fr/statistiques/9165918",
+      "subtitle": "Trois trimestres sans croissance : l'Insee confirme une économie quasiment à l'arrêt.",
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/INSEE_White.jpg?width=1200",
+        "alt": "L'immeuble Le White, siège de l'Insee à Montrouge",
+        "credit": "Boubloub",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:INSEE_White.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:INSEE_White.jpg"
+      }
     },
     {
       "theme": "nba",
@@ -312,7 +340,16 @@
           }
         ]
       },
-      "media_url": "https://www.nba.com/game/lac-vs-sas-0022600353"
+      "media_url": "https://www.nba.com/game/lac-vs-sas-0022600353",
+      "subtitle": "Le Français porte les Spurs, menés de 24 points, jusqu'à la victoire en prolongation.",
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2014_NBA_Playoffs_Dallas_Mavericks_vs._San_Antonio_Spurs.jpg?width=1200",
+        "alt": "Un match des Spurs dans leur salle de San Antonio",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:2014_NBA_Playoffs_Dallas_Mavericks_vs._San_Antonio_Spurs.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2014_NBA_Playoffs_Dallas_Mavericks_vs._San_Antonio_Spurs.jpg"
+      }
     },
     {
       "theme": "jeu-video",
@@ -377,7 +414,16 @@
           }
         ]
       },
-      "media_url": "https://siecledigital.fr/2026/12/10/en-difficulte-financiere-ubisoft-obtient-un-nouvel-investissement-de-448-millions-deuros-de-tencent/"
+      "media_url": "https://siecledigital.fr/2026/12/10/en-difficulte-financiere-ubisoft-obtient-un-nouvel-investissement-de-448-millions-deuros-de-tencent/",
+      "subtitle": "L'éditeur français prépare un remboursement de 675 M€ et cède encore du terrain au géant chinois.",
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ubisoft_Montreal.jpg?width=1200",
+        "alt": "Les bureaux d'Ubisoft à Montréal",
+        "credit": "Shuichi Aizawa",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Ubisoft_Montreal.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ubisoft_Montreal.jpg"
+      }
     },
     {
       "theme": "design-graphique",
@@ -400,12 +446,12 @@
         "À retenir pour vos propres projets culturels : une typographie sur mesure, même dérivée d'une archive, peut porter à elle seule toute une identité."
       ],
       "image": {
-        "url": "https://images.unsplash.com/photo-1762430187249-fe08df17185c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-        "alt": "Une fresque colorée sur un immeuble au-dessus d'une rue de Manhattan",
-        "credit": "Uran Wang",
-        "credit_url": "https://unsplash.com/@uranwang",
-        "source_name": "Unsplash",
-        "source_url": "https://unsplash.com/photos/colorful-mural-on-building-with-city-street-below-jKgqH9IczVM"
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/David_Geffen_Hall_%2848047408511%29.jpg?width=1200",
+        "alt": "Le David Geffen Hall, salle du New York Philharmonic",
+        "credit": "Ajay Suresh (CC BY 2.0)",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:David_Geffen_Hall_%2848047408511%29.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:David_Geffen_Hall_%2848047408511%29.jpg"
       },
       "sources": [
         {
@@ -413,7 +459,8 @@
           "url": "https://www.creativeboom.com/news/new-york-philharmonic-swaps-its-tilted-monogram-for-a-brand-that-belongs-to-the-street/"
         }
       ],
-      "media_url": "https://www.creativeboom.com/news/new-york-philharmonic-swaps-its-tilted-monogram-for-a-brand-that-belongs-to-the-street/"
+      "media_url": "https://www.creativeboom.com/news/new-york-philharmonic-swaps-its-tilted-monogram-for-a-brand-that-belongs-to-the-street/",
+      "subtitle": "Fini le monogramme penché : JKR mise sur une typo sur mesure et des couleurs franches."
     },
     {
       "theme": "photo",
@@ -436,12 +483,12 @@
         "Ce qu'on en retient, côté pratique : la tendance de fond n'est plus la faune « carte postale » mais l'image qui raconte une tension. Ville et nature, déchets, génétique, braconnage : les lauréats travaillent souvent de nuit, en milieu urbain, avec une lumière artificielle. C'est une bonne piste pour qui veut construire une série personnelle forte sans partir au bout du monde."
       ],
       "image": {
-        "url": "https://images.unsplash.com/photo-1516283182395-4b90237bff2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-        "alt": "Un photographe utilise un appareil reflex en extérieur",
-        "credit": "Annie Spratt",
-        "credit_url": "https://unsplash.com/@anniespratt",
-        "source_name": "Unsplash",
-        "source_url": "https://unsplash.com/photos/man-using-black-dslr-camera-during-daytime-hrqMHFKC6g8"
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Himalayan_wolf%2C_Annapurna_Conservation_Area.jpg?width=1200",
+        "alt": "Un loup de l'Himalaya au Népal",
+        "credit": "Madhu Chetri",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Himalayan_wolf%2C_Annapurna_Conservation_Area.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Himalayan_wolf%2C_Annapurna_Conservation_Area.jpg"
       },
       "sources": [
         {
@@ -453,7 +500,8 @@
           "url": "https://natureinfocus.in"
         }
       ],
-      "media_url": "https://digitalcameraworld.com/photography/awards-and-competitions/8-award-winning-wildlife-photographs-chosen-from-961-photographers-across-42-countries"
+      "media_url": "https://digitalcameraworld.com/photography/awards-and-competitions/8-award-winning-wildlife-photographs-chosen-from-961-photographers-across-42-countries",
+      "subtitle": "Un hybride loup-chien photographié au Ladakh alerte sur une espèce menacée de disparaître."
     },
     {
       "theme": "deces",
@@ -476,12 +524,12 @@
         "Ce qu'il laisse : une génération de leaders autochtones qui ont appris de lui à porter leur cause sur la scène internationale. Et l'idée, aujourd'hui largement partagée, que protéger l'Amazonie passe d'abord par le respect des peuples qui y vivent."
       ],
       "image": {
-        "url": "https://images.unsplash.com/photo-1591081658714-f576fb7ea3ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-        "alt": "Vue aérienne d'une forêt dense traversée par une rivière",
-        "credit": "Ivars Utināns",
-        "credit_url": "https://unsplash.com/@ivoprod",
-        "source_name": "Unsplash",
-        "source_url": "https://unsplash.com/photos/aerial-view-of-green-trees-and-river-during-daytime-vkQgb1lZZPQ"
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_Xing%C3%BA%2C_no_Mato_Grosso.jpg?width=1200",
+        "alt": "Le fleuve Xingu dans la terre indigène Capoto-Jarina, Mato Grosso",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Rio_Xing%C3%BA%2C_no_Mato_Grosso.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rio_Xing%C3%BA%2C_no_Mato_Grosso.jpg"
       },
       "media_url": "https://www.ouest-france.fr/necrologie/le-chef-raoni-metuktire-grand-defenseur-de-lamazonie-et-des-peuples-indigenes-est-mort-6e7af1ca-695d-11f1-a957-8132d97a74be",
       "sources": [
@@ -513,7 +561,8 @@
           "name": "Wikipédia — Raoni Metuktire",
           "url": "https://fr.wikipedia.org/wiki/Raoni_Metuktire"
         }
-      ]
+      ],
+      "subtitle": "Le chef kayapo s'est éteint au Mato Grosso, sur la terre qu'il a défendue toute sa vie."
     }
   ]
 }

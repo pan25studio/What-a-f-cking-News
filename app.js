@@ -1,4 +1,4 @@
-let THEMES = {}, ORDER = [], CATALOG = null;
+let THEMES = {}, ORDER = [], GROUP = {}, CATALOG = null;
 const PREFS_KEY = 'lefil-prefs';
 const loadPrefs = () => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)); } catch { return null; } };
 let prefs = loadPrefs();
@@ -70,37 +70,33 @@ const CHARTS = { hbars, columns, lines };
 
 // ---------- rendering ----------
 function readTime(it) {
-  const words = [it.summary, ...(it.body || [])].join(' ').split(/\s+/).length;
+  const words = (it.body || []).join(' ').split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));
-}
-
-function visual(it) {
-  if (it.chart && CHARTS[it.chart.kind]) {
-    return `<div class="visual chart"><p class="chart-cap">${esc(it.chart.caption)}</p>${CHARTS[it.chart.kind](it.chart)}</div>`;
-  }
-  if (it.image) {
-    return `<div class="visual"><img src="${safeUrl(it.image.url)}" alt="${esc(it.image.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>`;
-  }
-  return '';
 }
 
 function card(it, i) {
   const host = it.media_url ? new URL(it.media_url).hostname.replace(/^www\./, '') : '';
-  return `<article class="card" style="--i:${i}" data-theme="${esc(it.theme)}">
-    ${visual(it)}
+  const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
+  const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
+  return `<article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
+    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : ''}</div>
+    ${im ? `<figure class="photo"><img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
+      <figcaption>Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : ''}
     <div class="body">
-      <div class="meta"><span class="t">${esc(THEMES[it.theme] || it.theme)}</span><span>· ${readTime(it)} min</span>${it.theme === prefs?.gold ? '<span class="gold">Ta catégorie d\'or</span>' : ''}</div>
-      <div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>
-        <a href="${safeUrl(it.figure.source.url)}" target="_blank" rel="noopener">Source : ${esc(it.figure.source.name)}</a></div>
       <h2>${esc(it.title)}</h2>
-      <p class="sum">${esc(it.summary)}</p>
-      <details><summary>Lire l'article</summary><div class="art">
-        ${(it.body || []).map(p => `<p>${esc(p)}</p>`).join('')}
-        ${it.media_url ? `<a class="photos" href="${safeUrl(it.media_url)}" target="_blank" rel="noopener">Voir les photos sur ${esc(host)} ↗</a>` : ''}
-        ${it.image ? `<p class="credit">Photo : <a href="${safeUrl(it.image.credit_url)}?utm_source=le_fil&utm_medium=referral" target="_blank" rel="noopener">${esc(it.image.credit)}</a> sur <a href="${safeUrl(it.image.source_url)}?utm_source=le_fil&utm_medium=referral" target="_blank" rel="noopener">${esc(it.image.source_name)}</a></p>` : ''}
-        ${it.chart ? `<p class="credit">Graphique réalisé à partir des données des sources citées.</p>` : ''}
-        <div class="src"><h3>Sources</h3><ul>${(it.sources || []).map(s => `<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul></div>
-      </div></details>
+      ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
+      <p class="sum">${esc(it.body[0])}</p>
+      <div class="more" id="more-${i}">${it.body.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="info">
+        <div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div>
+        ${ch ? `<div class="chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>` : ''}
+      </div>
+      <div class="more">
+        ${it.media_url ? `<div class="links">${ext(it.media_url, 'Voir les photos sur ' + esc(host) + ' ↗').replace('<a ', '<a class="pill" ')}</div>` : ''}
+        <div class="src"><h4>Sources</h4><ul>${(it.sources || []).map(x => `<li>${ext(x.url, esc(x.name))}</li>`).join('')}</ul>
+        ${ch ? '<p class="credit">Graphique réalisé à partir des données des sources citées.</p>' : ''}</div>
+      </div>
+      <button class="toggle" aria-expanded="false" aria-controls="more-${i}"><span class="open-l">Lire la suite · ${readTime(it)} min</span><span class="close-l">Réduire</span></button>
     </div>
   </article>`;
 }
@@ -122,7 +118,7 @@ function renderFeed(data) {
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
   feed.innerHTML = items.length ? items.map(card).join('')
-    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, l'édition couvre ta catégorie d'or et les 4 catégories les plus choisies par l'ensemble des lecteurs.<br><button class="photos" data-show-all>Voir toute l'édition</button></p>`;
+    : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, l'édition couvre ta catégorie d'or et les 4 catégories les plus choisies par l'ensemble des lecteurs.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
 }
 
@@ -181,7 +177,7 @@ $('#cal').addEventListener('click', e => {
 function renderPicker() {
   const sel = new Set(prefs?.cats || []);
   $('#pkName').value = prefs?.name || '';
-  $('#pkGroups').innerHTML = CATALOG.groups.map(g => `<section><h3>${esc(g.name)}</h3><div class="pills">${
+  $('#pkGroups').innerHTML = CATALOG.groups.map((g, gi) => `<section style="--c:var(--g${gi})"><h3>${esc(g.name)}</h3><div class="pills">${
     g.cats.map(c => `<button type="button" data-c="${c.id}" aria-pressed="${sel.has(c.id)}">${esc(c.name)}</button>`).join('')}</div></section>`).join('');
   updatePicker();
 }
@@ -192,7 +188,7 @@ function updatePicker() {
     : '<option value="">Coche d\'abord tes catégories ci-dessous</option>';
   g.value = chosen.includes(keep) ? keep : '';
   const ok = n >= CATALOG.min && n <= CATALOG.max && $('#pkName').value.trim() && g.value;
-  $('#pkCount').textContent = `${n} / ${CATALOG.max}` + (n < CATALOG.min ? ` · encore ${CATALOG.min - n} minimum` : !g.value ? " · choisis ta catégorie d'or" : '');
+  $('#pkCount').textContent = n < CATALOG.min ? `${n}/${CATALOG.max} · encore ${CATALOG.min - n}` : !g.value ? "Choisis ta catégorie d'or en haut" : `${n}/${CATALOG.max} catégories`;
   $('#pkSave').disabled = !ok;
   for (const b of document.querySelectorAll('#pkGroups [aria-pressed=false]')) b.disabled = n >= CATALOG.max;
 }
@@ -223,12 +219,19 @@ $('#prefsBtn').onclick = () => { renderPicker(); $('#picker').showModal(); };
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
+  const t = e.target.closest('.toggle');
+  if (t) {
+    const card = t.closest('.card'), open = card.classList.toggle('open');
+    t.setAttribute('aria-expanded', open);
+    if (!open) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); // en refermant, on revient au début de la carte
+  }
 });
 
 (async function init() {
   CATALOG = await getJSON('categories.json');
   ORDER = CATALOG.groups.flatMap(g => g.cats.map(c => c.id));
   THEMES = Object.fromEntries(CATALOG.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
+  GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
   if (!prefs) { renderPicker(); $('#picker').showModal(); }
   else if (!prefs.synced) syncPrefs();
