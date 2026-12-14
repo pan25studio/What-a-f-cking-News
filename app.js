@@ -213,7 +213,7 @@ $('#pkSave').onclick = async () => {
   syncPrefs();
 };
 $('#pkShare').onclick = () => navigator.share
-  ? navigator.share({ title: 'What a f*cking News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
+  ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
 $('#prefsBtn').onclick = () => { renderPicker(); $('#picker').showModal(); };
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
