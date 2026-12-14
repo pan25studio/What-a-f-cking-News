@@ -5,21 +5,16 @@
 // Personne n'a rien coché : liste vide, aucune recherche.
 // Réponse en texte brut (« id nombre_de_lecteurs or|tirage ») pour la tâche planifiée.
 import catalog from '../../categories.json';
+import { listReaders } from '../../lib/readers.js';
 
 export async function onRequestGet({ env }) {
   const count = {}, gold = {};
-  let readers = 0, cursor;
-  do {
-    const page = await env.PREFS.list({ prefix: 'u:', cursor });
-    for (const k of page.keys) {
-      const v = await env.PREFS.get(k.name, 'json');
-      if (!v) continue;
-      readers++;
-      for (const c of v.cats) count[c] = (count[c] || 0) + 1;
-      if (v.gold) gold[v.gold] = (gold[v.gold] || 0) + 1;
-    }
-    cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  const list = await listReaders(env);
+  for (const v of list) {
+    for (const c of v.cats) count[c] = (count[c] || 0) + 1;
+    if (v.gold) gold[v.gold] = (gold[v.gold] || 0) + 1;
+  }
+  const readers = list.length;
 
   const order = catalog.groups.flatMap(g => g.cats.map(c => c.id));
   const byPop = (a, b) => count[b] - count[a] || order.indexOf(a) - order.indexOf(b);

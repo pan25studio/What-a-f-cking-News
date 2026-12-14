@@ -277,16 +277,34 @@ $('#pkGold').addEventListener('change', updatePicker);
 $('#pkSave').onclick = async () => {
   const cats = [...document.querySelectorAll('#pkGroups [aria-pressed=true]')].map(b => b.dataset.c);
   const firstTime = !prefs;
-  prefs = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
+  const next = { id: prefs?.id || crypto.randomUUID(), name: $('#pkName').value.trim(), cats, gold: $('#pkGold').value };
+  const claim = $('#pkCode').value.trim();
+  $('#pkSave').disabled = true;
+  let r = null;
+  try { r = await fetch('api/prefs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...next, claim }) }); } catch {}
+  $('#pkSave').disabled = false;
+  if (r?.status === 409) { // pseudo déjà pris par quelqu'un d'autre (ou par toi sur un autre appareil)
+    $('#pkClaimText').textContent = claim ? 'Code incorrect. Vérifie-le dans les réglages de ton autre appareil, ou choisis un autre pseudo.'
+      : "Ce pseudo est déjà pris. Si c'est toi sur un autre appareil, entre ton code de récupération (il est dans les réglages de cet appareil). Sinon, choisis un autre pseudo.";
+    $('#pkClaim').hidden = false; $('#pkName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  $('#pkClaim').hidden = true; $('#pkCode').value = '';
+  prefs = { ...next, synced: !!r?.ok }; // hors ligne : réessayé au prochain lancement
   savePrefs();
   $('#picker').close(); theme = 'mine'; renderChips(); if (lastData) renderFeed(lastData);
   if (firstTime) setTimeout(() => info('Une notif chaque matin ?', 'Reçois « Tes news du jour sont prêtes » vers 6h30, dès que ton édition est publiée. Tu pourras les couper quand tu veux.', true), 500);
-  syncPrefs().then(() => getJSON('api/readers')).then(r => { READERS = r; if (lastData) renderFeed(lastData); }).catch(() => {});
+  getJSON('api/readers').then(x => { READERS = x; if (lastData) renderFeed(lastData); }).catch(() => {});
 };
 $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
-$('#prefsBtn').onclick = () => { renderPicker(); $('#pkDelete').hidden = !prefs; $('#picker').showModal(); };
+$('#prefsBtn').onclick = () => {
+  renderPicker(); $('#pkDelete').hidden = !prefs; $('#pkClaim').hidden = true;
+  $('#pkMyCode').hidden = !prefs;
+  if (prefs) $('#pkMyCode').innerHTML = `Ton code pour retrouver ton profil sur un autre téléphone : <b>${prefs.id.replace(/-/g, '').slice(-6).toUpperCase()}</b>`;
+  $('#picker').showModal();
+};
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }

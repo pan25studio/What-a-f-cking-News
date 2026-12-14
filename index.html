@@ -21,16 +21,19 @@
 <script>
 // Écran d'accueil à chaque ouverture : affiché avant tout le reste, retiré par app.js.
 { let n = ''; try { n = JSON.parse(localStorage.getItem('lefil-prefs'))?.name || ''; } catch {}
-  const t = (n ? `Hello ${n},` : 'Hello,') + ' prêt pour tes news ?';
-  document.getElementById('splashText').innerHTML = t.split(' ').map((w, i) =>
-    `<span style="--d:${i * 110}ms">${w.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}</span>`).join(' '); }
+  const e = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const words = ['Hello' + (n ? '' : ','), ...(n ? [{ nm: n + ',' }] : []), 'prêt', 'pour', 'tes', 'news', '?'];
+  // le pseudo en bleu, qui sautille ; le reste apparaît mot par mot
+  document.getElementById('splashText').innerHTML = words.map((w, i) => typeof w === 'string'
+    ? `<span style="--d:${i * 110}ms">${e(w)}</span>`
+    : `<span class="nm" style="--d:${i * 110}ms"><i>${e(w.nm.slice(0, -1))}</i>,</span>`).join(' '); }
 </script>
 <header class="top">
   <div class="bar">
     <h1 class="logo">What a f*cking-News</h1>
     <div class="actions">
     <button class="cal-btn" id="bellBtn" aria-label="Notifications du matin" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15.2V10a6 6 0 0 1 12 0v5.2l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
     <button class="cal-btn" id="prefsBtn" aria-label="Mes catégories" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -86,7 +89,12 @@
       <li><b>Tes autres catégories</b> font monter leur popularité : plus elles sont suivies, plus elles ont de chances d'être à la une. Le compteur « X lecteurs » te montre qui suit quoi.</li>
     </ol>
     <p>Choisis 3 à 10 catégories, puis ta catégorie d'or. Tu pourras changer quand tu veux.</p>
-    <label class="pk-name">Ton prénom<input id="pkName" maxlength="30" autocomplete="given-name" placeholder="Prénom"></label>
+    <label class="pk-name">Ton pseudo<input id="pkName" maxlength="30" autocomplete="nickname" placeholder="Pseudo"></label>
+    <div class="pk-claim" id="pkClaim" hidden>
+      <p id="pkClaimText"></p>
+      <label class="pk-name">Code de récupération<input id="pkCode" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" placeholder="ABC123"></label>
+    </div>
+    <p class="pk-mycode" id="pkMyCode" hidden></p>
     <label class="pk-name pk-gold">Ta catégorie d'or
       <select id="pkGold"><option value="">Coche tes catégories ↓</option></select></label>
     <button type="button" id="pkShare" class="pk-share">Partager l'app avec tes proches</button>
