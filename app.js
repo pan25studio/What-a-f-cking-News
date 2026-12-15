@@ -87,27 +87,29 @@ function card(it, i) {
   const host = it.media_url ? new URL(it.media_url).hostname.replace(/^www\./, '') : '';
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
   const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
-  return `<article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
-    <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
-    ${im ? `<figure class="photo"><img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
-      <figcaption><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span> · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}</figcaption></figure>` : '<p class="ai-only"><span class="ai">' + SPARK + 'Rédigé par IA</span></p>'}
-    <div class="body">
+  return `<section class="slide"><article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
+    <div class="head${im ? ' hero' : ''}">
+      ${im ? `<img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.closest('.head').classList.remove('hero');this.remove()">` : ''}
+      <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
       <h2>${esc(it.title)}</h2>
+    </div>
+    <p class="credit-line"><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
+    <div class="body">
       ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
       <p class="sum">${esc(it.body[0])}</p>
       <div class="more" id="more-${i}">${it.body.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="info">
         <div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div>
-        ${ch ? `<div class="chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>` : ''}
       </div>
       <div class="more">
+        ${ch ? `<div class="info chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>` : ''}
         ${it.media_url ? `<div class="links">${ext(it.media_url, 'Voir les photos sur ' + esc(host) + ' ↗').replace('<a ', '<a class="pill" ')}</div>` : ''}
         <div class="src"><h4>Sources</h4><ul>${(it.sources || []).map(x => `<li>${ext(x.url, esc(x.name))}</li>`).join('')}</ul>
         ${ch ? '<p class="credit">Graphique réalisé à partir des données des sources citées.</p>' : ''}</div>
       </div>
       <button class="toggle" aria-expanded="false" aria-controls="more-${i}"><span class="open-l">Lire la suite · ${readTime(it)} min</span><span class="close-l">Réduire</span></button>
     </div>
-  </article>`;
+  </article>${i === 0 ? '<p class="hint" aria-hidden="true">Glisse vers le haut pour la suite</p>' : ''}</section>`;
 }
 
 function renderChips() {
@@ -124,10 +126,55 @@ function renderFeed(data) {
     .filter(it => theme === 'all' || (theme === 'mine' ? it.theme === prefs?.gold || it.common : it.theme === theme))
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
-  feed.innerHTML = items.length ? items.map(card).join('')
+  feed.innerHTML = items.length ? items.map(card).join('') + endSlide()
     : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, tu reçois ta catégorie d'or et 4 catégories « À la une », tirées au sort parmi les 5 plus suivies.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
+  feed.scrollTop = 0;
+  watchSlides();
 }
+
+// Dernière carte : fin de l'édition, accès au classement et mentions.
+const endSlide = () => `<section class="slide"><div class="card end">
+  <div class="end-check" aria-hidden="true">✓</div>
+  <h2>C'est tout pour aujourd'hui</h2>
+  <p>Prochaine édition demain à 6h30.</p>
+  ${theme === 'mine' ? '<button class="pill" data-show-all>Voir toute l\'édition</button>' : ''}
+  <button class="pill" data-rank>Voir le classement des catégories</button>
+  <p class="end-legal">Textes rédigés par une IA (Claude) à partir des sources citées, sans relecture humaine avant publication. Photos sous licence libre, créditées sur chaque news. <a href="mentions-legales.html">Mentions légales</a></p>
+</div></section>`;
+
+// Points de progression à droite (une carte = un écran, façon TikTok).
+let slideObs;
+function watchSlides() {
+  const slides = [...document.querySelectorAll('#feed .slide')];
+  $('#dots').innerHTML = slides.length > 1 ? slides.map(() => '<i></i>').join('') : '';
+  slideObs?.disconnect();
+  slideObs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = slides.indexOf(e.target);
+    [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === n));
+    if (n > 0) try { localStorage.setItem('wafn-swiped', '1'); document.body.classList.add('swiped'); } catch {}
+  }), { root: $('#feed'), threshold: .6 });
+  slides.forEach(s => slideObs.observe(s));
+}
+
+// Classement des catégories suivies (celles à 0 lecteur n'apparaissent pas) : top 5 en avant, puis le reste.
+function renderRank() {
+  const rows = Object.entries(READERS).map(([t, names]) => [t, names.length]).filter(([t, n]) => n > 0 && THEMES[t])
+    .sort((a, b) => b[1] - a[1] || ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
+  const max = rows[0]?.[1] || 1;
+  let place = 0;
+  const ranked = rows.map(([t, n], k) => { if (k === 0 || n !== rows[k - 1][1]) place = k + 1; return { t, n, place }; }); // ex aequo = même place
+  const row = ({ t, n, place }, top) => `<button class="rk${top ? ' top' : ''}" data-r="${esc(t)}" style="--c:var(--g${GROUP[t] ?? 0});--w:${Math.round(n / max * 100)}%"
+    aria-label="${place}e : ${esc(THEMES[t])}, ${n} lecteur${n > 1 ? 's' : ''}. Voir qui">
+    <span class="rk-n${top && place <= 3 ? ' m' + place : ''}">${place}</span>
+    <span class="rk-name">${esc(THEMES[t])}${top ? `<small>${esc(CATALOG.groups[GROUP[t]]?.name || '')}</small>` : ''}</span>
+    <span class="rk-c">${PEOPLE}${n}</span></button>`;
+  $('#rankList').innerHTML = !ranked.length ? '<p class="empty">Personne n\'a encore choisi de catégorie.</p>'
+    : `<div class="rk-top">${ranked.slice(0, 5).map(r => row(r, true)).join('')}</div>`
+      + (ranked.length > 5 ? `<h3 class="rk-h">Les autres</h3><div class="rk-rest">${ranked.slice(5).map(r => row(r, false)).join('')}</div>` : '');
+}
+function openRank() { renderRank(); $('#rankDlg').showModal(); }
 
 function longDate(iso) {
   return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -320,16 +367,24 @@ $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
 $('#prefsBtn').onclick = () => openPicker();
+$('#rankBtn').onclick = openRank;
+$('#rankClose').onclick = () => $('#rankDlg').close();
+$('#rankDlg').addEventListener('click', e => {
+  if (e.target === $('#rankDlg')) return $('#rankDlg').close();
+  const r = e.target.closest('.rk'); if (r) showReaders(r.dataset.r);
+});
+try { if (localStorage.getItem('wafn-swiped')) document.body.classList.add('swiped'); } catch {}
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
+  if (e.target.closest('[data-rank]')) return openRank();
   const r = e.target.closest('.readers');
   if (r) return showReaders(r.dataset.r);
   const t = e.target.closest('.toggle');
   if (t) {
     const card = t.closest('.card'), open = card.classList.toggle('open');
     t.setAttribute('aria-expanded', open);
-    if (!open) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); // en refermant, on revient au début de la carte
+    if (!open) card.scrollTo({ top: 0, behavior: 'smooth' }); // en refermant, on revient au début de la carte
   }
 });
 
