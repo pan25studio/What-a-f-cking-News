@@ -14,10 +14,11 @@ const ID = /^[a-z0-9-]{8,64}$/;
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet({ request, env, waitUntil }) {
   const id = new URL(request.url).searchParams.get('id') || '';
   if (!ID.test(id)) return json({ error: 'id invalide' }, 400);
   const v = await env.PREFS.get('u:' + id, 'json');
+  if (v) waitUntil(env.PREFS.put('s:' + id, '1', { expirationTtl: 300 })); // « en ligne » pendant 5 min (page admin)
   return v ? json(pub(id, v)) : json({ error: 'inconnu' }, 404);
 }
 

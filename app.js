@@ -279,6 +279,7 @@ $('#pkPin').addEventListener('input', () => { $('#pkPin').value = $('#pkPin').va
 const pkMsg = t => { $('#pkMsg').textContent = t; $('#pkMsg').hidden = !t; if (t) $('#pkMsg').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 function openPicker(msg = '') {
   renderPicker(); $('#pkDelete').hidden = !prefs; $('#pkPin').value = '';
+  $('#pkAdmin').hidden = prefs?.name?.trim().toLowerCase() !== 'louis'; // le serveur vérifie aussi (api/admin)
   $('#pkPin').placeholder = prefs?.hasPin ? '•••• (inchangé)' : '••••';
   $('#pkLogin').hidden = !!prefs?.hasPin; pkMsg(msg); updatePicker();
   if (!$('#picker').open) $('#picker').showModal();
@@ -354,8 +355,12 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   let loadedAt = '';
   try { const ix = await getJSON('data/index.json'); editions = ix.editions; loadedAt = ix.updated; } catch { editions = []; }
   // l'app reste en mémoire sur iPhone : au retour (ex. après la notif), on recharge si une édition est sortie entre-temps
+  // signe de vie pour le compteur « en ligne » de la page admin : au retour dans l'app, puis toutes les 2 min
+  const ping = () => prefs && document.visibilityState === 'visible' && fetch('api/prefs?id=' + prefs.id).catch(() => {});
+  setInterval(ping, 120000);
   document.addEventListener('visibilitychange', async () => {
     if (document.visibilityState !== 'visible') return;
+    ping();
     try { if ((await getJSON('data/index.json')).updated !== loadedAt) location.reload(); } catch {}
   });
   if (!editions.length) { $('#feed').innerHTML = '<p class="empty">Pas encore d\'édition.<br>Tes premières news arrivent bientôt, puis chaque matin à 6h30.</p>'; return; }
