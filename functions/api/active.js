@@ -7,7 +7,7 @@
 import catalog from '../../categories.json';
 import { listReaders } from '../../lib/readers.js';
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   const count = {}, gold = {};
   const list = await listReaders(env);
   for (const v of list) {
@@ -26,7 +26,13 @@ export async function onRequestGet({ env }) {
   let drawn = await env.PREFS.get('draw:' + date, 'json');
   if (drawn) drawn = drawn.filter(c => count[c] && !gold[c]);
   else {
-    const prev = new Set(await env.PREFS.get('draw:' + yesterday, 'json') || []);
+    // « À la une » réellement publiées hier (lues dans l'édition elle-même, pas dans un tirage qui n'aurait pas servi)
+    let prev = new Set();
+    try {
+      const r = await env.ASSETS.fetch(new URL(`/data/${yesterday}-matin.json`, request.url));
+      const ed = r.ok && (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
+      if (ed?.date === yesterday) prev = new Set(ed.items.filter(it => it.common).map(it => it.theme));
+    } catch {}
     const pool = Object.keys(count).filter(c => !gold[c] && !prev.has(c)).sort(byPop).slice(0, catalog.popular_pool);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } // mélange de Fisher-Yates
     drawn = pool.slice(0, catalog.popular_cap);
