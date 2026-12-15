@@ -1,5 +1,5 @@
 // Coquille en cache pour l'ouverture hors ligne ; données toujours récupérées en priorité sur le réseau.
-const CACHE = 'wafn-v5';
+const CACHE = 'wafn-v6';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -28,5 +28,5 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(clients.matchAll({ type: 'window' }).then(ws => ws.length ? ws[0].focus() : clients.openWindow('./')));
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(ws => ws.length ? ws[0].navigate(ws[0].url).then(w => (w || ws[0]).focus()) : clients.openWindow('./')));
 });

@@ -351,7 +351,13 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   else if (!prefs.hasPin) setTimeout(() => syncPrefs().then(() => { if (!prefs.hasPin && !$('#picker').open) askPin(); }), SPLASH_MS);
   else if (!prefs.synced) syncPrefs();
   navigator.serviceWorker?.register('sw.js').then(paintBell).catch(() => {}); // refusé dans l'aperçu Claude : sans conséquence
-  try { editions = (await getJSON('data/index.json')).editions; } catch { editions = []; }
+  let loadedAt = '';
+  try { const ix = await getJSON('data/index.json'); editions = ix.editions; loadedAt = ix.updated; } catch { editions = []; }
+  // l'app reste en mémoire sur iPhone : au retour (ex. après la notif), on recharge si une édition est sortie entre-temps
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible') return;
+    try { if ((await getJSON('data/index.json')).updated !== loadedAt) location.reload(); } catch {}
+  });
   if (!editions.length) { $('#feed').innerHTML = '<p class="empty">Pas encore d\'édition.<br>Tes premières news arrivent bientôt, puis chaque matin à 6h30.</p>'; return; }
   const [hd, he] = location.hash.slice(1).split('/');
   const first = editions[0];
