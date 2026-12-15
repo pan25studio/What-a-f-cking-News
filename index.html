@@ -32,6 +32,9 @@
   <div class="bar">
     <h1 class="logo">What a f*cking-News</h1>
     <div class="actions">
+    <a class="cal-btn" id="adminBtn" href="admin.html" aria-label="Interface admin" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.8 7 9 4.1-1.2 7-4.7 7-9V6.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
     <button class="cal-btn" id="bellBtn" aria-label="Notifications du matin" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15.2V10a6 6 0 0 1 12 0v5.2l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -97,7 +100,6 @@
     <label class="pk-name pk-gold">Ta catégorie d'or
       <select id="pkGold"><option value="">Coche tes catégories ↓</option></select></label>
     <button type="button" id="pkShare" class="pk-share">Partager l'app avec tes proches</button>
-    <a id="pkAdmin" class="pk-share" href="admin.html" hidden>Page admin</a>
     <button type="button" id="pkDelete" class="pk-delete" hidden>Supprimer mes données</button>
   </div>
   <div id="pkGroups"></div>

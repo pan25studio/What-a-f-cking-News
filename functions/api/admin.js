@@ -11,6 +11,7 @@ export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get('id') || '';
   const admin = await env.PREFS.get('n:' + ADMIN);
   if (!id || id !== admin) return json({ error: 'réservé à l’admin' }, 403);
+  if (new URL(request.url).searchParams.has('check')) return json({ ok: true }); // l'app demande juste s'il faut montrer le bouton
 
   const online = new Set();
   let cursor;

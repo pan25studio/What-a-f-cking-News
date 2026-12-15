@@ -279,7 +279,6 @@ $('#pkPin').addEventListener('input', () => { $('#pkPin').value = $('#pkPin').va
 const pkMsg = t => { $('#pkMsg').textContent = t; $('#pkMsg').hidden = !t; if (t) $('#pkMsg').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 function openPicker(msg = '') {
   renderPicker(); $('#pkDelete').hidden = !prefs; $('#pkPin').value = '';
-  $('#pkAdmin').hidden = prefs?.name?.trim().toLowerCase() !== 'louis'; // le serveur vérifie aussi (api/admin)
   $('#pkPin').placeholder = prefs?.hasPin ? '•••• (inchangé)' : '••••';
   $('#pkLogin').hidden = !!prefs?.hasPin; pkMsg(msg); updatePicker();
   if (!$('#picker').open) $('#picker').showModal();
@@ -348,6 +347,7 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   if (prefs) { // profil effacé côté serveur (remise à zéro, suppression) : on repart de l'inscription
     try { const r = await fetch('api/prefs?id=' + prefs.id); if (r.status === 404) { prefs = null; try { localStorage.removeItem('lefil-prefs'); } catch {} } } catch {}
   }
+  if (prefs) fetch('api/admin?check&id=' + prefs.id).then(r => { $('#adminBtn').hidden = !r.ok; }).catch(() => {}); // bouton admin : seulement si le serveur reconnaît le profil Louis
   if (!prefs) setTimeout(() => openPicker(), SPLASH_MS); // après l'écran d'accueil
   else if (!prefs.hasPin) setTimeout(() => syncPrefs().then(() => { if (!prefs.hasPin && !$('#picker').open) askPin(); }), SPLASH_MS);
   else if (!prefs.synced) syncPrefs();
