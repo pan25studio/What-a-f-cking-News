@@ -1,0 +1,9 @@
+# date: 2026-12-15
+# lecteurs: 3
+ia 3 or
+chine-asie 1 or
+theatre-danse 1 or
+esport 2 tirage
+nba 2 tirage
+oceans 2 tirage
+basket-fr 2 tirage
