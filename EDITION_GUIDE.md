@@ -39,6 +39,10 @@
 - **Catégories « Fun & insolite »** : ton léger mais faits vérifiés ; `mysteres` = rester factuel, sans présenter une théorie non prouvée comme vraie.
 - **`strasbourg-alsace`** et **`racing-strasbourg`** : sources locales (DNA, Rue89 Strasbourg, France 3 Grand Est, site du club, Ville de Strasbourg).
 
+### Puces et points de vue
+- **`bullets`** (chaque news) : 3 puces de 70 caractères maximum, l'essentiel en 10 secondes, sans répéter le titre mot pour mot. Faits seulement, un chiffre si possible.
+- **`views`** (seulement pour un sujet qui fait débat : politique, société, économie, international, et toute news où des camps s'opposent) : exactement 2 entrées `{"who": "Le gouvernement", "text": "…"}`, `{"who": "L'opposition de gauche", "text": "…"}`. Chaque texte : 2 phrases maximum, présente la position la plus solide de ce camp telle que ses défenseurs la formulent, attribuée à des acteurs réels et sourcée dans `sources`. Même longueur et même ton pour les deux, aucun avis de la rédaction. Pas de `views` pour un sujet sans débat réel (résultat sportif, découverte scientifique, décès).
+
 ## 3. Visuels
 Chaque news a **une photo** (`image`, obligatoire) et **un chiffre clé** (`figure`, obligatoire), plus un graphique (`chart`) dès qu'il y a des données comparables.
 

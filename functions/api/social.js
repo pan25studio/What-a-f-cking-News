@@ -7,11 +7,29 @@
 //           sans gravité pour quelques proches, passer à Durable Objects si l'app grandit.
 import { listReaders, norm } from '../../lib/readers.js';
 import { vapid, sendPush, subKey } from '../../lib/webpush.js';
+import catalog from '../../categories.json';
 
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const DAY = /^\d{4}-\d{2}-\d{2}$/, THEME = /^[a-z0-9-]{1,40}$/, ID = /^[a-z0-9-]{8,64}$/;
 export const REACTS = ['😮', '😂', '🤔', '😡'];
 const TTL = 40 * 86400;
+const paris = (t = Date.now()) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+const NAMES = Object.fromEntries(catalog.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
+
+// Série : jours d'affilée avec au moins une news lue, jusqu'à aujourd'hui (ou hier si pas encore lu aujourd'hui).
+// Un jour manqué est pardonné (joker) s'il n'y en a pas eu d'autre dans les 7 jours précédents.
+export function streak(days, today = paris()) {
+  const set = new Set(days);
+  let n = 0, t = Date.parse(today + 'T12:00:00Z'), lastJoker = -99, i = 0;
+  if (!set.has(today)) t -= 864e5; // la journée n'est pas finie
+  for (; i < 400; i++, t -= 864e5) {
+    const d = new Date(t).toISOString().slice(0, 10);
+    if (set.has(d)) n++;
+    else if (n > 0 && i - lastJoker > 7 && set.has(new Date(t - 864e5).toISOString().slice(0, 10))) lastJoker = i;
+    else break;
+  }
+  return n;
+}
 
 export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
@@ -19,8 +37,14 @@ export async function onRequestGet({ request, env }) {
     let k;
     try { new URL(q.get('ep')); k = 'pm:' + (await subKey(q.get('ep'))).slice(2); } catch { return json({}); }
     const m = await env.PREFS.get(k, 'json');
-    if (m) await env.PREFS.delete(k);
-    return json(m || {});
+    if (m) { await env.PREFS.delete(k); return json(m); }
+    const sub = await env.PREFS.get('p:' + k.slice(3), 'json'), me = sub?.uid && await env.PREFS.get('u:' + sub.uid, 'json');
+    if (!me?.gold) return json({});
+    try { // notification du matin : le vrai titre de sa catégorie d'or
+      const d = paris(), r = await env.ASSETS.fetch(new URL(`/data/${d}-matin.json`, request.url));
+      const it = r.ok && (r.headers.get('content-type') || '').includes('json') ? (await r.json()).items.find(x => x.theme === me.gold) : null;
+      return json(it ? { morning: { cat: NAMES[me.gold] || me.gold, title: it.title, d, theme: me.gold } } : {});
+    } catch { return json({}); }
   }
   if (q.has('top')) {
     const out = [];
@@ -38,7 +62,18 @@ export async function onRequestGet({ request, env }) {
   for (const b of (q.get('bets') || '').split(',').filter(x => DAY.test(x)).slice(0, 14)) bets[b] = await env.PREFS.get('bet:' + b, 'json') || {};
   const id = q.get('id') || '';
   const inbox = ID.test(id) ? await env.PREFS.get('in:' + id, 'json') || [] : [];
-  return json({ reacts: so.reacts || {}, reads: so.reads || {}, bets, inbox });
+  const me = ID.test(id) && await env.PREFS.get('u:' + id, 'json');
+  let mine = {};
+  if (me) { // série et « ta semaine » (7 derniers jours)
+    const week = { reads: 0, reacts: 0 };
+    for (let i = 0; i < 7; i++) {
+      const w = i === 0 && paris() === d ? so : await env.PREFS.get('so:' + paris(Date.now() - i * 864e5), 'json') || {};
+      for (const r of Object.values(w.reads || {})) if (r.includes(me.name)) week.reads++;
+      for (const r of Object.values(w.reacts || {})) if (r[me.name]) week.reacts++;
+    }
+    mine = { streak: streak(await env.PREFS.get('st:' + id, 'json') || []), week };
+  }
+  return json({ reacts: so.reacts || {}, reads: so.reads || {}, bets, inbox, ...mine });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -86,6 +121,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const so = await env.PREFS.get('so:' + b.d, 'json') || { reacts: {}, reads: {} };
+  let days;
   if ('react' in b) { // une réaction par personne et par news ; la même une 2e fois = retirée
     if (b.react !== null && !REACTS.includes(b.react)) return json({ error: 'réaction inconnue' }, 400);
     const r = so.reacts[b.theme] ||= {};
@@ -93,7 +129,9 @@ export async function onRequestPost({ request, env }) {
   } else if (b.read) {
     const r = so.reads[b.theme] ||= [];
     if (!r.includes(me.name)) r.push(me.name);
+    days = await env.PREFS.get('st:' + b.id, 'json') || []; // jours de lecture, pour la série
+    if (!days.includes(paris())) { days = [...days, paris()].slice(-120); await env.PREFS.put('st:' + b.id, JSON.stringify(days)); }
   } else return json({ error: 'action inconnue' }, 400);
   await env.PREFS.put('so:' + b.d, JSON.stringify(so), { expirationTtl: TTL });
-  return json({ reacts: so.reacts, reads: so.reads });
+  return json({ reacts: so.reacts, reads: so.reads, ...(days ? { streak: streak(days) } : {}) });
 }

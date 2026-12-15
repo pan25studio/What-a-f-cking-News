@@ -1,15 +1,18 @@
 // Coquille en cache pour l'ouverture hors ligne ; données toujours récupérées en priorité sur le réseau.
-const CACHE = 'wafn-v8';
+const CACHE = 'wafn-v9';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== CACHE + '-img').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
+  if (e.request.destination === 'image' && url.origin !== location.origin) { // photos : cache d'abord, pour lire hors ligne
+    return e.respondWith(caches.open(CACHE + '-img').then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { c.put(e.request, r.clone()); return r; }))));
+  }
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/api/admin')) return; // données admin jamais en cache
   e.respondWith(
     fetch(e.request).then(r => {
@@ -29,9 +32,9 @@ self.addEventListener('push', e => {
       if (sub) m = await (await fetch('api/social?ep=' + encodeURIComponent(sub.endpoint), { cache: 'no-store' })).json();
     } catch {}
     const opts = { icon: 'icons/icon-192.png?v=2', badge: 'icons/icon-192.png?v=2' };
-    return m.from
-      ? self.registration.showNotification(`${m.from} t'a envoyé une news`, { ...opts, body: m.title, tag: 'sent-' + m.at, data: { url: `./#${m.d}/matin/${m.theme}` } })
-      : self.registration.showNotification('What a f*cking-News', { ...opts, body: 'Tes news du jour sont prêtes ☕', tag: 'edition' });
+    if (m.from) return self.registration.showNotification(`${m.from} t'a envoyé une news`, { ...opts, body: m.title, tag: 'sent-' + m.at, data: { url: `./#${m.d}/matin/${m.theme}` } });
+    const g = m.morning; // le vrai titre de sa catégorie d'or, sinon le message habituel
+    return self.registration.showNotification(g ? `⭐ ${g.cat}` : 'What a f*cking-News', { ...opts, body: g ? `${g.title} · et tes autres news du jour ☕` : 'Tes news du jour sont prêtes ☕', tag: 'edition', data: g ? { url: `./#${g.d}/matin/${g.theme}` } : undefined });
   })());
 });
 self.addEventListener('notificationclick', e => {

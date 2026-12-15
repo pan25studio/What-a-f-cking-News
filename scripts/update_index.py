@@ -31,6 +31,10 @@ def check_edition(d: dict, fname: str) -> None:
         assert len(i["body"]) >= 2, f"{fname}/{i['theme']}: il faut une accroche + la suite"
         if i.get("image"):
             assert i["image"].get("credit") and i["image"].get("source_url"), f"{fname}/{i['theme']}: crédit photo"
+        if i.get("bullets"):
+            assert len(i["bullets"]) == 3 and all(len(b) <= 90 for b in i["bullets"]), f"{fname}/{i['theme']}: 3 puces courtes"
+        if i.get("views"):
+            assert len(i["views"]) == 2 and all(v.get("who") and v.get("text") for v in i["views"]), f"{fname}/{i['theme']}: deux points de vue"
         if i.get("chart"):
             assert i["chart"]["kind"] in ("hbars", "columns", "lines"), f"{fname}/{i['theme']}: type de graphique"
     if d.get("bet"):  # pari du jour : 2 réponses, un identifiant = la date, une date de résultat

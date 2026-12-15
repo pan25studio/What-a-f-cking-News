@@ -351,3 +351,36 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
   .slide .fig span{-webkit-line-clamp:2}
   .top .logo{display:none}
 }
+
+/* puces, sources visibles, deux points de vue */
+.bullets{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.bullets li{position:relative;padding-left:16px;font-size:15px;line-height:1.35;font-weight:500}
+.bullets li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.slide>.card:not(.open) .bullets,.slide>.card:not(.open) .src-line{flex:none}
+.src-line{display:flex;align-items:center;gap:6px;margin:8px 0 0;overflow:hidden;white-space:nowrap;font-size:13px}
+.src-line span{flex:none;color:var(--muted)}
+.src-line a{flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis;padding:5px 10px;border-radius:99px;background:var(--fill);color:var(--ink);font-weight:600}
+.views{margin-top:18px;display:grid;gap:8px}
+.views h4{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.views div{padding:12px 14px;border-radius:14px;background:var(--fill)}
+.views div:nth-of-type(2){background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.views b{display:block;font-size:14px}
+.views p{margin:4px 0 0;font-size:15px;line-height:1.45}
+/* série, ta semaine, hors ligne */
+.streak{display:inline-flex;vertical-align:middle;margin-left:4px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,#ff9500 16%,var(--card));font-size:15px;font-weight:700;letter-spacing:0;min-height:32px;align-items:center}
+.streak[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{padding:12px;border-radius:12px;background:var(--fill)}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--muted)}
+.offline{flex:none;margin:0;padding:6px var(--pad);text-align:center;font-size:13px;font-weight:600;background:color-mix(in srgb,#ff9500 18%,var(--bg))}
+.offline[hidden]{display:none}
+/* carte fermée avec puces : les 3 puces remplacent l'accroche, qui s'affiche avec « Lire la suite » */
+.slide>.card:not(.open) .bullets~.sum{display:none}
+.slide>.card:not(.open) .body:has(.bullets) h3{-webkit-line-clamp:2}
+.slide>.card:not(.open) .body:has(.bullets) h3{display:none}
+.slide>.card:not(.open):has(.bullets) .head.hero{min-height:min(25dvh,200px)}
+.slide>.card:not(.open) .fig span{-webkit-line-clamp:2}
+.slide .info{margin-top:10px}
+.slide .toggle{margin-top:8px;padding-block:11px}
+.slide .social{margin-top:8px}

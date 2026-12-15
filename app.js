@@ -99,12 +99,15 @@ function card(it, i) {
     <p class="credit-line"><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
     <div class="body">
       ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
+      ${it.bullets?.length ? `<ul class="bullets">${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
       <p class="sum">${esc(it.body[0])}</p>
+      ${it.sources?.length ? `<p class="src-line"><span>Sources</span>${it.sources.slice(0, 3).map(x => ext(x.url, esc(x.name))).join('')}</p>` : ''}
       <div class="more" id="more-${i}">${it.body.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="info">
         <div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div>
       </div>
       <div class="more">
+        ${it.views?.length === 2 ? `<div class="views"><h4>Deux points de vue</h4>${it.views.map(v => `<div><b>${esc(v.who)}</b><p>${esc(v.text)}</p></div>`).join('')}</div>` : ''}
         ${ch ? `<div class="info chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>` : ''}
         ${it.media_url ? `<div class="links">${ext(it.media_url, 'Voir les photos sur ' + esc(host) + ' ↗').replace('<a ', '<a class="pill" ')}</div>` : ''}
         <div class="src"><h4>Sources</h4><ul>${(it.sources || []).map(x => `<li>${ext(x.url, esc(x.name))}</li>`).join('')}</ul>
@@ -135,6 +138,7 @@ function renderFeed(data) {
   feed.setAttribute('aria-busy', 'false');
   feed.scrollTop = 0;
   watchSlides(); paintSocial();
+  data.items.forEach(it => { if (it.image?.url) new Image().src = it.image.url; }); // passe par le service worker : photos dispo hors ligne
 }
 
 // Dernière carte : fin de l'édition, accès au classement et mentions.
@@ -378,6 +382,7 @@ $('#shareBtn').onclick = $('#pkShare').onclick = () => navigator.share
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
 $('#prefsBtn').onclick = () => { $('#meDlg').close(); openPicker(); };
 $('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.length} choisies` : ''; paintBell(); $('#meDlg').showModal(); };
+$('#streak').onclick = () => info(`Série : ${SOCIAL.streak} jour${SOCIAL.streak > 1 ? 's' : ''} 🔥`, "Chaque jour où tu lis au moins une news, ta série augmente. Un jour manqué par semaine est pardonné.");
 $('#meClose').onclick = () => $('#meDlg').close();
 $('#sendClose').onclick = () => $('#sendDlg').close();
 for (const d of ['#meDlg', '#sendDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
@@ -406,6 +411,10 @@ $('#feed').addEventListener('click', e => {
 });
 
 // fin de l'écran d'accueil : on laisse l'animation se jouer, puis fondu
+// ---------- hors ligne ----------
+const paintOnline = () => { $('#offline').hidden = navigator.onLine; };
+addEventListener('online', paintOnline); addEventListener('offline', paintOnline);
+
 // ---------- onglets ----------
 function go(v) {
   for (const id of ['feed', 'usView', 'archView']) $('#' + id).hidden = id !== v;
@@ -431,6 +440,7 @@ async function loadSocial() {
     SOCIAL = await getJSON(`api/social?d=${current.date}&bets=${bets}${prefs ? '&id=' + prefs.id : ''}`);
     let seen = ''; try { seen = localStorage.getItem('wafn-inbox-seen') || ''; } catch {}
     $('#usBadge').hidden = !(SOCIAL.inbox[0] && SOCIAL.inbox[0].at > seen);
+    paintStreak();
   } catch {}
   paintSocial(); if (!$('#usView').hidden) renderUs();
 }
@@ -459,7 +469,7 @@ async function react(t, x) {
 const readDone = new Set();
 function markRead(t) { // une news vue 2 secondes compte comme lue
   const k = current.date + t; if (readDone.has(k) || !prefs) return; readDone.add(k);
-  post({ d: current.date, theme: t, read: true }).then(res => { if (res) { SOCIAL.reads = res.reads; paintSocial(); } });
+  post({ d: current.date, theme: t, read: true }).then(res => { if (res) { SOCIAL.reads = res.reads; if (res.streak !== undefined) SOCIAL.streak = res.streak; paintSocial(); paintStreak(); } });
 }
 function openSend(t) {
   const it = lastData.items.find(x => x.theme === t);
@@ -474,6 +484,12 @@ function openSend(t) {
     b.querySelector('small').textContent = res ? (res.pushed ? 'Envoyé ✓' : 'Envoyé ✓ (sans notif)') : 'Échec';
   };
   $('#sendDlg').showModal();
+}
+function paintStreak() {
+  const n = SOCIAL.streak || 0;
+  $('#streak').hidden = !n;
+  $('#streak').textContent = `🔥 ${n}`;
+  $('#streak').setAttribute('aria-label', `Série : ${n} jour${n > 1 ? 's' : ''} d'affilée`);
 }
 async function bet(id, opt) {
   const res = await post({ bet: id, opt });
@@ -492,8 +508,12 @@ async function renderUs() {
       <p class="bet-meta">${res ? esc(res.explain || '') : mine !== undefined ? `Réponse le ${longDate(b.resolves)}` : 'Vote pour voir ce que les autres ont choisi'}</p></div>`;
   };
   const open = bets.filter(b => !results[b.id]), done = bets.filter(b => results[b.id]).slice(0, 3);
+  const won = bets.filter(b => results[b.id] && prefs && SOCIAL.bets[b.id]?.[prefs.name] === results[b.id].answer).length;
+  const played = bets.filter(b => results[b.id] && prefs && SOCIAL.bets[b.id]?.[prefs.name] !== undefined).length;
+  const w = SOCIAL.week, stat = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
   $('#usView').innerHTML =
-    (SOCIAL.inbox.length ? card('On t\'a envoyé', SOCIAL.inbox.slice(0, 8).map(m => `<button class="row" data-open="${esc(m.d)}/${esc(m.theme)}"><i class="av">${initials(m.from)}</i><span>${esc(m.title)}<small class="sub">${esc(m.from)} · ${longDate(m.d)}</small></span>${''}</button>`).join('')) : '')
+    (w ? card('Ta semaine', `<div class="stats">${stat('🔥 ' + (SOCIAL.streak || 0), 'jours d\'affilée')}${stat(w.reads, 'news lues')}${stat(w.reacts, 'réactions')}${stat(played ? `${won}/${played}` : '–', 'paris gagnés')}</div>`) : '')
+    + (SOCIAL.inbox.length ? card('On t\'a envoyé', SOCIAL.inbox.slice(0, 8).map(m => `<button class="row" data-open="${esc(m.d)}/${esc(m.theme)}"><i class="av">${initials(m.from)}</i><span>${esc(m.title)}<small class="sub">${esc(m.from)} · ${longDate(m.d)}</small></span>${''}</button>`).join('')) : '')
     + (talk ? card('À en parler ce dimanche', `<button class="talk" data-open="${esc(talk.d)}/${esc(talk.theme)}"><b>${esc(talk.title)}</b><span>${esc(talk.why || '')}</span></button><ol class="talk-q">${(talk.questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ol>`) : '')
     + card('Tu paries ?', open.length ? open.map(betHtml).join('') : '<p class="muted">Pas de pari en cours. Il y en aura un dès qu\'un événement s\'y prête.</p>')
     + (done.length ? card('Résultats des paris', done.map(betHtml).join('')) : '')
@@ -509,7 +529,7 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   ORDER = CATALOG.groups.flatMap(g => g.cats.map(c => c.id));
   THEMES = Object.fromEntries(CATALOG.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
-  renderChips();
+  renderChips(); paintOnline();
   $('#meBtn').textContent = prefs ? prefs.name.trim().slice(0, 1).toUpperCase() : '?';
   getJSON('api/readers').then(r => { READERS = r; paintCounts(); if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
   if (prefs) { // profil effacé côté serveur (remise à zéro, suppression) : on repart de l'inscription
