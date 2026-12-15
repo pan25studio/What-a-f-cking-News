@@ -260,3 +260,6 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .slide .fig b{font-size:clamp(28px,8vw,36px)}
 .slide .fig span{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .slide .card.open .fig span{display:block}
+/* écran de choix : catégories en rangées de 3 */
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pills button{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:10px 6px;border-radius:16px;font-size:14px;line-height:1.2;text-align:center;hyphens:auto;overflow-wrap:anywhere}

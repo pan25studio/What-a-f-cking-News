@@ -3,12 +3,8 @@
   "max": 10,
   "groups": [
     {
-      "name": "Actu & société",
+      "name": "Actu France & monde",
       "cats": [
-        {
-          "id": "good-news",
-          "name": "Good News"
-        },
         {
           "id": "deces",
           "name": "Le décès du jour"
@@ -22,61 +18,16 @@
           "name": "Société"
         },
         {
-          "id": "education",
-          "name": "Éducation"
-        },
-        {
-          "id": "sante",
-          "name": "Santé"
-        },
-        {
-          "id": "strasbourg-alsace",
-          "name": "Strasbourg & Alsace"
-        }
-      ]
-    },
-    {
-      "name": "Monde",
-      "cats": [
-        {
           "id": "international",
           "name": "International"
-        },
-        {
-          "id": "europe",
-          "name": "Union européenne"
-        },
-        {
-          "id": "etats-unis",
-          "name": "États-Unis"
         },
         {
           "id": "chine-asie",
           "name": "Chine & Asie"
         },
         {
-          "id": "afrique",
-          "name": "Afrique"
-        },
-        {
-          "id": "amerique-latine",
-          "name": "Amérique latine"
-        },
-        {
-          "id": "moyen-orient",
-          "name": "Moyen-Orient"
-        },
-        {
-          "id": "ukraine-russie",
-          "name": "Ukraine & Russie"
-        },
-        {
           "id": "royaume-uni",
           "name": "Royaume-Uni"
-        },
-        {
-          "id": "allemagne",
-          "name": "Allemagne"
         }
       ]
     },
@@ -88,16 +39,16 @@
           "name": "Économie française"
         },
         {
-          "id": "bourse",
-          "name": "Bourse & marchés"
-        },
-        {
           "id": "startups",
           "name": "Start-up & French Tech"
         },
         {
           "id": "immobilier",
           "name": "Immobilier"
+        },
+        {
+          "id": "bourse",
+          "name": "Bourse & marchés"
         },
         {
           "id": "crypto",
@@ -121,10 +72,6 @@
           "name": "Tech & gadgets"
         },
         {
-          "id": "cybersecurite",
-          "name": "Cybersécurité"
-        },
-        {
           "id": "espace",
           "name": "Espace"
         },
@@ -146,6 +93,14 @@
       "name": "Planète",
       "cats": [
         {
+          "id": "oceans",
+          "name": "Océans"
+        },
+        {
+          "id": "animaux",
+          "name": "Animaux"
+        },
+        {
           "id": "climat",
           "name": "Climat"
         },
@@ -154,16 +109,12 @@
           "name": "Biodiversité"
         },
         {
-          "id": "oceans",
-          "name": "Océans"
-        },
-        {
           "id": "agriculture",
           "name": "Agriculture & alimentation"
         },
         {
-          "id": "animaux",
-          "name": "Animaux"
+          "id": "ecologie",
+          "name": "Écologie & initiatives"
         }
       ]
     },
@@ -171,20 +122,8 @@
       "name": "Sport",
       "cats": [
         {
-          "id": "foot-ligue1",
-          "name": "Ligue 1"
-        },
-        {
           "id": "foot-europe",
           "name": "Foot européen & Ligue des champions"
-        },
-        {
-          "id": "equipe-de-france",
-          "name": "Équipe de France de foot"
-        },
-        {
-          "id": "racing-strasbourg",
-          "name": "Racing Club de Strasbourg"
         },
         {
           "id": "nba",
@@ -199,24 +138,8 @@
           "name": "Rugby"
         },
         {
-          "id": "tennis",
-          "name": "Tennis"
-        },
-        {
-          "id": "f1",
-          "name": "Formule 1"
-        },
-        {
-          "id": "cyclisme",
-          "name": "Cyclisme"
-        },
-        {
           "id": "sports-us",
           "name": "NFL & sports US"
-        },
-        {
-          "id": "combat",
-          "name": "MMA & boxe"
         },
         {
           "id": "olympisme",
@@ -228,10 +151,6 @@
       "name": "Culture",
       "cats": [
         {
-          "id": "cinema",
-          "name": "Cinéma"
-        },
-        {
           "id": "rap-fr",
           "name": "Rap français"
         },
@@ -240,32 +159,24 @@
           "name": "Concerts & festivals"
         },
         {
-          "id": "livres",
-          "name": "Livres"
-        },
-        {
-          "id": "bd-manga",
-          "name": "BD & manga"
-        },
-        {
           "id": "theatre-danse",
           "name": "Théâtre & danse"
-        },
-        {
-          "id": "humour",
-          "name": "Humour"
         },
         {
           "id": "expos",
           "name": "Expos & musées"
         },
         {
-          "id": "people",
-          "name": "People"
-        },
-        {
           "id": "histoire",
           "name": "Histoire"
+        },
+        {
+          "id": "cinema",
+          "name": "Cinéma"
+        },
+        {
+          "id": "bd-manga",
+          "name": "BD & manga"
         }
       ]
     },
@@ -273,24 +184,20 @@
       "name": "Création",
       "cats": [
         {
-          "id": "design-graphique",
-          "name": "Design graphique"
-        },
-        {
           "id": "photo",
           "name": "Photographie"
-        },
-        {
-          "id": "illustration",
-          "name": "Illustration"
         },
         {
           "id": "branding",
           "name": "Pub & branding"
         },
         {
-          "id": "web-design",
-          "name": "Web design & UX"
+          "id": "design-graphique",
+          "name": "Design graphique"
+        },
+        {
+          "id": "illustration",
+          "name": "Illustration"
         },
         {
           "id": "architecture",
@@ -306,12 +213,12 @@
       "name": "Jeux & geek",
       "cats": [
         {
-          "id": "jeux-pc",
-          "name": "Jeux PC"
-        },
-        {
           "id": "esport",
           "name": "E-sport"
+        },
+        {
+          "id": "jeux-pc",
+          "name": "Jeux PC"
         },
         {
           "id": "jeux-de-societe",
@@ -320,20 +227,16 @@
         {
           "id": "anime",
           "name": "Anime & pop culture"
+        },
+        {
+          "id": "twitch",
+          "name": "Twitch & streamers"
         }
       ]
     },
     {
       "name": "Vie quotidienne",
       "cats": [
-        {
-          "id": "gastronomie",
-          "name": "Gastronomie & restos"
-        },
-        {
-          "id": "bien-etre",
-          "name": "Bien-être & forme"
-        },
         {
           "id": "maison-deco",
           "name": "Maison & déco"
@@ -343,16 +246,12 @@
           "name": "Jardinage"
         },
         {
-          "id": "auto-moto",
-          "name": "Auto & moto"
-        },
-        {
-          "id": "bons-plans",
-          "name": "Bons plans"
-        },
-        {
           "id": "meteo",
           "name": "Météo & saisons"
+        },
+        {
+          "id": "auto-moto",
+          "name": "Auto & moto"
         }
       ]
     },
@@ -368,16 +267,16 @@
           "name": "Industrie du X (18+)"
         },
         {
+          "id": "lois-absurdes",
+          "name": "Lois & procès absurdes"
+        },
+        {
           "id": "wtf",
           "name": "Faits divers WTF"
         },
         {
           "id": "records",
           "name": "Records du monde"
-        },
-        {
-          "id": "lois-absurdes",
-          "name": "Lois & procès absurdes"
         },
         {
           "id": "mysteres",
