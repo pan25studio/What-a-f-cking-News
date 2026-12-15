@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-15",
+  "edition": "matin",
+  "generated_at": "2026-12-15T11:10:00+01:00",
+  "items": [
+    {
+      "theme": "basket-fr",
+      "common": true,
+      "title": "Betclic Élite : Paris écrase l'ASVEL 108-89 et enchaîne 12 victoires",
+      "subtitle": "Portés par Nadir Hifi et Frank Ntilikina, les Parisiens confortent leur place de leader avant de recevoir l'Olympiakos ce soir.",
+      "body": [
+        "Paris Basketball a dominé l'ASVEL 108-89 dimanche 13 décembre à l'Astroballe de Villeurbanne, lors de la 11e journée de Betclic Élite. C'est la 12e victoire de suite des Parisiens, toutes compétitions confondues, trois jours après leur succès contre le Real Madrid en Euroligue. Avec 11 victoires pour une seule défaite, ils restent seuls en tête du championnat, devant Le Mans (9-2).",
+        "Le match a basculé dès le premier quart-temps, remporté 31-25 par Paris. Les visiteurs menaient 59-50 à la pause, puis 78-66 à dix minutes de la fin, avant de passer 30 points dans le dernier quart. L'arme principale était le tir à trois points : 20 réussites sur 41 tentatives, un rythme que l'ASVEL n'a jamais pu suivre.",
+        "Nadir Hifi a inscrit 26 points et délivré 8 passes décisives en un peu plus de 18 minutes sur le parquet. Il est le meilleur marqueur du championnat avec 22,8 points par match. Frank Ntilikina a signé le record de points de sa carrière, 24, avec 6 tirs primés sur 8. Les deux meneurs ont donc marqué 50 points à eux deux. « Regarder Frank et Nadir jouer au basketball en ce moment, c'est un vrai kiff », a résumé Nicolas Batum auprès de la LNB. Mouhamed Faye a ajouté 14 points et 7 rebonds.",
+        "Côté villeurbannais, Tremont Waters a compté 17 points et 8 passes. L'ASVEL reste correcte en championnat (7 victoires, 4 défaites), mais elle traverse une crise en Euroligue, avec sept défaites d'affilée et la dernière place du classement. Après la rencontre, Edwin Jackson a tiré la sonnette d'alarme dans BeBasket : selon lui, trop de joueurs pensent d'abord à leurs statistiques personnelles.",
+        "Ailleurs, Le Mans s'est imposé 107-100 à Chalon et reste deuxième. Cholet a mis fin à la série de Bourg-en-Bresse (87-81), Nanterre a battu Limoges 95-79 et Roanne a largement dominé Pau (79-56). Gravelines-Dunkerque a gagné 107-102 à Strasbourg, et Saint-Quentin l'a emporté d'un point à Nancy (95-94).",
+        "Pas de repos pour Paris : les hommes de la capitale reçoivent l'Olympiakos ce mardi à 20h45 à l'adidas arena, pour la 17e journée d'Euroligue, puis se déplacent à Baskonia vendredi. L'ASVEL, elle, accueillera Nanterre le week-end prochain en championnat."
+      ],
+      "figure": {
+        "value": "108-89",
+        "label": "score final de la victoire de Paris à l'ASVEL, 11e journée de Betclic Élite",
+        "source": {
+          "name": "LNB",
+          "url": "https://lnb.fr/fr/news/paris-frappe-fort-et-saffirme-comme-le-patron-du-championnat"
+        }
+      },
+      "chart": {
+        "kind": "lines",
+        "caption": "Score cumulé d'ASVEL-Paris, dimanche 13 décembre",
+        "labels": ["1er quart", "Mi-temps", "3e quart", "Final"],
+        "series": [
+          {"name": "Paris", "values": [31, 59, 78, 108], "highlight": true},
+          {"name": "ASVEL", "values": [25, 50, 66, 89]}
+        ]
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Astroballe-3.JPG?width=1200",
+        "alt": "L'Astroballe, salle de l'ASVEL à Villeurbanne",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Astroballe-3.JPG",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Astroballe-3.JPG"
+      },
+      "media_url": "https://www.bebasket.fr/tant-qu-on-sera-centre-sur-nos-positions-personnelles-paris-donne-la-lecon-a-l-asvel-edwin-jackson-tire-la-sonnette-d-alarme",
+      "sources": [
+        {"name": "LNB", "url": "https://lnb.fr/fr/news/paris-frappe-fort-et-saffirme-comme-le-patron-du-championnat"},
+        {"name": "Basket Europe", "url": "https://www.basketeurope.com/asvel-paris-basketball-89-108-hifi-ntilikina-betclic-elite/"},
+        {"name": "Eurohoops", "url": "https://www.eurohoops.net/en/proa/2049284/paris-hit-20-threes-against-asvel-for-12th-straight-win/"}
+      ]
+    },
+    {
+      "theme": "nba",
+      "common": true,
+      "title": "NBA : Cedric Coward claque 44 points et fait tomber Curry et les Warriors",
+      "subtitle": "Memphis gagne 135-129 malgré les 40 points d'un Stephen Curry qui entre dans le top 16 des marqueurs de l'histoire.",
+      "body": [
+        "Lundi soir à Memphis, Cedric Coward a signé le match de sa vie. Le joueur des Grizzlies, en deuxième saison NBA, a marqué 44 points, son record en carrière, lors de la victoire 135-129 contre Golden State. En face, Stephen Curry en a inscrit 40 et a dépassé DeMar DeRozan au classement des meilleurs marqueurs de l'histoire de la ligue, où il pointe désormais au 16e rang.",
+        "Coward a réussi 16 tirs sur 26, dont 4 sur 10 à trois points, et 8 lancers francs sur 10, avec 6 rebonds et 6 passes. Son ancien record était de 28 points, et il n'avait encore jamais franchi la barre des 30 en NBA. Il a lancé sa soirée avec 15 points dans le premier quart-temps, conclu par un tir au buzzer pour mener 43-34. Son 40e point, un tir à trois points à 8 minutes 15 de la fin, a porté l'écart à 113-102.",
+        "Curry n'a pas démérité : 40 points à 13 sur 23, dont 8 sur 14 de loin, et les 15 premiers points de son équipe en début de match. Il totalise maintenant 26 940 points en carrière, contre 26 923 pour DeRozan. Revenu d'une déchirure au muscle oblique qui lui a coûté neuf matchs, il tourne à 33,5 points de moyenne depuis son retour, avec 55,3 % de réussite à trois points. C'était son quatrième match à 40 points cette saison.",
+        "Memphis menait encore de 12 points (121-109) à moins de six minutes du terme, avant que De'Anthony Melton ne relance les Warriors avec quatre tirs primés en fin de match. La deuxième mi-temps a été tendue, avec trois fautes techniques. Jerami Grant (18 points) et Isaiah Stewart (15 points, 8 rebonds) ont épaulé Coward.",
+        "Les Grizzlies (18 victoires, 9 défaites) sont la surprise de la saison à l'Ouest, où ils occupent la cinquième place. Moins d'un an après le transfert de Ja Morant à Portland, l'équipe s'appuie sur ses jeunes, et Coward a été son meilleur marqueur dans six de ses huit derniers matchs. Memphis jouait pourtant sans Ty Jerome ni le rookie Cameron Boozer. Golden State (14-11) voit s'arrêter une série de trois victoires.",
+        "Dans l'autre affiche de la nuit, Dallas a battu Milwaukee 119-104 grâce à Cooper Flagg (35 points, 11 passes, 7 rebonds). Le Français Zaccharie Risacher a marqué 18 points pour les Mavericks, privés de Kyrie Irving, blessé au pouce. Mercredi, les Warriors jouent à Indiana et Memphis reçoit le Heat."
+      ],
+      "figure": {
+        "value": "44",
+        "label": "points pour Cedric Coward, record en carrière, à 16 sur 26 aux tirs",
+        "source": {
+          "name": "AP, via ABC News",
+          "url": "https://abcnews.com/Sports/wireStory/coward-scores-career-high-44-grizzlies-overcome-currys-138930779"
+        }
+      },
+      "chart": {
+        "kind": "hbars",
+        "caption": "Points marqués par Cedric Coward",
+        "unit": " pts",
+        "items": [
+          {"label": "Lundi contre Golden State", "value": 44, "highlight": true},
+          {"label": "Ancien record en carrière", "value": 28},
+          {"label": "Moyenne de la saison", "value": 16.0}
+        ]
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/FedExForum_at_night.jpg?width=1200",
+        "alt": "La FedExForum de Memphis, salle des Grizzlies, de nuit",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:FedExForum_at_night.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:FedExForum_at_night.jpg"
+      },
+      "media_url": "https://sports.yahoo.com/nba/articles/cedric-coward-scores-44-grizzlies-051757409.html",
+      "sources": [
+        {"name": "AP, via ABC News", "url": "https://abcnews.com/Sports/wireStory/coward-scores-career-high-44-grizzlies-overcome-currys-138930779"},
+        {"name": "The Spokesman-Review", "url": "https://www.spokesman.com/stories/2026/dec/14/cedric-coward-torches-warriors-for-career-high-44-/"},
+        {"name": "CBS Sports", "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261214_MIL@DAL/"}
+      ]
+    },
+    {
+      "theme": "oceans",
+      "common": true,
+      "title": "Quotas de pêche 2027 : bras de fer à Bruxelles sur la Méditerranée",
+      "subtitle": "La Commission veut réduire d'environ 30 % les jours de mer des chalutiers, l'Espagne et l'Italie font front.",
+      "body": [
+        "Les ministres européens de la pêche négocient depuis lundi 14 décembre à Bruxelles les possibilités de pêche pour 2027 : quotas de captures dans l'Atlantique et en mer du Nord, jours de mer en Méditerranée et en mer Noire. La présidence irlandaise vise un accord d'ici la fin de ce mardi. Le principal point de friction est la baisse d'environ 30 % des jours de pêche proposée pour les chalutiers de Méditerranée occidentale.",
+        "La Commission européenne s'appuie sur l'état des stocks : en Méditerranée occidentale, 13 des 14 stocks entièrement évalués sont pêchés au-delà du niveau durable, et 7 sont sous le seuil de biomasse de précaution. Bruxelles juge leur rétablissement « insuffisant ». Pour un chalutier espagnol, cela ferait passer le nombre de jours de mer de 143 en 2026 à 97 en 2027, ou 131 si l'armement accepte des mesures de conservation supplémentaires.",
+        "L'Espagne, avec l'Italie, veut bloquer cette baisse et garder ses 143 jours sans nouvelles contraintes. Son ministre Luis Planas juge la proposition « décevante et inacceptable », affirme que la biomasse augmente pour la plupart des espèces et attribue le déclin surtout à la pollution et au climat. Madrid va aussi contester devant le Tribunal de l'Union européenne la déduction de 2 968 jours de pêche imposée à sa flotte en 2026.",
+        "La France, représentée par la ministre déléguée chargée de la Mer et de la Pêche, Catherine Chabaud, demande le maintien des jours de mer de l'an dernier en Méditerranée et défend les pêcheurs corses. Ses chalutiers disposent de 8 575 jours dans la proposition, le maximum possible après la restructuration de sa flotte. Dans le golfe de Gascogne, la Commission propose de réduire de 15 % le quota de sole, tandis que celui du bar reste inchangé à 3 884 tonnes. Dans les eaux ibériques, le merlu du sud perdrait 20 % et la dorade rose 35 %, mais la baudroie gagnerait 22 %.",
+        "Une partie du dossier est déjà réglée. Le 10 décembre, l'UE, le Royaume-Uni et la Norvège se sont entendus sur la mer du Nord : environ 398 000 tonnes pour les flottes européennes, d'une valeur d'environ 606 millions d'euros. Les quotas de la Baltique ont été fixés lors d'un conseil précédent. L'Irlande réclame de son côté un bonus d'environ 43 millions d'euros, que la France, les Pays-Bas, l'Allemagne et la Pologne avaient bloqué l'an dernier.",
+        "L'accord tombe en général tard dans la nuit du deuxième jour, donc sans doute après cette édition. À suivre : l'ampleur réelle de la baisse en Méditerranée, la révision du plan de gestion de la Méditerranée occidentale promise par la Commission pour janvier, et le recours espagnol."
+      ],
+      "figure": {
+        "value": "13 sur 14",
+        "label": "stocks de Méditerranée occidentale entièrement évalués sont pêchés au-delà du niveau durable",
+        "source": {
+          "name": "Commission européenne",
+          "url": "https://oceans-and-fisheries.ec.europa.eu/news/commission-proposes-fishing-days-western-mediterranean-trawlers-2027-protecting-most-vulnerable-2026-11-20_en"
+        }
+      },
+      "chart": {
+        "kind": "hbars",
+        "caption": "Jours de mer par chalutier espagnol en Méditerranée occidentale",
+        "unit": " jours",
+        "items": [
+          {"label": "2026 (en vigueur)", "value": 143},
+          {"label": "2027, proposition de base", "value": 97, "highlight": true},
+          {"label": "2027, avec mesures de conservation", "value": 131}
+        ]
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sole_commune_(Solea_solea)_en_rade_de_Brest_(Ifremer_00558-67035_-_20671).jpg?width=1200",
+        "alt": "Une sole commune (Solea solea) en rade de Brest",
+        "credit": "Ifremer, via Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Sole_commune_(Solea_solea)_en_rade_de_Brest_(Ifremer_00558-67035_-_20671).jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sole_commune_(Solea_solea)_en_rade_de_Brest_(Ifremer_00558-67035_-_20671).jpg"
+      },
+      "media_url": "https://particle.news/story/eu-fishing-ministers-to-meet-in-brussels-to-set-contested-2027-tacs",
+      "sources": [
+        {"name": "Agence Europe", "url": "https://agenceurope.eu/en/bulletin/article/14003/11/difficult-eu-council-negotiations-on-2027-fishing-effort-in-mediterranean"},
+        {"name": "Commission européenne", "url": "https://oceans-and-fisheries.ec.europa.eu/news/commission-proposes-fishing-days-western-mediterranean-trawlers-2027-protecting-most-vulnerable-2026-11-20_en"},
+        {"name": "Demócrata", "url": "https://www.democrata.es/fr/economie/l-espagne-cherchera-a-eviter-la-reduction-de-32-des-jours-de-peche-en-mediterranee-dans-l-ue/"}
+      ]
+    },
+    {
+      "theme": "esport",
+      "common": true,
+      "title": "Counter-Strike 2 : FURIA bat NAVI 3-1 et s'offre le Major de Singapour",
+      "subtitle": "Le vétéran brésilien FalleN décroche un Major dix ans après son dernier titre, devant plus de 2 millions de spectateurs.",
+      "body": [
+        "L'équipe brésilienne FURIA a remporté dimanche 13 décembre le PGL Major de Singapour, le tournoi le plus prestigieux de Counter-Strike 2. En finale, au meilleur des cinq cartes, elle a battu Natus Vincere (NAVI) trois cartes à une, au Singapore Indoor Stadium. C'était le premier Major organisé en Asie du Sud-Est. FURIA repart avec 500 000 dollars, sur une dotation totale de 1,25 million.",
+        "FURIA a pris les devants sur Dust II (13-5) puis Ancient (13-7). NAVI a réagi sur Inferno (13-8), avant de s'effondrer sur Cache (13-4). En demi-finales, NAVI avait éliminé G2 et FURIA avait sorti 1win. Sur l'ensemble de la finale, les Brésiliens ont gagné 47 rounds contre 29. Danil « molodoy » Golubenko a été le meilleur joueur du serveur, avec une note de 1,52 et 77 éliminations pour 40 morts en quatre cartes.",
+        "Le titre a une saveur particulière pour Gabriel « FalleN » Toledo. Le capitaine historique du Counter-Strike brésilien n'avait plus gagné de Major depuis l'ESL One Cologne de 2016. « Cela fait dix ans que j'essaie de gagner un autre Major », a-t-il confié à Team-aAa. Il a reconnu que ce serait le moment parfait pour arrêter, mais il a prolongé pour 2027.",
+        "Le public a suivi. Selon Esports Charts, la finale a atteint 2,32 millions de spectateurs simultanés, et l'événement a cumulé plus de 65,7 millions d'heures de visionnage. C'est toutefois 15,5 % de moins au pic que l'IEM Cologne Major, le premier Major de l'année. NAVI empoche 170 000 dollars, G2, troisième, 100 000.",
+        "Pour les fans français, le tournoi s'est arrêté tôt : Team Vitality, parmi les favoris, a été sortie dès les quarts de finale le 11 décembre, battue 2-0 par 1win (11-13 sur Cache, 7-13 sur Inferno). Le même week-end, Gentle Mates a sauvé l'honneur sur Rocket League en remportant le RLCS Club Championship à Londres, 4-1 en finale contre Twisted Minds, avec Vatira élu meilleur joueur.",
+        "La saison de Counter-Strike se termine et le mercato s'emballe déjà. Team Falcons a mis karrigan et kyousuke sur le banc et sur la liste des transferts. Et lundi, la structure britannique Fnatic a été rachetée par un consortium mené par son créancier, le fonds luxembourgeois Bootstrap Europe, après sa mise sous administration."
+      ],
+      "figure": {
+        "value": "2,32 M",
+        "label": "spectateurs simultanés au pic de la finale FURIA-NAVI",
+        "source": {
+          "name": "Esports Charts",
+          "url": "https://escharts.com/news/pgl-singapore-major-results-stats"
+        }
+      },
+      "chart": {
+        "kind": "hbars",
+        "caption": "Gains au PGL Major de Singapour",
+        "unit": " k$",
+        "items": [
+          {"label": "FURIA (1er)", "value": 500, "highlight": true},
+          {"label": "NAVI (2e)", "value": 170},
+          {"label": "G2 (3e)", "value": 100}
+        ]
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Indoor_Stadium.jpg?width=1200",
+        "alt": "Le Singapore Indoor Stadium, salle de la phase finale du Major",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Singapore_Indoor_Stadium.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Singapore_Indoor_Stadium.jpg"
+      },
+      "media_url": "https://dotesports.com/counter-strike/news/furia-win-pgl-cs2-major-singapore-2026",
+      "sources": [
+        {"name": "Dot Esports", "url": "https://dotesports.com/counter-strike/news/furia-win-pgl-cs2-major-singapore-2026"},
+        {"name": "Field Level Media", "url": "https://fieldlevelmedia.com/esports/furia-defeat-natus-vincere-to-win-pgl-major-singapore-500000-prize/"},
+        {"name": "Team-aAa", "url": "https://www.team-aaa.com/fr/actualite/fallen-cela-fait-dix-ans-que-jessaie-de-gagner-un-autre-major_137878"}
+      ]
+    },
+    {
+      "theme": "ia",
+      "title": "G20 de Miami : l'IA inquiète les dirigeants, qui misent sur peu de règles",
+      "subtitle": "Les mises en garde se sont succédé à Doral, mais Washington pousse pour un encadrement léger, secteur par secteur.",
+      "body": [
+        "Le sommet du G20 s'est ouvert lundi 14 décembre au Trump National Doral, près de Miami, avec seulement trois sujets au programme : la croissance, la sécurité énergétique et l'intelligence artificielle. Sur l'IA, les dirigeants partagent le même constat, la technologie comporte de vrais risques. Ils divergent sur la réponse. Les États-Unis veulent rester en tête de la course et défendent des règles légères, fixées secteur par secteur.",
+        "Le président finlandais Alexander Stubb a tenu le discours le plus alarmiste. D'après l'agence AP, il s'attend à une catastrophe liée à l'IA, sous une forme ou une autre, d'ici six mois. Il pense aux agents d'IA qui échappent à leurs concepteurs et aux modèles les plus puissants, sans préciser son calendrier. « We just don't know what it's going to be », a-t-il reconnu.",
+        "Le Royaume-Uni, qui présidera le G20 en 2027, veut faire de l'IA sa priorité. Le Premier ministre Andy Burnham propose un pacte mondial pour une IA digne de confiance, baptisé Manchester Compact, à signer au sommet de Manchester l'an prochain. Il partirait des garde-fous déjà proposés par l'administration Trump. Burnham, qui redoute qu'un accident grave ruine la confiance du public, doit présenter son cadre ce mardi.",
+        "Donald Trump a surtout répété qu'il fallait arriver premier. Les principes de Caroline, rédigés par Washington et approuvés par les ministres du G20 en septembre, prévoient des règles par secteur et aucun nouveau régulateur de l'IA. Xi Jinping a demandé au groupe de traiter les risques des technologies émergentes. Vladimir Poutine, intervenu en vidéo, réclame un contrôle strict, surtout pour les usages militaires. Singapour et l'Australie ont insisté sur les cyberattaques menées avec l'aide de l'IA.",
+        "Poutine a aussi avancé des chiffres. Selon lui, l'investissement mondial dans l'IA pourrait atteindre 2 750 milliards de dollars en 2026 et dépasser 4 000 milliards en 2027. Il met en garde contre des bulles spéculatives et contre l'appétit en électricité des centres de données. Ces montants restent son estimation : aucune source indépendante ne les a recoupés.",
+        "Le texte final est attendu ce mardi. D'après le site TNW, le projet de déclaration reste prudent sur toute nouvelle règle et emploierait le terme SI, pour superintelligence, que préfère Donald Trump. La Maison-Blanche juge elle-même incertaine l'adoption d'un texte commun. La journée doit se terminer par un dîner privé entre Trump et Xi Jinping."
+      ],
+      "figure": {
+        "value": "6 mois",
+        "label": "délai avant une catastrophe liée à l'IA, selon le président finlandais Alexander Stubb",
+        "source": {
+          "name": "AP, via WSLS",
+          "url": "https://www.wsls.com/business/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/"
+        }
+      },
+      "chart": {
+        "kind": "hbars",
+        "caption": "Investissement mondial dans l'IA, selon Vladimir Poutine (2027 : au moins)",
+        "unit": " Md$",
+        "items": [
+          {"label": "2026", "value": 2750},
+          {"label": "2027", "value": 4000, "highlight": true}
+        ]
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Doral_Golf_Resort_%26_Spa_Clubhouse_-_back.jpg?width=1200",
+        "alt": "Le club-house du complexe de golf de Doral, lieu du sommet du G20, près de Miami",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Doral_Golf_Resort_%26_Spa_Clubhouse_-_back.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Doral_Golf_Resort_%26_Spa_Clubhouse_-_back.jpg"
+      },
+      "media_url": "https://www.wsls.com/business/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/",
+      "sources": [
+        {"name": "AP, via WSLS", "url": "https://www.wsls.com/business/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/"},
+        {"name": "TNW", "url": "https://thenextweb.com/news/g20-leaders-ai-warnings-light-touch-rules"},
+        {"name": "Qazinform", "url": "https://qazinform.com/news/from-tariffs-to-ai-risks-key-statements-from-g20-leaders-in-miami-17cfe9"}
+      ]
+    },
+    {
+      "theme": "chine-asie",
+      "title": "Séisme dans le Gansu : 62 morts et plus de 7 500 déplacés face au froid",
+      "subtitle": "Le tremblement de terre le plus meurtrier en Chine depuis fin 2023 a frappé une région rurale aux maisons fragiles.",
+      "body": [
+        "Un séisme de magnitude 5,8 a frappé le district de Huining, dans la province du Gansu, au nord-ouest de la Chine, lundi 14 décembre à 5h13 heure locale (dimanche 22h13 à Paris). Le bilan officiel s'élève à 62 morts, dont deux dans la région voisine du Ningxia. Plus de 7 500 personnes ont été relogées dans des abris provisoires, alors que la neige tombe et que le froid s'intensifie.",
+        "Le Centre chinois des réseaux sismiques a mesuré une magnitude de 5,8, l'institut géologique américain USGS l'estime à 5,4. Le foyer se trouvait à 10 km de profondeur seulement. Le bilan s'est alourdi toute la journée de lundi, de 37 morts le matin à 62 en fin d'après-midi selon l'agence Xinhua. Le bourg de Pingtaochuan concentre à lui seul 32 victimes. Plus de 140 blessés ont été hospitalisés, dont une douzaine dans un état grave.",
+        "Pékin a relevé sa réponse d'urgence au niveau II. Plus de 1 000 secouristes ont été mobilisés, ainsi que plus de 260 militaires de l'Armée populaire de libération avec 60 véhicules et plus de 370 membres de la police armée. Lundi soir, les recherches étaient presque terminées et la priorité passait à l'aide aux sinistrés. Xi Jinping, qui participe au G20 de Miami, a ordonné de tout faire pour les victimes et de les reloger au chaud pour l'hiver.",
+        "Les 7 525 personnes déplacées, issues de 2 180 foyers, sont réparties sur 22 sites. Plus de 6 300 maisons ont été endommagées ou détruites dans la province. Le gouvernement central a envoyé plus de 13 000 articles de secours, dont des tentes, des poêles et des vêtements chauds. Mardi matin, il faisait environ -4 °C sur place. La neige doit continuer trois jours, avec des minimales qui pourraient descendre à -15 °C.",
+        "Le Gansu se situe à la jonction de plusieurs grandes failles, mises sous tension par la poussée de la plaque indienne. Le sol de lœss, une terre fine déposée par le vent, favorise les glissements de terrain, et les maisons rurales des familles modestes résistent mal. Selon des experts cités par le South China Morning Post, la faible profondeur du séisme et l'heure, avant l'aube, ont aggravé le bilan. En décembre 2023, le séisme de Jishishan, dans la même province, avait fait au moins 151 morts.",
+        "Dans les prochains jours, l'enjeu sera d'abriter les sinistrés dans le grand froid. Le bilan des dégâts reste incomplet, et la catastrophe relance le débat sur la solidité des maisons dans les campagnes pauvres du nord-ouest."
+      ],
+      "figure": {
+        "value": "62",
+        "label": "morts selon le bilan officiel : 60 dans le Gansu et 2 dans le Ningxia",
+        "source": {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261214/de4912a55af64d4f95aeef61be1bbcd8/c.html"
+        }
+      },
+      "chart": {
+        "kind": "hbars",
+        "caption": "Morts lors des derniers séismes meurtriers dans la région du Gansu",
+        "unit": " morts",
+        "items": [
+          {"label": "Minxian 2013 (M6,6)", "value": 95},
+          {"label": "Jishishan 2023 (M6,2)", "value": 151},
+          {"label": "Huining 2026 (M5,8)", "value": 62, "highlight": true}
+        ]
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Huining,_Baiyin,_Gansu,_China_-_panoramio_(1).jpg?width=1200",
+        "alt": "Vue de Huining, dans la préfecture de Baiyin (Gansu)",
+        "credit": "Wikimedia Commons (Panoramio)",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Huining,_Baiyin,_Gansu,_China_-_panoramio_(1).jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Huining,_Baiyin,_Gansu,_China_-_panoramio_(1).jpg"
+      },
+      "media_url": "https://www.cbsnews.com/news/gansu-china-deadly-earthquake/",
+      "sources": [
+        {"name": "Xinhua", "url": "https://english.news.cn/20261214/de4912a55af64d4f95aeef61be1bbcd8/c.html"},
+        {"name": "AP, via WSLS", "url": "https://www.wsls.com/news/world/2026/12/15/people-displaced-by-deadly-earthquake-in-northwest-china-face-freezing-temperatures/"},
+        {"name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/14/china-earthquake-kills-at-least-61-why-gansu-region-is-so-vulnerable"}
+      ]
+    },
+    {
+      "theme": "theatre-danse",
+      "title": "Lucinda Childs retrouve le Ballet de l'Opéra de Paris après 42 ans",
+      "subtitle": "Sa création Path 19, en costumes Chanel, porte la soirée Pulsations au Palais Garnier jusqu'au 2 janvier.",
+      "body": [
+        "C'est le grand programme de danse des fêtes à Paris. Au Palais Garnier, le Ballet de l'Opéra national de Paris donne Pulsations, une soirée en trois pièces. La plus attendue est Path 19, une création de la chorégraphe américaine Lucinda Childs sur une musique de Max Richter. Elle n'avait plus créé pour la troupe depuis Premier orage, il y a 42 ans. La représentation du dimanche 14 décembre a été chaleureusement accueillie.",
+        "Path 19 réunit une équipe artistique fournie : décor de Bruno de Lavenère, lumières de David Debrinay, vidéo d'Etienne Guiol et costumes conçus par la maison Chanel. Camille Bon et Jérémy-Loup Quer y dansent les rôles principaux, entourés de huit danseurs du corps de ballet. Le retour de la chorégraphe avait été annoncé dès la fin octobre. Lucinda Childs, figure de la danse postmoderne américaine, est connue pour ses motifs répétés et ses trajectoires géométriques, qui se marient bien avec la musique répétitive de Richter.",
+        "Au milieu de la soirée, l'étoile Hannah O'Neill interprète Lamentation, un solo de Martha Graham créé en 1930 sur une musique de Zoltán Kodály. La pièce dure environ six minutes. La danseuse y reste presque immobile, enveloppée dans un tube de tissu qu'elle étire pour dessiner la douleur.",
+        "La soirée se termine par Schmetterling, une pièce de Sol León et Paul Lightfoot créée en 2010, sur des musiques de Max Richter et du groupe The Magnetic Fields. Le duo a longtemps été chorégraphe résident du Nederlands Dans Theater, aux Pays-Bas. La pièce entre au répertoire de l'Opéra à cette occasion. Elle ne compte aucun rôle d'étoile, ce qui met en avant toute la troupe, et elle a déclenché de nombreuses ovations dimanche selon le site Classiquenews.",
+        "Créé le 4 décembre, le spectacle se joue jusqu'au 2 janvier 2027, avec 23 représentations au calendrier, dont une matinée le dimanche 27 décembre. Il dure 1h50 : une première partie de 30 minutes, un entracte de 30 minutes, puis une seconde partie de 50 minutes. Les places vont de 71 à 265 euros.",
+        "Ce programme arrive dans une période tendue pour le spectacle vivant. En juillet, 28 grandes institutions publiques, dont des théâtres nationaux et des opéras, avaient alerté sur les coupes budgétaires de l'État. En septembre, la ministre de la Culture Catherine Pégard a annoncé des baisses de crédits décidées au cas par cas."
+      ],
+      "figure": {
+        "value": "42 ans",
+        "label": "séparent Premier orage et Path 19, les deux créations de Lucinda Childs pour le Ballet de l'Opéra",
+        "source": {
+          "name": "Classiquenews",
+          "url": "https://www.classiquenews.com/critique-danse-paris-palais-garnier-le-14-dec-2026-childs-graham-lightfoot-pulsations-par-le-ballet-de-lopera-national-de-paris/"
+        }
+      },
+      "image": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_Opera_full_frontal_architecture,_May_2009.jpg?width=1200",
+        "alt": "Façade principale du Palais Garnier, à Paris",
+        "credit": "Wikimedia Commons",
+        "credit_url": "https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg",
+        "source_name": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg"
+      },
+      "media_url": "https://www.operadeparis.fr/saison-26-27/ballet/pulsations",
+      "sources": [
+        {"name": "Opéra national de Paris", "url": "https://www.operadeparis.fr/saison-26-27/ballet/pulsations"},
+        {"name": "Classiquenews", "url": "https://www.classiquenews.com/critique-danse-paris-palais-garnier-le-14-dec-2026-childs-graham-lightfoot-pulsations-par-le-ballet-de-lopera-national-de-paris/"},
+        {"name": "Weekndanse", "url": "https://weekndanse.fr/danse-choregraphies-8663-path-19-lucinda-childs-signe-une-creation-pour-le-ballet-de-lopera-de-paris-42-ans-apres"}
+      ]
+    }
+  ]
+}
