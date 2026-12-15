@@ -33,6 +33,14 @@ def check_edition(d: dict, fname: str) -> None:
             assert i["image"].get("credit") and i["image"].get("source_url"), f"{fname}/{i['theme']}: crédit photo"
         if i.get("chart"):
             assert i["chart"]["kind"] in ("hbars", "columns", "lines"), f"{fname}/{i['theme']}: type de graphique"
+    if d.get("bet"):  # pari du jour : 2 réponses, un identifiant = la date, une date de résultat
+        b = d["bet"]
+        assert b.get("id") == d["date"] and b.get("question") and len(b.get("options", [])) == 2 and b.get("resolves"), f"{fname}: pari mal formé"
+    for r in d.get("bet_results", []):
+        assert r.get("id") and r.get("answer") in (0, 1) and r.get("explain"), f"{fname}: résultat de pari mal formé"
+    if d.get("talk"):  # « À en parler ce dimanche »
+        t = d["talk"]
+        assert t.get("d") and t.get("theme") and t.get("title") and len(t.get("questions", [])) == 3, f"{fname}: sujet du dimanche mal formé"
 
 
 def run(data_dir: Path, today) -> list:

@@ -57,6 +57,12 @@ Chaque news a **une photo** (`image`, obligatoire) et **un chiffre clé** (`figu
   - Uniquement des valeurs tirées des sources citées.
 - Format d'une image Unsplash : `{url (urls.regular), alt, credit, credit_url (https://unsplash.com/@username), source_name: "Unsplash", source_url (links.html)}`.
 
+## 3 bis. Entre nous : pari et sujet du dimanche
+Champs facultatifs au premier niveau du JSON (à côté de `items`), lus par l'onglet « Entre nous » de l'app.
+- **Pari du jour** `"bet"` (au plus un par jour, seulement si un événement s'y prête) : `{"id": "<date de l'édition>", "question": "Les Lakers battent-ils les Celtics jeudi ?", "options": ["Oui", "Non"], "resolves": "AAAA-MM-JJ"}`. Un événement précis, lié à une des catégories du jour, dont le résultat sera connu et vérifiable dans 1 à 7 jours (match, sortie, vote, chiffre officiel). Jamais sur un décès, une catastrophe, une violence ou la santé d'une personne. Ton léger, deux réponses courtes.
+- **Résultats** `"bet_results"` : relire les éditions de `data/` des 10 derniers jours ; pour chaque `bet` dont `resolves` ≤ aujourd'hui et sans résultat publié dans une édition plus récente, vérifier le résultat sur une source fiable et ajouter `{"id": "<id du pari>", "answer": 0 ou 1, "explain": "Une phrase avec le résultat et sa source."}`. Si le résultat n'est pas encore connu, attendre le lendemain.
+- **Le dimanche seulement** `"talk"` : lire `data/top.json` (les news qui ont le plus fait réagir les lecteurs cette semaine, `[{d, theme, n}]`). Prendre la première dont l'édition existe dans `data/`, et écrire `{"d": "<sa date>", "theme": "<sa catégorie>", "title": "<son titre>", "why": "Une phrase : pourquoi on en parle encore.", "questions": ["…", "…", "…"]}` avec 3 questions ouvertes pour lancer la discussion en famille, neutres, sans orienter la réponse. Si `top.json` est vide, choisir la news la plus marquante de la semaine dans les éditions de `data/`.
+
 ## 4. Publication
 1. Écrire le JSON (`items` dans n'importe quel ordre : le site place la Good News en tête et le décès à la fin).
 2. `python3 scripts/update_index.py` : valide le fichier, supprime les éditions de plus de 30 jours, régénère `data/index.json`. S'il échoue, corriger et relancer.

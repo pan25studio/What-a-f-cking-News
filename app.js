@@ -2,7 +2,10 @@ let THEMES = {}, ORDER = [], GROUP = {}, CATALOG = null;
 const PREFS_KEY = 'lefil-prefs';
 const loadPrefs = () => { try { return JSON.parse(localStorage.getItem(PREFS_KEY)); } catch { return null; } };
 let prefs = loadPrefs();
-const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} }; // stockage parfois indisponible (aperçu Claude, navigation privée)
+const savePrefs = () => {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} // stockage parfois indisponible (aperçu Claude, navigation privée)
+  const b = document.getElementById('meBtn'); if (b) b.textContent = prefs ? prefs.name.trim().slice(0, 1).toUpperCase() : '?';
+};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
@@ -108,6 +111,7 @@ function card(it, i) {
         ${ch ? '<p class="credit">Graphique réalisé à partir des données des sources citées.</p>' : ''}</div>
       </div>
       <button class="toggle" aria-expanded="false" aria-controls="more-${i}"><span class="open-l">Lire la suite · ${readTime(it)} min</span><span class="close-l">Réduire</span></button>
+      <div class="social" data-s="${esc(it.theme)}"></div>
     </div>
   </article>${i === 0 ? '<p class="hint" aria-hidden="true">Glisse vers le haut pour la suite</p>' : ''}</section>`;
 }
@@ -130,7 +134,7 @@ function renderFeed(data) {
     : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, tu reçois ta catégorie d'or et 4 catégories « À la une », tirées au sort parmi les 5 plus suivies.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
   feed.scrollTop = 0;
-  watchSlides();
+  watchSlides(); paintSocial();
 }
 
 // Dernière carte : fin de l'édition, accès au classement et mentions.
@@ -139,7 +143,7 @@ const endSlide = () => `<section class="slide"><div class="card end">
   <h2>C'est tout pour aujourd'hui</h2>
   <p>Prochaine édition demain à 6h30.</p>
   ${theme === 'mine' ? '<button class="pill" data-show-all>Voir toute l\'édition</button>' : ''}
-  <button class="pill" data-rank>Voir le classement des catégories</button>
+  <button class="pill" data-go="usView">Entre nous : réactions, paris, classement</button>
   <p class="end-legal">Textes rédigés par une IA (Claude) à partir des sources citées, sans relecture humaine avant publication. Photos sous licence libre, créditées sur chaque news. <a href="mentions-legales.html">Mentions légales</a></p>
 </div></section>`;
 
@@ -154,6 +158,8 @@ function watchSlides() {
     const n = slides.indexOf(e.target);
     [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === n));
     if (n > 0) try { localStorage.setItem('wafn-swiped', '1'); document.body.classList.add('swiped'); } catch {}
+    const t = e.target.querySelector('.card[data-theme]')?.dataset.theme;
+    if (t) setTimeout(() => { if (slides[n]?.isConnected && Math.abs(slides[n].getBoundingClientRect().top - $('#feed').getBoundingClientRect().top) < 40) markRead(t); }, 2000);
   }), { root: $('#feed'), threshold: .6 });
   slides.forEach(s => slideObs.observe(s));
 }
@@ -174,13 +180,13 @@ function renderRank() {
     : `<div class="rk-top">${ranked.slice(0, 5).map(r => row(r, true)).join('')}</div>`
       + (ranked.length > 5 ? `<h3 class="rk-h">Les autres</h3><div class="rk-rest">${ranked.slice(5).map(r => row(r, false)).join('')}</div>` : '');
 }
-function openRank() { renderRank(); $('#rankDlg').showModal(); }
+
 
 function longDate(iso) {
   return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-async function show(date, ed) {
+async function show(date, ed, focus) {
   const avail = editions.filter(e => e.date === date).map(e => e.edition);
   if (!avail.length) return;
   if (!avail.includes(ed)) ed = avail.includes('soir') ? 'soir' : avail[0];
@@ -190,10 +196,13 @@ async function show(date, ed) {
   $('#feed').setAttribute('aria-busy', 'true');
   try {
     renderFeed(await getJSON(`data/${date}-${ed}.json`));
+    loadSocial();
+    const sl = focus && [...document.querySelectorAll('#feed .card')].find(c => c.dataset.theme === focus);
+    if (sl) sl.closest('.slide').scrollIntoView();
+    else if (focus && theme !== 'all') { theme = 'all'; renderChips(); renderFeed(lastData); [...document.querySelectorAll('#feed .card')].find(c => c.dataset.theme === focus)?.closest('.slide').scrollIntoView(); }
   } catch {
     $('#feed').innerHTML = '<p class="empty">Impossible de charger cette édition. Vérifie ta connexion.</p>';
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderCalendar() {
@@ -233,7 +242,11 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 async function paintBell() {
   const reg = await navigator.serviceWorker?.getRegistration();
   const on = !!(await reg?.pushManager?.getSubscription());
-  $('#bellBtn').classList.toggle('on', on);
+  $('#bellState').textContent = on ? 'Activées' : 'Désactivées';
+  if (on && prefs && !paintBell.linked) { // anciens abonnements : on les relie au profil pour « Envoie à… »
+    paintBell.linked = true;
+    fetch('api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...(await reg.pushManager.getSubscription()).toJSON(), uid: prefs.id }) }).catch(() => {});
+  }
   return on;
 }
 $('#bellBtn').onclick = () => enablePush();
@@ -249,7 +262,7 @@ async function enablePush() {
     const reg = await navigator.serviceWorker.ready;
     const { pub } = await getJSON('api/push');
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(pub) });
-    const r = await fetch('api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sub) });
+    const r = await fetch('api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...sub.toJSON(), uid: prefs?.id }) });
     if (!r.ok) throw new Error(r.status);
     await paintBell();
     info('C\'est noté !', 'Tu recevras une notification chaque matin vers 6h30, dès que tes news sont prêtes.');
@@ -272,12 +285,9 @@ function showReaders(t) {
   $('#readersList').innerHTML = names.map(n => `<li>${esc(n)}${n === prefs?.name ? ' <span>(toi)</span>' : ''}</li>`).join('');
   $('#readersDlg').showModal();
 }
-$('#calBtn').onclick = () => { renderCalendar(); $('#cal').showModal(); };
-$('#calClose').onclick = () => $('#cal').close();
-$('#cal').addEventListener('click', e => {
-  if (e.target === $('#cal')) return $('#cal').close();
+$('#calGrid').addEventListener('click', e => {
   const b = e.target.closest('button[data-d]');
-  if (b) { $('#cal').close(); show(b.dataset.d, current.edition); }
+  if (b) { go('feed'); show(b.dataset.d, current.edition); }
 });
 
 // ---------- choix des catégories ----------
@@ -363,21 +373,28 @@ $('#pkSave').onclick = async () => {
   if (firstTime) setTimeout(() => info('Une notif chaque matin ?', 'Reçois « Tes news du jour sont prêtes » vers 6h30, dès que ton édition est publiée. Tu pourras les couper quand tu veux.', true), 500);
   getJSON('api/readers').then(x => { READERS = x; if (lastData) renderFeed(lastData); }).catch(() => {});
 };
-$('#pkShare').onclick = () => navigator.share
+$('#shareBtn').onclick = $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
-$('#prefsBtn').onclick = () => openPicker();
-$('#rankBtn').onclick = openRank;
-$('#rankClose').onclick = () => $('#rankDlg').close();
-$('#rankDlg').addEventListener('click', e => {
-  if (e.target === $('#rankDlg')) return $('#rankDlg').close();
-  const r = e.target.closest('.rk'); if (r) showReaders(r.dataset.r);
+$('#prefsBtn').onclick = () => { $('#meDlg').close(); openPicker(); };
+$('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.length} · ⭐ ${THEMES[prefs.gold] || ''}` : ''; paintBell(); $('#meDlg').showModal(); };
+$('#meClose').onclick = () => $('#meDlg').close();
+$('#sendClose').onclick = () => $('#sendDlg').close();
+for (const d of ['#meDlg', '#sendDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
+$('#tabbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) go(b.dataset.v); });
+$('#usView').addEventListener('click', e => {
+  const r = e.target.closest('.rk'); if (r) return showReaders(r.dataset.r);
+  const v = e.target.closest('[data-bet]'); if (v) return bet(v.dataset.bet, +v.dataset.opt);
+  const o = e.target.closest('[data-open]'); if (o) { const [d, t] = o.dataset.open.split('/'); go('feed'); show(d, 'matin', t); }
 });
+
 try { if (localStorage.getItem('wafn-swiped')) document.body.classList.add('swiped'); } catch {}
 $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }); // premier lancement : choix obligatoire
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
-  if (e.target.closest('[data-rank]')) return openRank();
+  const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
+  const rb = e.target.closest('[data-react]'); if (rb) return react(rb.closest('.social').dataset.s, rb.dataset.react);
+  const sb = e.target.closest('[data-send]'); if (sb) return openSend(sb.dataset.send);
   const r = e.target.closest('.readers');
   if (r) return showReaders(r.dataset.r);
   const t = e.target.closest('.toggle');
@@ -389,6 +406,101 @@ $('#feed').addEventListener('click', e => {
 });
 
 // fin de l'écran d'accueil : on laisse l'animation se jouer, puis fondu
+// ---------- onglets ----------
+function go(v) {
+  for (const id of ['feed', 'usView', 'archView']) $('#' + id).hidden = id !== v;
+  $('#segRow').hidden = $('#dots').hidden = v !== 'feed';
+  document.querySelectorAll('#tabbar button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v));
+  document.querySelector('#tabbar [aria-current]')?.setAttribute('aria-current', 'page');
+  if (v === 'archView') renderCalendar();
+  if (v === 'usView') { $('#usBadge').hidden = true; try { localStorage.setItem('wafn-inbox-seen', SOCIAL.inbox[0]?.at || ''); } catch {} renderUs(); }
+}
+
+// ---------- entre nous : réactions, « lu par », envoi, paris, dimanche ----------
+const REACTS = ['😮', '😂', '🤔', '😡'];
+let SOCIAL = { reacts: {}, reads: {}, bets: {}, inbox: [] }, RECENT = null;
+const initials = n => esc(String(n).trim().slice(0, 2));
+async function recentEditions() { // les 10 dernières éditions, pour les paris et leurs résultats
+  if (!RECENT) RECENT = (await Promise.all(editions.slice(0, 10).map(e => getJSON(`data/${e.date}-${e.edition}.json`).catch(() => null)))).filter(Boolean);
+  return RECENT;
+}
+async function loadSocial() {
+  if (!current) return;
+  const bets = (await recentEditions()).filter(e => e.bet).map(e => e.bet.id).join(',');
+  try {
+    SOCIAL = await getJSON(`api/social?d=${current.date}&bets=${bets}${prefs ? '&id=' + prefs.id : ''}`);
+    let seen = ''; try { seen = localStorage.getItem('wafn-inbox-seen') || ''; } catch {}
+    $('#usBadge').hidden = !(SOCIAL.inbox[0] && SOCIAL.inbox[0].at > seen);
+  } catch {}
+  paintSocial(); if (!$('#usView').hidden) renderUs();
+}
+function paintSocial() {
+  document.querySelectorAll('#feed .social').forEach(el => {
+    const t = el.dataset.s, r = SOCIAL.reacts[t] || {}, reads = SOCIAL.reads[t] || [], mine = prefs && r[prefs.name];
+    el.innerHTML = `<div class="reacts">${REACTS.map(x => {
+      const who = Object.keys(r).filter(n => r[n] === x);
+      return `<button data-react="${x}" aria-pressed="${mine === x}" aria-label="${x} ${who.length}${who.length ? ' : ' + esc(who.join(', ')) : ''}">${x}${who.length ? `<b>${who.length}</b>` : ''}</button>`;
+    }).join('')}</div>
+    <div class="soc-row"><span class="read-by" aria-label="Lu par ${esc(reads.join(', ') || 'personne pour l\'instant')}">${reads.slice(0, 5).map(n => `<i title="${esc(n)}">${initials(n)}</i>`).join('')}${reads.length > 5 ? `<i>+${reads.length - 5}</i>` : ''}${reads.length ? '<em>ont lu</em>' : ''}</span>
+    <button class="send-btn" data-send="${esc(t)}" aria-label="Envoyer cette news à un proche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Envoyer</button></div>`;
+  });
+}
+async function post(body) {
+  if (!prefs) { openPicker('Crée ton profil pour réagir avec tes proches.'); return null; }
+  try { const r = await fetch('api/social', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: prefs.id, ...body }) }); return r.ok ? r.json() : null; } catch { return null; }
+}
+async function react(t, x) {
+  const r = SOCIAL.reacts[t] ||= {}; // affichage immédiat, le serveur confirme ensuite
+  if (r[prefs?.name] === x) delete r[prefs.name]; else if (prefs) r[prefs.name] = x;
+  paintSocial();
+  const res = await post({ d: current.date, theme: t, react: x });
+  if (res) { SOCIAL.reacts = res.reacts; SOCIAL.reads = res.reads; paintSocial(); }
+}
+const readDone = new Set();
+function markRead(t) { // une news vue 2 secondes compte comme lue
+  const k = current.date + t; if (readDone.has(k) || !prefs) return; readDone.add(k);
+  post({ d: current.date, theme: t, read: true }).then(res => { if (res) { SOCIAL.reads = res.reads; paintSocial(); } });
+}
+function openSend(t) {
+  const it = lastData.items.find(x => x.theme === t);
+  const names = [...new Set(Object.values(READERS).flat())].filter(n => n !== prefs?.name).sort((a, b) => a.localeCompare(b, 'fr'));
+  $('#sendWhat').textContent = it?.title || '';
+  $('#sendList').innerHTML = names.length ? names.map(n => `<button class="row" data-to="${esc(n)}"><i class="av">${initials(n)}</i><span>${esc(n)}</span><small></small></button>`).join('')
+    : '<p class="empty">Personne d\'autre n\'utilise l\'app pour l\'instant. Invite un proche depuis ton profil.</p>';
+  $('#sendList').onclick = async e => {
+    const b = e.target.closest('[data-to]'); if (!b) return;
+    b.disabled = true; b.querySelector('small').textContent = 'Envoi…';
+    const res = await post({ to: b.dataset.to, d: current.date, theme: t, title: it?.title || '' });
+    b.querySelector('small').textContent = res ? (res.pushed ? 'Envoyé ✓' : 'Envoyé ✓ (sans notif)') : 'Échec';
+  };
+  $('#sendDlg').showModal();
+}
+async function bet(id, opt) {
+  const res = await post({ bet: id, opt });
+  if (res) { SOCIAL.bets[id] = res; renderUs(); }
+}
+async function renderUs() {
+  const eds = await recentEditions(), today = new Date().toLocaleDateString('sv-SE');
+  const results = Object.fromEntries(eds.flatMap(e => (e.bet_results || []).map(r => [r.id, r])));
+  const bets = eds.filter(e => e.bet).map(e => e.bet);
+  const talk = eds.find(e => e.talk)?.talk;
+  const card = (title, body) => `<section class="us-card"><h3>${title}</h3>${body}</section>`;
+  const betHtml = b => {
+    const votes = SOCIAL.bets[b.id] || {}, mine = prefs && votes[prefs.name], res = results[b.id];
+    const who = o => Object.keys(votes).filter(n => votes[n] === o);
+    return `<div class="bet"><p class="bet-q">${esc(b.question)}</p><div class="bet-opts">${b.options.map((o, k) => `<button data-bet="${esc(b.id)}" data-opt="${k}" aria-pressed="${mine === k}" ${res ? 'disabled' : ''} class="${res ? (res.answer === k ? 'win' : 'lose') : ''}"><span>${esc(o)}</span>${mine !== undefined || res ? `<small>${who(k).map(esc).join(', ') || '—'}</small>` : ''}</button>`).join('')}</div>
+      <p class="bet-meta">${res ? esc(res.explain || '') : mine !== undefined ? `Réponse le ${longDate(b.resolves)}` : 'Vote pour voir ce que les autres ont choisi'}</p></div>`;
+  };
+  const open = bets.filter(b => !results[b.id]), done = bets.filter(b => results[b.id]).slice(0, 3);
+  $('#usView').innerHTML =
+    (SOCIAL.inbox.length ? card('On t\'a envoyé', SOCIAL.inbox.slice(0, 8).map(m => `<button class="row" data-open="${esc(m.d)}/${esc(m.theme)}"><i class="av">${initials(m.from)}</i><span>${esc(m.title)}<small class="sub">${esc(m.from)} · ${longDate(m.d)}</small></span>${''}</button>`).join('')) : '')
+    + (talk ? card('À en parler ce dimanche', `<button class="talk" data-open="${esc(talk.d)}/${esc(talk.theme)}"><b>${esc(talk.title)}</b><span>${esc(talk.why || '')}</span></button><ol class="talk-q">${(talk.questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ol>`) : '')
+    + card('Tu paries ?', open.length ? open.map(betHtml).join('') : '<p class="muted">Pas de pari en cours. Il y en aura un dès qu\'un événement s\'y prête.</p>')
+    + (done.length ? card('Résultats des paris', done.map(betHtml).join('')) : '')
+    + card('Classement des catégories', '<p class="muted">Les plus suivies par les lecteurs. Les 5 premières ont le plus de chances de sortir à la une.</p><div id="rankList"></div>');
+  renderRank();
+}
+
 const SPLASH_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 1900;
 setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(() => s.remove(), 500); }, SPLASH_MS);
 
@@ -398,6 +510,7 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
   THEMES = Object.fromEntries(CATALOG.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
   GROUP = Object.fromEntries(CATALOG.groups.flatMap((g, gi) => g.cats.map(c => [c.id, gi])));
   renderChips();
+  $('#meBtn').textContent = prefs ? prefs.name.trim().slice(0, 1).toUpperCase() : '?';
   getJSON('api/readers').then(r => { READERS = r; paintCounts(); if (lastData) renderFeed(lastData); }).catch(() => {}); // aperçu Claude : pas d'API, pas de compteur
   if (prefs) { // profil effacé côté serveur (remise à zéro, suppression) : on repart de l'inscription
     try { const r = await fetch('api/prefs?id=' + prefs.id); if (r.status === 404) { prefs = null; try { localStorage.removeItem('lefil-prefs'); } catch {} } } catch {}
@@ -419,7 +532,7 @@ setTimeout(() => { const s = $('#splash'); s.classList.add('out'); setTimeout(()
     try { if ((await getJSON('data/index.json')).updated !== loadedAt) location.reload(); } catch {}
   });
   if (!editions.length) { $('#feed').innerHTML = '<p class="empty">Pas encore d\'édition.<br>Tes premières news arrivent bientôt, puis chaque matin à 6h30.</p>'; return; }
-  const [hd, he] = location.hash.slice(1).split('/');
+  const [hd, he, hf] = location.hash.slice(1).split('/');
   const first = editions[0];
-  show(editions.some(e => e.date === hd) ? hd : first.date, he || first.edition);
+  show(editions.some(e => e.date === hd) ? hd : first.date, he || first.edition, hf);
 })();

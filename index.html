@@ -30,47 +30,45 @@
 </script>
 <header class="top">
   <div class="bar">
-    <h1 class="logo">What a f*cking-News</h1>
-    <div class="actions">
-    <a class="cal-btn" id="adminBtn" href="admin.html" aria-label="Interface admin" hidden>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.8 7 9 4.1-1.2 7-4.7 7-9V6.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <button class="cal-btn" id="bellBtn" aria-label="Notifications du matin" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15.2V10a6 6 0 0 1 12 0v5.2l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-    <button class="cal-btn" id="prefsBtn" aria-label="Mes catégories" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-    </button>
-    <button class="cal-btn" id="calBtn" aria-label="Ouvrir le calendrier" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <div>
+      <p class="logo">What a f*cking-News</p>
+      <h1 class="dateline" id="dateline" aria-live="polite"></h1>
     </div>
+    <button class="me-btn" id="meBtn" aria-label="Mon profil et réglages" aria-haspopup="dialog"></button>
   </div>
-  <p class="dateline" id="dateline" aria-live="polite"></p>
-  <div class="seg-row">
-    <nav class="chips" id="chips" aria-label="Filtrer par thème"></nav>
-    <button class="cal-btn" id="rankBtn" aria-label="Classement des catégories les plus suivies" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8.5 20h7M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
+  <div class="seg-row" id="segRow"><nav class="chips" id="chips" aria-label="Filtrer les news"></nav></div>
 </header>
 
-<main id="feed" class="feed" aria-busy="true"></main>
-<div class="dots" id="dots" aria-hidden="true"></div>
-
-<dialog id="rankDlg" class="sheet rank-sheet" aria-labelledby="rankTitle">
-  <div class="sheet-head"><h2 id="rankTitle">Classement</h2><button class="close" id="rankClose" aria-label="Fermer">×</button></div>
-  <p class="rank-sub">Les catégories les plus suivies par les lecteurs. Les 5 premières ont le plus de chances de sortir « À la une ».</p>
-  <div id="rankList"></div>
-</dialog>
-
-<dialog id="cal" class="sheet" aria-label="Calendrier des 30 derniers jours">
-  <div class="sheet-head">
-    <h2>30 derniers jours</h2>
-    <button class="close" id="calClose" aria-label="Fermer">×</button>
-  </div>
+<main id="feed" class="feed view" aria-busy="true"></main>
+<section id="usView" class="view list-view" hidden aria-label="Entre nous"></section>
+<section id="archView" class="view list-view" hidden aria-label="Archives">
+  <h2 class="v-h">30 derniers jours</h2>
   <div class="dow" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
   <div class="grid" id="calGrid"></div>
+</section>
+<div class="dots" id="dots" aria-hidden="true"></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <button data-v="feed" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Aujourd'hui</button>
+  <button data-v="usView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Entre nous<i class="tab-badge" id="usBadge" hidden></i></button>
+  <button data-v="archView"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Archives</button>
+</nav>
+
+<dialog id="meDlg" class="sheet" aria-labelledby="meTitle">
+  <div class="sheet-head"><h2 id="meTitle">Profil</h2><button class="close" id="meClose" aria-label="Fermer">×</button></div>
+  <div class="rows">
+    <button class="row" id="prefsBtn"><span>Mes catégories</span><small id="meCats"></small><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="row" id="bellBtn"><span>Notifications du matin</span><small id="bellState">Désactivées</small><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="row" id="shareBtn"><span>Inviter un proche</span><small></small><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="row" id="adminBtn" href="admin.html" hidden><span>Interface admin</span><small></small><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="row" href="mentions-legales.html"><span>Mentions légales</span><small></small><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</dialog>
+
+<dialog id="sendDlg" class="sheet" aria-labelledby="sendTitle">
+  <div class="sheet-head"><h2 id="sendTitle">Envoyer à…</h2><button class="close" id="sendClose" aria-label="Fermer">×</button></div>
+  <p class="readers-hint" id="sendWhat"></p>
+  <div class="send-list" id="sendList"></div>
 </dialog>
 
 <dialog id="infoDlg" class="sheet" aria-labelledby="infoTitle">

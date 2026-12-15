@@ -15,6 +15,7 @@ export async function onRequestPost({ request, env }) {
   try { host = new URL(s.endpoint).hostname; } catch { return json({ error: 'abonnement invalide' }, 400); }
   // seuls les services de notification des navigateurs sont acceptés
   if (!/(^|\.)(push\.apple\.com|googleapis\.com|mozilla\.com|windows\.com|mozaws\.net)$/.test(host)) return json({ error: 'service inconnu' }, 400);
-  await env.PREFS.put(await subKey(s.endpoint), JSON.stringify({ endpoint: s.endpoint, at: new Date().toISOString() }));
+  const uid = /^[a-z0-9-]{8,64}$/.test(s.uid || '') ? s.uid : undefined; // profil du téléphone, pour recevoir les news envoyées par un proche
+  await env.PREFS.put(await subKey(s.endpoint), JSON.stringify({ endpoint: s.endpoint, uid, at: new Date().toISOString() }));
   return json({ ok: true });
 }
