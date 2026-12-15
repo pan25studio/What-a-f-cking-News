@@ -377,7 +377,7 @@ $('#shareBtn').onclick = $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
 $('#prefsBtn').onclick = () => { $('#meDlg').close(); openPicker(); };
-$('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.length} · ⭐ ${THEMES[prefs.gold] || ''}` : ''; paintBell(); $('#meDlg').showModal(); };
+$('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.length} choisies` : ''; paintBell(); $('#meDlg').showModal(); };
 $('#meClose').onclick = () => $('#meDlg').close();
 $('#sendClose').onclick = () => $('#sendDlg').close();
 for (const d of ['#meDlg', '#sendDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
@@ -441,8 +441,8 @@ function paintSocial() {
       const who = Object.keys(r).filter(n => r[n] === x);
       return `<button data-react="${x}" aria-pressed="${mine === x}" aria-label="${x} ${who.length}${who.length ? ' : ' + esc(who.join(', ')) : ''}">${x}${who.length ? `<b>${who.length}</b>` : ''}</button>`;
     }).join('')}</div>
-    <div class="soc-row"><span class="read-by" aria-label="Lu par ${esc(reads.join(', ') || 'personne pour l\'instant')}">${reads.slice(0, 5).map(n => `<i title="${esc(n)}">${initials(n)}</i>`).join('')}${reads.length > 5 ? `<i>+${reads.length - 5}</i>` : ''}${reads.length ? '<em>ont lu</em>' : ''}</span>
-    <button class="send-btn" data-send="${esc(t)}" aria-label="Envoyer cette news à un proche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Envoyer</button></div>`;
+    <span class="read-by" role="img" aria-label="Lu par ${esc(reads.join(', ') || 'personne pour l\'instant')}">${reads.slice(0, 3).map(n => `<i>${initials(n)}</i>`).join('')}${reads.length > 3 ? `<i>+${reads.length - 3}</i>` : ''}</span>
+    <button class="send-btn" data-send="${esc(t)}" aria-label="Envoyer cette news à un proche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>`;
   });
 }
 async function post(body) {

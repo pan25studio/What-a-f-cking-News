@@ -329,3 +329,25 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .bet-opts button.lose{opacity:.55}
 .bet-meta{margin:8px 0 0;font-size:13px;color:var(--muted)}
 #archView .grid{margin-top:6px}
+
+/* zone sociale compacte : une seule ligne (réactions · lu par · envoyer) pour que la carte tienne dans l'écran */
+.social{display:flex;align-items:center;gap:6px;margin-top:10px}
+.slide>.card:not(.open) .social{flex:none}
+.reacts{gap:4px}
+.reacts button{flex:none;min-width:44px;min-height:38px;padding:0 6px;font-size:17px;border-radius:11px}
+.read-by{flex:1;justify-content:flex-end;padding-right:6px}
+.read-by i{width:24px;height:24px;font-size:9px}
+.send-btn{flex:none;width:44px;min-height:38px;padding:0;justify-content:center;border-radius:11px}
+.send-btn svg{width:19px;height:19px}
+.slide .toggle{margin-top:10px}
+.slide .head.hero{min-height:min(27dvh,210px)}
+/* petits écrans (iPhone SE…) : rien n'est coupé, la carte défile si elle déborde */
+.slide>.card:not(.open){overflow-y:auto}
+@media (max-height:720px){
+  .slide .head.hero{min-height:min(22dvh,160px)}
+  .slide .card h2{font-size:21px}
+  .slide .info{padding:10px 14px;margin-top:10px}
+  .slide .fig b{font-size:26px}
+  .slide .fig span{-webkit-line-clamp:2}
+  .top .logo{display:none}
+}
