@@ -384,3 +384,10 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .slide .info{margin-top:10px}
 .slide .toggle{margin-top:8px;padding-block:11px}
 .slide .social{margin-top:8px}
+
+/* réactions : les 4 proposés, ceux des proches, puis « ＋ » ; la ligne défile si elle déborde */
+.reacts{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.reacts::-webkit-scrollbar{display:none}
+.reacts [data-react-add]{color:var(--muted);font-size:18px}
+.emoji-form{display:flex;gap:10px;margin-top:14px}
+.emoji-form input{flex:1;min-width:0;font-size:32px;text-align:center;padding:8px;border-radius:14px;border:0;background:var(--fill);color:var(--ink)}

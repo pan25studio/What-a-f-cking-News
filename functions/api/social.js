@@ -11,7 +11,8 @@ import catalog from '../../categories.json';
 
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const DAY = /^\d{4}-\d{2}-\d{2}$/, THEME = /^[a-z0-9-]{1,40}$/, ID = /^[a-z0-9-]{8,64}$/;
-export const REACTS = ['😮', '😂', '🤔', '😡'];
+export const REACTS = ['😮', '😂', '🤔', '😡']; // proposés ; n'importe quel emoji est accepté
+export const isEmoji = x => typeof x === 'string' && x.length <= 16 && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x) && !/[\p{L}\p{N}<>&"']/u.test(x);
 const TTL = 40 * 86400;
 const paris = (t = Date.now()) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 const NAMES = Object.fromEntries(catalog.groups.flatMap(g => g.cats.map(c => [c.id, c.name])));
@@ -123,7 +124,7 @@ export async function onRequestPost({ request, env }) {
   const so = await env.PREFS.get('so:' + b.d, 'json') || { reacts: {}, reads: {} };
   let days;
   if ('react' in b) { // une réaction par personne et par news ; la même une 2e fois = retirée
-    if (b.react !== null && !REACTS.includes(b.react)) return json({ error: 'réaction inconnue' }, 400);
+    if (b.react !== null && !isEmoji(b.react)) return json({ error: 'réaction : un emoji seulement' }, 400);
     const r = so.reacts[b.theme] ||= {};
     if (b.react === null || r[me.name] === b.react) delete r[me.name]; else r[me.name] = b.react;
   } else if (b.read) {

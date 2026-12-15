@@ -385,7 +385,8 @@ $('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.l
 $('#streak').onclick = () => info(`Série : ${SOCIAL.streak} jour${SOCIAL.streak > 1 ? 's' : ''} 🔥`, "Chaque jour où tu lis au moins une news, ta série augmente. Un jour manqué par semaine est pardonné.");
 $('#meClose').onclick = () => $('#meDlg').close();
 $('#sendClose').onclick = () => $('#sendDlg').close();
-for (const d of ['#meDlg', '#sendDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
+$('#emojiClose').onclick = () => $('#emojiDlg').close();
+for (const d of ['#meDlg', '#sendDlg', '#emojiDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) go(b.dataset.v); });
 $('#usView').addEventListener('click', e => {
   const r = e.target.closest('.rk'); if (r) return showReaders(r.dataset.r);
@@ -399,6 +400,7 @@ $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
   const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
   const rb = e.target.closest('[data-react]'); if (rb) return react(rb.closest('.social').dataset.s, rb.dataset.react);
+  const ra = e.target.closest('[data-react-add]'); if (ra) return openEmoji(ra.closest('.social').dataset.s);
   const sb = e.target.closest('[data-send]'); if (sb) return openSend(sb.dataset.send);
   const r = e.target.closest('.readers');
   if (r) return showReaders(r.dataset.r);
@@ -447,13 +449,24 @@ async function loadSocial() {
 function paintSocial() {
   document.querySelectorAll('#feed .social').forEach(el => {
     const t = el.dataset.s, r = SOCIAL.reacts[t] || {}, reads = SOCIAL.reads[t] || [], mine = prefs && r[prefs.name];
-    el.innerHTML = `<div class="reacts">${REACTS.map(x => {
+    const all = [...REACTS, ...new Set(Object.values(r).filter(x => !REACTS.includes(x)))]; // les 4 proposés + ceux choisis par les proches
+    el.innerHTML = `<div class="reacts">${all.map(x => {
       const who = Object.keys(r).filter(n => r[n] === x);
       return `<button data-react="${x}" aria-pressed="${mine === x}" aria-label="${x} ${who.length}${who.length ? ' : ' + esc(who.join(', ')) : ''}">${x}${who.length ? `<b>${who.length}</b>` : ''}</button>`;
-    }).join('')}</div>
+    }).join('')}<button data-react-add aria-label="Réagir avec un autre emoji">＋</button></div>
     <span class="read-by" role="img" aria-label="Lu par ${esc(reads.join(', ') || 'personne pour l\'instant')}">${reads.slice(0, 3).map(n => `<i>${initials(n)}</i>`).join('')}${reads.length > 3 ? `<i>+${reads.length - 3}</i>` : ''}</span>
     <button class="send-btn" data-send="${esc(t)}" aria-label="Envoyer cette news à un proche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>`;
   });
+}
+const isEmoji = x => x.length <= 16 && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x) && !/[\p{L}\p{N}<>&"']/u.test(x);
+function openEmoji(t) {
+  $('#emojiIn').value = ''; $('#emojiErr').hidden = true; $('#emojiDlg').showModal(); $('#emojiIn').focus();
+  $('#emojiForm').onsubmit = e => {
+    e.preventDefault();
+    const x = $('#emojiIn').value.trim();
+    if (!isEmoji(x)) { $('#emojiErr').hidden = false; return; }
+    $('#emojiDlg').close(); react(t, x);
+  };
 }
 async function post(body) {
   if (!prefs) { openPicker('Crée ton profil pour réagir avec tes proches.'); return null; }

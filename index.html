@@ -66,6 +66,15 @@
   </div>
 </dialog>
 
+<dialog id="emojiDlg" class="sheet" aria-labelledby="emojiTitle">
+  <div class="sheet-head"><h2 id="emojiTitle">Ta réaction</h2><button class="close" id="emojiClose" aria-label="Fermer">×</button></div>
+  <form id="emojiForm" class="emoji-form">
+    <input id="emojiIn" maxlength="16" autocomplete="off" aria-label="Un emoji" placeholder="🥲">
+    <button class="pk-save" type="submit">Réagir</button>
+  </form>
+  <p class="readers-hint" id="emojiErr" hidden>Choisis un seul emoji, avec le clavier emoji du téléphone.</p>
+</dialog>
+
 <dialog id="sendDlg" class="sheet" aria-labelledby="sendTitle">
   <div class="sheet-head"><h2 id="sendTitle">Envoyer à…</h2><button class="close" id="sendClose" aria-label="Fermer">×</button></div>
   <p class="readers-hint" id="sendWhat"></p>
