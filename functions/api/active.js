@@ -22,7 +22,8 @@ export async function onRequestGet({ env }) {
   const pool = Object.keys(count).filter(c => !gold[c]).sort(byPop).slice(0, catalog.popular_pool);
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } // mélange de Fisher-Yates
   const drawn = pool.slice(0, catalog.popular_cap);
-  const body = `# lecteurs: ${readers}\n`
+  const date = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" }); // AAAA-MM-JJ
+  const body = `# date: ${date}\n# lecteurs: ${readers}\n`
     + golds.map(c => `${c} ${count[c]} or`).concat(drawn.map(c => `${c} ${count[c]} tirage`)).join('\n') + '\n';
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }

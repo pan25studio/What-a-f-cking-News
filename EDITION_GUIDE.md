@@ -4,13 +4,14 @@
 
 ## 1. Quelles catégories rédiger
 - Si `data/AAAA-MM-JJ-matin.json` existe déjà pour la date du jour (édition spéciale publiée plus tôt dans la nuit) : **arrêter tout de suite**, rien à faire.
-- Lire la liste des catégories actives avec **WebFetch** sur `https://waf-news.pages.dev/api/active` (demander le texte brut, mot pour mot).
+- Lire la liste des catégories actives dans le fichier **`data/active.txt`** du dépôt cloné (copié chaque matin depuis le site par une action GitHub). Ne pas appeler le site : en tâche planifiée, personne ne peut autoriser l'accès.
+  - Si sa première ligne `# date:` n'est pas la date du jour à Paris, ou si le fichier est absent : arrêter et le dire dans le message final.
   Format : une ligne par catégorie, `identifiant nombre_de_lecteurs [or]`.
   - Les lignes marquées `or` sont les **catégories d'or** : chaque lecteur en a choisi une, elle doit **toujours** être couverte.
   - Les lignes marquées `tirage` sont les **4 catégories « À la une »**, tirées au sort parmi les 5 plus suivies : elles sont montrées à **tous** les lecteurs. Ajouter `"common": true` à chacune de ces news dans le JSON.
   - Ne pas refaire le tirage : utiliser la liste telle quelle (un seul appel).
 - **Ne faire aucune recherche pour une catégorie qui n'est pas dans cette liste.** Seules les catégories cochées par au moins un lecteur sont rédigées.
-- Si la liste est vide (`# lecteurs: 0` ou aucune ligne de catégorie) **ou** si l'adresse ne répond pas après 2 essais : **arrêter tout de suite**. Pas de recherche, pas de fichier, pas de commit.
+- Si la liste est vide (`# lecteurs: 0` ou aucune ligne de catégorie) : **arrêter tout de suite**. Pas de recherche, pas de fichier, pas de commit.
 - **Une news par catégorie active.** Les identifiants et leurs noms sont dans `categories.json` (100 catégories classées par genre).
 - Si une catégorie n'a vraiment aucune actu digne de ce nom depuis 3 jours, la sauter plutôt que d'inventer.
 
@@ -59,5 +60,5 @@ Chaque news a **une photo** (`image`, obligatoire) et **un chiffre clé** (`figu
 1. Écrire le JSON (`items` dans n'importe quel ordre : le site place la Good News en tête et le décès à la fin).
 2. `python3 scripts/update_index.py` : valide le fichier, supprime les éditions de plus de 30 jours, régénère `data/index.json`. S'il échoue, corriger et relancer.
 3. `git add -A && git commit -m "Édition du <date> (<matin|soir>)" && git push`. Cloudflare Pages republie automatiquement.
-4. **Notifications** : attendre 60 secondes (le temps que Cloudflare republie), puis WebFetch sur `https://waf-news.pages.dev/api/notify?d=AAAA-MM-JJ` (date de l'édition). Si la réponse dit « pas encore publiée », attendre 60 secondes et réessayer, 5 fois au maximum. Une réponse « déjà notifié » est normale : ne rien faire de plus.
+4. **Notifications** : rien à faire, une action GitHub les envoie toute seule après le push.
 5. **Mention IA** : ne rien ajouter dans les textes, le site affiche déjà « Rédigé par IA » sur chaque news.

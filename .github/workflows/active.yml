@@ -1,0 +1,20 @@
+# Copie chaque matin la liste des catégories à rédiger dans le dépôt (data/active.txt),
+# pour que la tâche de rédaction la lise sans appel réseau vers le site.
+name: Catégories actives
+on:
+  schedule:
+    - cron: '35 4 * * *'   # ~5h35 à Paris en hiver, 6h35 en été : avant la tâche de 6h08 (hiver)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsS --retry 3 https://waf-news.pages.dev/api/active -o data/active.txt
+          cat data/active.txt
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add data/active.txt
+          git diff --cached --quiet || (git commit -m "Catégories actives du $(TZ=Europe/Paris date +%F)" && git push)

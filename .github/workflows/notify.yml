@@ -1,0 +1,19 @@
+# Dès qu'une édition est publiée, attend que Cloudflare l'ait mise en ligne puis envoie la notification.
+name: Notification
+on:
+  push:
+    branches: [main]
+    paths: ['data/*-matin.json']
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          d=$(TZ=Europe/Paris date +%F)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            sleep 60
+            r=$(curl -fsS "https://waf-news.pages.dev/api/notify?d=$d" || true); echo "$r"
+            echo "$r" | grep -q 'envoyées\|déjà notifié' && exit 0
+          done
+          exit 1
