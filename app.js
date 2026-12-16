@@ -90,11 +90,12 @@ function card(it, i) {
   const host = it.media_url ? new URL(it.media_url).hostname.replace(/^www\./, '') : '';
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
   const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
-  return `<section class="slide"><article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
+  return `<section class="slide"><article class="card" style="--i:${i};--p:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
     <div class="head${im ? ' hero' : ''}">
       ${im ? `<img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.closest('.head').classList.remove('hero');this.remove()">` : ''}
       <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}<span class="read-by" role="img" data-s="${esc(it.theme)}"></span>${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
       <h2>${esc(it.title)}</h2>
+      <button class="like" data-like="${esc(it.theme)}" aria-pressed="false" aria-label="J'aime"><span class="hrt" aria-hidden="true"></span><b></b></button>
     </div>
     <p class="credit-line"><span class="pos">${i + 1} / ${N}</span><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
     <div class="body">
@@ -140,6 +141,7 @@ function renderFeed(data) {
   feed.scrollTop = 0;
   watchSlides(); paintSocial();
   data.items.forEach(it => { if (it.image?.url) new Image().src = it.image.url; }); // passe par le service worker : photos dispo hors ligne
+  document.querySelectorAll('#feed .card[data-theme]').forEach(c => { const im = c.querySelector('.head img'); if (im) tint(c, im.getAttribute('src')); });
 }
 
 // Dernière carte : fin de l'édition, accès au classement et mentions.
@@ -162,6 +164,8 @@ function watchSlides() {
     if (!e.isIntersecting) return;
     const n = slides.indexOf(e.target);
     [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === n));
+    countUp(e.target.querySelector('.fig b'));
     if (n > 0) try { localStorage.setItem('wafn-swiped', '1'); document.body.classList.add('swiped'); } catch {}
     const t = e.target.querySelector('.card[data-theme]')?.dataset.theme;
     if (t) setTimeout(() => { if (slides[n]?.isConnected && Math.abs(slides[n].getBoundingClientRect().top - $('#feed').getBoundingClientRect().top) < 40) markRead(t); }, 2000);
@@ -382,8 +386,10 @@ $('#shareBtn').onclick = $('#pkShare').onclick = () => navigator.share
   ? navigator.share({ title: 'What a f*cking-News', text: "L'actu du jour, matin et soir, sur les sujets que tu choisis.", url: location.origin + location.pathname }).catch(() => {})
   : navigator.clipboard?.writeText(location.origin + location.pathname).then(() => { $('#pkShare').textContent = 'Lien copié'; });
 $('#prefsBtn').onclick = () => { $('#meDlg').close(); openPicker(); };
-$('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.length} choisies` : ''; paintBell(); $('#meDlg').showModal(); };
+$('#meBtn').onclick = () => { $('#meCats').textContent = prefs ? `${prefs.cats.length} choisies` : ''; paintBell(); paintSound(); $('#meDlg').showModal(); };
 $('#streak').onclick = () => info(`Série : ${SOCIAL.streak} jour${SOCIAL.streak > 1 ? 's' : ''} 🔥`, "Chaque jour où tu lis au moins une news, ta série augmente. Un jour manqué par semaine est pardonné.");
+$('#soundBtn').onclick = () => { try { localStorage.getItem('wafn-mute') ? localStorage.removeItem('wafn-mute') : localStorage.setItem('wafn-mute', '1'); } catch {} paintSound(); sfx('like'); };
+const paintSound = () => { let m = false; try { m = !!localStorage.getItem('wafn-mute'); } catch {} $('#soundState').textContent = m ? 'Coupés' : 'Activés'; };
 $('#meClose').onclick = () => $('#meDlg').close();
 $('#sendClose').onclick = () => $('#sendDlg').close();
 $('#emojiClose').onclick = () => $('#emojiDlg').close();
@@ -400,16 +406,17 @@ $('#picker').addEventListener('cancel', e => { if (!prefs) e.preventDefault(); }
 $('#feed').addEventListener('click', e => {
   if (e.target.closest('[data-show-all]')) { theme = 'all'; renderChips(); renderFeed(lastData); }
   const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
-  const rb = e.target.closest('[data-react]'); if (rb) return react(rb.closest('.social').dataset.s, rb.dataset.react);
+  const lk = e.target.closest('[data-like]'); if (lk) return like(lk.dataset.like, lk);
+  const rb = e.target.closest('[data-react]'); if (rb) { burst(rb, rb.dataset.react); return react(rb.closest('.social').dataset.s, rb.dataset.react); }
   const ra = e.target.closest('[data-react-add]'); if (ra) return openEmoji(ra.closest('.social').dataset.s);
   const hd = e.target.closest('.head');
   if (hd && !e.target.closest('button,a')) { // double-tap sur la photo : ❤️
     const now = Date.now(), t = hd.closest('.card').dataset.theme;
     if (now - (hd._tap || 0) < 350) {
       hd._tap = 0;
-      if ((SOCIAL.reacts[t] || {})[prefs?.name] !== '❤️') react(t, '❤️');
-      hd.insertAdjacentHTML('beforeend', '<span class="heart" aria-hidden="true">❤️</span>');
-      setTimeout(() => hd.querySelector('.heart')?.remove(), 900);
+      if (!(SOCIAL.likes?.[t] || []).includes(prefs?.name)) like(t, hd.querySelector('.like'));
+      hd.insertAdjacentHTML('beforeend', '<span class="heart" aria-hidden="true"></span>');
+      setTimeout(() => hd.querySelector('.heart')?.remove(), 1000);
     } else hd._tap = now;
   }
   const sb = e.target.closest('[data-send]'); if (sb) return openSend(sb.dataset.send);
@@ -424,13 +431,77 @@ $('#feed').addEventListener('click', e => {
 });
 
 // fin de l'écran d'accueil : on laisse l'animation se jouer, puis fondu
+// ---------- couleur de la photo ----------
+// La carte prend la couleur dominante (la plus vive, pas la moyenne) de sa photo ; sans CORS, on garde la couleur de la catégorie.
+function tint(card, url) {
+  const im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = () => {
+    try {
+      const c = document.createElement('canvas'), W = c.width = 32, H = c.height = 32, x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(im, 0, 0, W, H);
+      const px = x.getImageData(0, 0, W, H).data, box = {};
+      for (let i = 0; i < px.length; i += 4) {
+        const [r, g, b] = [px[i], px[i + 1], px[i + 2]], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        if (mx < 25 || mn > 235) continue; // ni noir ni blanc
+        const k = (r >> 5) + ',' + (g >> 5) + ',' + (b >> 5), sat = mx ? (mx - mn) / mx : 0;
+        const o = box[k] ||= { n: 0, r: 0, g: 0, b: 0, s: 0 };
+        o.n++; o.r += r; o.g += g; o.b += b; o.s += sat;
+      }
+      const best = Object.values(box).sort((a, b) => b.n * (.25 + b.s / b.n) - a.n * (.25 + a.s / a.n))[0];
+      if (best) card.style.setProperty('--p', `rgb(${best.r / best.n | 0},${best.g / best.n | 0},${best.b / best.n | 0})`);
+    } catch {} // image sans autorisation CORS : couleur de la catégorie
+  };
+  im.src = url;
+}
+
+// ---------- petits sons ----------
+let AC;
+const SFX = { '😮': [660, 880], '😂': [520, 780, 1040], '🤔': [440, 392], '😡': [220, 180], like: [740, 1110], off: [500, 380], send: [400, 1200], streak: [523, 659, 784, 1047] };
+function sfx(kind) { // synthétisés à la volée (aucun fichier) ; coupables dans le profil
+  try {
+    if (localStorage.getItem('wafn-mute')) return;
+    AC ||= new (window.AudioContext || window.webkitAudioContext)();
+    const notes = SFX[kind] || [600, 900], t0 = AC.currentTime;
+    notes.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * .06;
+      o.type = kind === '😡' ? 'square' : 'sine'; o.frequency.setValueAtTime(f, t);
+      o.frequency.exponentialRampToValueAtTime(f * (kind === 'off' ? .8 : 1.12), t + .12);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(kind === '😡' ? .05 : .12, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .18);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .2);
+    });
+  } catch {}
+}
+
+// ---------- petites animations ----------
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(el, emoji, n = 5) { // l'emoji jaillit du bouton
+  if (calm) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span');
+    p.className = 'fly'; p.textContent = emoji;
+    p.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--dx:${(Math.random() - .5) * 120}px;--dy:${-60 - Math.random() * 90}px;--r:${(Math.random() - .5) * 70}deg;animation-delay:${i * 40}ms`;
+    document.body.appendChild(p); setTimeout(() => p.remove(), 1100);
+  }
+}
+function countUp(b) { // le chiffre clé défile jusqu'à sa valeur
+  if (!b || calm || b.dataset.done) return;
+  const m = b.textContent.match(/^(\D*)([\d\s.,]+)(.*)$/); if (!m) return;
+  const end = parseFloat(m[2].replace(/\s/g, '').replace(',', '.')); if (!isFinite(end)) return;
+  b.dataset.done = 1;
+  const dec = (m[2].split(/[.,]/)[1] || '').length, t0 = performance.now(), orig = b.textContent;
+  const step = t => { const k = Math.min(1, (t - t0) / 900), v = end * (1 - Math.pow(1 - k, 3));
+    b.textContent = k < 1 ? m[1] + v.toFixed(dec).replace('.', ',') + m[3] : orig; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
 // ---------- hors ligne ----------
 const paintOnline = () => { $('#offline').hidden = navigator.onLine; };
 addEventListener('online', paintOnline); addEventListener('offline', paintOnline);
 
 // ---------- onglets ----------
 function go(v) {
-  for (const id of ['feed', 'usView', 'archView']) $('#' + id).hidden = id !== v;
+  for (const id of ['feed', 'usView', 'archView']) { $('#' + id).hidden = id !== v; if (id === v) { $('#' + id).classList.remove('enter'); void $('#' + id).offsetWidth; $('#' + id).classList.add('enter'); } }
   $('#segRow').hidden = $('#dots').hidden = v !== 'feed';
   document.querySelectorAll('#tabbar button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v));
   document.querySelector('#tabbar [aria-current]')?.setAttribute('aria-current', 'page');
@@ -463,6 +534,12 @@ function paintSocial() {
     el.setAttribute('aria-label', 'Lu par ' + (reads.join(', ') || 'personne pour l\'instant'));
     el.innerHTML = reads.slice(0, 3).map(n => `<i>${initials(n)}</i>`).join('') + (reads.length > 3 ? `<i>+${reads.length - 3}</i>` : '');
   });
+  document.querySelectorAll('#feed .like').forEach(el => {
+    const l = SOCIAL.likes?.[el.dataset.like] || [];
+    el.setAttribute('aria-pressed', !!prefs && l.includes(prefs.name));
+    el.querySelector('b').textContent = l.length || '';
+    el.setAttribute('aria-label', `J'aime${l.length ? ' · ' + l.length + ' : ' + l.join(', ') : ''}`);
+  });
   document.querySelectorAll('#feed .social').forEach(el => {
     const t = el.dataset.s, r = SOCIAL.reacts[t] || {}, reads = SOCIAL.reads[t] || [], mine = prefs && r[prefs.name];
     const all = [...REACTS, ...new Set(Object.values(r).filter(x => !REACTS.includes(x)))]; // les 4 proposés + ceux choisis par les proches
@@ -487,7 +564,17 @@ async function post(body) {
   if (!prefs) { openPicker('Crée ton profil pour réagir avec tes proches.'); return null; }
   try { const r = await fetch('api/social', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: prefs.id, ...body }) }); return r.ok ? r.json() : null; } catch { return null; }
 }
+async function like(t, btn) {
+  if (!prefs) return post({});
+  const l = (SOCIAL.likes ||= {})[t] ||= [], i = l.indexOf(prefs.name), on = i < 0;
+  if (on) l.push(prefs.name); else l.splice(i, 1);
+  paintSocial(); sfx(on ? 'like' : 'off');
+  if (on && btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); burst(btn, '❤️', 6); }
+  const res = await post({ d: current.date, theme: t, like: true });
+  if (res) { SOCIAL.likes = res.likes; paintSocial(); }
+}
 async function react(t, x) {
+  sfx((SOCIAL.reacts[t] || {})[prefs?.name] === x ? 'off' : x);
   const r = SOCIAL.reacts[t] ||= {}; // affichage immédiat, le serveur confirme ensuite
   if (r[prefs?.name] === x) delete r[prefs.name]; else if (prefs) r[prefs.name] = x;
   paintSocial();
@@ -510,13 +597,16 @@ function openSend(t) {
     b.disabled = true; b.querySelector('small').textContent = 'Envoi…';
     const res = await post({ to: b.dataset.to, d: current.date, theme: t, title: it?.title || '' });
     b.querySelector('small').textContent = res ? (res.pushed ? 'Envoyé ✓' : 'Envoyé ✓ (sans notif)') : 'Échec';
+    if (res) { b.classList.add('sent'); sfx('send'); }
   };
   $('#sendDlg').showModal();
 }
 function paintStreak() {
   const n = SOCIAL.streak || 0;
+  if (n > (paintStreak.last ?? n)) { const s = $('#streak'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); sfx('streak'); }
+  paintStreak.last = n;
   $('#streak').hidden = !n;
-  $('#streak').textContent = `🔥 ${n}`;
+  $('#streak').innerHTML = `<i class="flame" aria-hidden="true">🔥</i>${n}`;
   $('#streak').setAttribute('aria-label', `Série : ${n} jour${n > 1 ? 's' : ''} d'affilée`);
 }
 async function bet(id, opt) {

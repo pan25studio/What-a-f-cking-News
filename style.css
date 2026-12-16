@@ -427,3 +427,79 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 @media (prefers-reduced-motion:reduce){.skel>*,.heart{animation:none}}
 .credit-line{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
 .pos{order:0;margin:0 6px 0 0;flex:none}
+
+/* ================= cartes aux couleurs de la photo ================= */
+@property --p{syntax:'<color>';inherits:true;initial-value:#6e6e73}
+.slide>.card:not(.end):not(.skel){
+  --pd:color-mix(in oklab,var(--p) 58%,#000);--pdd:color-mix(in oklab,var(--p) 28%,#0b0b10);
+  --c:color-mix(in oklab,var(--p) 42%,#fff);
+  --card:var(--pdd);--ink:#fff;--muted:rgba(255,255,255,.74);--fill:rgba(255,255,255,.13);--line:rgba(255,255,255,.16);
+  background:linear-gradient(180deg,var(--pd) 0%,var(--pdd) 78%);color:var(--ink);
+  transition:--p .9s ease,transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;
+}
+.slide>.card .head.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 28%,color-mix(in oklab,var(--pd) 45%,transparent) 62%,var(--pd) 100%)}
+.slide>.card .credit-line,.slide>.card .credit-line a{color:var(--muted)}
+.slide>.card .info{background:rgba(255,255,255,.1)}
+.slide>.card .toggle{background:rgba(255,255,255,.14);color:#fff}
+.slide>.card .send-btn{color:#fff}
+.slide>.card .src-line a{background:rgba(255,255,255,.14)}
+.slide>.card .reacts button[aria-pressed=true]{background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1.5px #fff}
+/* profondeur pendant le glissement : la carte active au premier plan */
+.slide:not(.active)>.card{transform:scale(.95);opacity:.75}
+
+/* j'aime : sur la photo, à part des réactions */
+.slide .head h2{padding-right:52px}
+.like{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:0;min-width:44px;min-height:44px;color:#fff;font-weight:700;font-size:12px}
+.like .hrt::before{content:"🤍";font-size:26px;line-height:1;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));transition:transform .2s}
+.like[aria-pressed=true] .hrt::before{content:"❤️"}
+.like b{text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.like.pop .hrt::before{animation:likepop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes likepop{0%{transform:scale(.6)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+.heart::before{content:"❤️"}
+.heart{font-size:96px}
+
+/* ================= animations ================= */
+/* entrée de la carte active : les éléments arrivent en cascade */
+.slide.active .meta,.slide.active .head h2,.slide.active .credit-line,.slide.active .body>*{animation:rise-in .6s cubic-bezier(.2,.8,.2,1) both}
+.slide.active .head h2{animation-delay:.05s}.slide.active .credit-line{animation-delay:.1s}
+.slide.active .body>:nth-child(1){animation-delay:.14s}.slide.active .body>:nth-child(2){animation-delay:.18s}.slide.active .body>:nth-child(3){animation-delay:.22s}
+.slide.active .body>:nth-child(4){animation-delay:.26s}.slide.active .body>:nth-child(5){animation-delay:.3s}.slide.active .body>:nth-child(n+6){animation-delay:.34s}
+@keyframes rise-in{from{opacity:0;transform:translateY(16px)}}
+.slide.active .bullets li{animation:rise-in .5s cubic-bezier(.2,.8,.2,1) both}
+.slide.active .bullets li:nth-child(2){animation-delay:.28s}.slide.active .bullets li:nth-child(3){animation-delay:.36s}.slide.active .bullets li:nth-child(1){animation-delay:.2s}
+/* la photo respire doucement */
+.slide.active .head.hero img{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.09) translate(-1.5%,-1%)}}
+/* boutons : enfoncement élastique */
+.reacts button,.send-btn,.toggle,.pill,.row,.chips button,.bet-opts button,.me-btn,.streak,.like,.tabbar button{transition:transform .18s cubic-bezier(.2,1.4,.4,1),background .2s,box-shadow .2s}
+.reacts button:active,.send-btn:active,.pill:active,.row:active,.chips button:active,.bet-opts button:active,.me-btn:active,.streak:active,.like:active{transform:scale(.9)}
+.reacts button[aria-pressed=true]{animation:react-on .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes react-on{50%{transform:scale(1.18)}}
+/* emojis qui jaillissent */
+.fly{position:fixed;z-index:50;pointer-events:none;font-size:22px;transform:translate(-50%,-50%);animation:fly 1s cubic-bezier(.15,.7,.3,1) both}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.25)}}
+/* la flamme danse, et saute quand la série augmente */
+.flame{display:inline-block;font-style:normal;margin-right:3px;transform-origin:50% 90%;animation:flicker 1.8s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:rotate(-4deg) scale(1)}25%{transform:rotate(3deg) scale(1.08,1.12)}50%{transform:rotate(-2deg) scale(.96,1.04)}75%{transform:rotate(4deg) scale(1.06)}}
+.streak.bump{animation:bump .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.35) rotate(-6deg)}}
+/* onglets : l'icône rebondit, la vue glisse en place */
+.tabbar button[aria-current] svg{animation:tab-hop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tab-hop{40%{transform:translateY(-5px) scale(1.12)}}
+.view.enter{animation:view-in .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes view-in{from{opacity:0;transform:translateY(10px)}}
+.us-card{animation:rise-in .5s cubic-bezier(.2,.8,.2,1) both}
+.us-card:nth-child(2){animation-delay:.06s}.us-card:nth-child(3){animation-delay:.12s}.us-card:nth-child(4){animation-delay:.18s}.us-card:nth-child(n+5){animation-delay:.24s}
+/* carte de fin : la coche arrive en tournant */
+.slide.active .end-check{animation:check-in .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes check-in{from{transform:scale(0) rotate(-90deg)}}
+/* envoi : la ligne passe au vert */
+.row.sent small{color:#34c759;font-weight:700}
+.row.sent .av{animation:react-on .4s}
+/* le profil se signale doucement */
+.me-btn{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 45%,transparent);animation:halo 3.2s ease-out 2.5s 2}
+@keyframes halo{70%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.slide>.card .head.hero .cat{color:color-mix(in oklab,var(--p) 72%,#000)}
+.credit-line{display:block;text-overflow:ellipsis}
+.pos{display:inline-block}

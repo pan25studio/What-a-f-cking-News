@@ -2,7 +2,7 @@
 //  GET  ?d=AAAA-MM-JJ[&bets=id,id][&id=<profil>] : réactions et lectures du jour, votes des paris, news reçues
 //  GET  ?ep=<abonnement push>                     : message en attente pour ce téléphone (lu par sw.js), puis effacé
 //  GET  ?top=1                                    : news qui ont le plus fait réagir ces 7 derniers jours (pour le dimanche)
-//  POST {id, d, theme, react} | {id, d, theme, read:true} | {id, bet, opt} | {id, to, d, theme, title}
+//  POST {id, d, theme, react} | {id, d, theme, like:true} | {id, d, theme, read:true} | {id, bet, opt} | {id, to, d, theme, title}
 // shortcut: lecture puis écriture d'un même document KV par jour, deux gestes à la même seconde peuvent s'écraser ;
 //           sans gravité pour quelques proches, passer à Durable Objects si l'app grandit.
 import { listReaders, norm } from '../../lib/readers.js';
@@ -74,7 +74,7 @@ export async function onRequestGet({ request, env }) {
     }
     mine = { streak: streak(await env.PREFS.get('st:' + id, 'json') || []), week };
   }
-  return json({ reacts: so.reacts || {}, reads: so.reads || {}, bets, inbox, ...mine });
+  return json({ reacts: so.reacts || {}, reads: so.reads || {}, likes: so.likes || {}, bets, inbox, ...mine });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -127,6 +127,10 @@ export async function onRequestPost({ request, env }) {
     if (b.react !== null && !isEmoji(b.react)) return json({ error: 'réaction : un emoji seulement' }, 400);
     const r = so.reacts[b.theme] ||= {};
     if (b.react === null || r[me.name] === b.react) delete r[me.name]; else r[me.name] = b.react;
+  } else if (b.like) { // « j'aime » : distinct des réactions, un par personne, la 2e fois l'enlève
+    const l = (so.likes ||= {})[b.theme] ||= [];
+    const i = l.indexOf(me.name);
+    if (i < 0) l.push(me.name); else l.splice(i, 1);
   } else if (b.read) {
     const r = so.reads[b.theme] ||= [];
     if (!r.includes(me.name)) r.push(me.name);
@@ -134,5 +138,5 @@ export async function onRequestPost({ request, env }) {
     if (!days.includes(paris())) { days = [...days, paris()].slice(-120); await env.PREFS.put('st:' + b.id, JSON.stringify(days)); }
   } else return json({ error: 'action inconnue' }, 400);
   await env.PREFS.put('so:' + b.d, JSON.stringify(so), { expirationTtl: TTL });
-  return json({ reacts: so.reacts, reads: so.reads, ...(days ? { streak: streak(days) } : {}) });
+  return json({ reacts: so.reacts, reads: so.reads, likes: so.likes || {}, ...(days ? { streak: streak(days) } : {}) });
 }
