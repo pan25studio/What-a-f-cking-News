@@ -3,6 +3,11 @@ import catalog from '../../categories.json';
 import { norm } from '../../lib/readers.js';
 
 const PIN = /^\d{4}$/;
+// Dernier jour où le lecteur a ouvert l'app (une écriture par jour au plus).
+async function seen(env, id) {
+  const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  if (await env.PREFS.get('l:' + id) !== d) await env.PREFS.put('l:' + id, d);
+}
 const pub = (id, v) => ({ id, name: v.name, cats: v.cats, gold: v.gold, hasPin: !!v.pin });
 async function hashPin(id, pin) { // salé par l'identifiant : le même code ne donne pas la même empreinte d'un profil à l'autre
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + ':' + pin));
@@ -18,7 +23,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const id = new URL(request.url).searchParams.get('id') || '';
   if (!ID.test(id)) return json({ error: 'id invalide' }, 400);
   const v = await env.PREFS.get('u:' + id, 'json');
-  if (v) waitUntil(env.PREFS.put('s:' + id, '1', { expirationTtl: 300 })); // « en ligne » pendant 5 min (page admin)
+  if (v) waitUntil(Promise.all([
+    env.PREFS.put('s:' + id, '1', { expirationTtl: 300 }), // « en ligne » pendant 5 min (page admin)
+    seen(env, id), // dernier jour d'ouverture, pour mettre en pause la catégorie d'or des absents
+  ]));
   return v ? json(pub(id, v)) : json({ error: 'inconnu' }, 404);
 }
 

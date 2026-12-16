@@ -93,7 +93,7 @@ function card(it, i) {
   return `<section class="slide"><article class="card" style="--i:${i};--c:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
     <div class="head${im ? ' hero' : ''}">
       ${im ? `<img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.closest('.head').classList.remove('hero');this.remove()">` : ''}
-      <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
+      <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}<span class="read-by" role="img" data-s="${esc(it.theme)}"></span>${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
       <h2>${esc(it.title)}</h2>
     </div>
     <p class="credit-line"><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
@@ -447,6 +447,11 @@ async function loadSocial() {
   paintSocial(); if (!$('#usView').hidden) renderUs();
 }
 function paintSocial() {
+  document.querySelectorAll('#feed .read-by').forEach(el => {
+    const reads = SOCIAL.reads[el.dataset.s] || [];
+    el.setAttribute('aria-label', 'Lu par ' + (reads.join(', ') || 'personne pour l\'instant'));
+    el.innerHTML = reads.slice(0, 3).map(n => `<i>${initials(n)}</i>`).join('') + (reads.length > 3 ? `<i>+${reads.length - 3}</i>` : '');
+  });
   document.querySelectorAll('#feed .social').forEach(el => {
     const t = el.dataset.s, r = SOCIAL.reacts[t] || {}, reads = SOCIAL.reads[t] || [], mine = prefs && r[prefs.name];
     const all = [...REACTS, ...new Set(Object.values(r).filter(x => !REACTS.includes(x)))]; // les 4 proposés + ceux choisis par les proches
@@ -454,7 +459,6 @@ function paintSocial() {
       const who = Object.keys(r).filter(n => r[n] === x);
       return `<button data-react="${x}" aria-pressed="${mine === x}" aria-label="${x} ${who.length}${who.length ? ' : ' + esc(who.join(', ')) : ''}">${x}${who.length ? `<b>${who.length}</b>` : ''}</button>`;
     }).join('')}<button data-react-add aria-label="Réagir avec un autre emoji">＋</button></div>
-    <span class="read-by" role="img" aria-label="Lu par ${esc(reads.join(', ') || 'personne pour l\'instant')}">${reads.slice(0, 3).map(n => `<i>${initials(n)}</i>`).join('')}${reads.length > 3 ? `<i>+${reads.length - 3}</i>` : ''}</span>
     <button class="send-btn" data-send="${esc(t)}" aria-label="Envoyer cette news à un proche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>`;
   });
 }

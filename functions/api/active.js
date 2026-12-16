@@ -10,8 +10,14 @@ import { listReaders } from '../../lib/readers.js';
 export async function onRequestGet({ request, env }) {
   const count = {}, gold = {};
   const list = await listReaders(env);
+  // Absent depuis plus de 3 jours : sa catégorie d'or est en pause jusqu'au lendemain de son retour (économie de crédits).
+  // Dernière ouverture connue, sinon date de sa dernière modification de profil.
+  const limit = new Date(Date.now() - 3 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  let paused = 0;
   for (const v of list) {
     for (const c of v.cats) count[c] = (count[c] || 0) + 1;
+    const last = await env.PREFS.get('l:' + v.id) || (v.updated || '').slice(0, 10);
+    if (last && last < limit) { paused++; continue; }
     if (v.gold) gold[v.gold] = (gold[v.gold] || 0) + 1;
   }
   const readers = list.length;
@@ -38,7 +44,7 @@ export async function onRequestGet({ request, env }) {
     drawn = pool.slice(0, catalog.popular_cap);
     if (drawn.length) await env.PREFS.put('draw:' + date, JSON.stringify(drawn), { expirationTtl: 3 * 86400 });
   }
-  const body = `# date: ${date}\n# lecteurs: ${readers}\n`
+  const body = `# date: ${date}\n# lecteurs: ${readers}\n# en pause (absents > 3 jours): ${paused}\n`
     + golds.map(c => `${c} ${count[c]} or`).concat(drawn.map(c => `${c} ${count[c]} tirage`)).join('\n') + '\n';
   return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }

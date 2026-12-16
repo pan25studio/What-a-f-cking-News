@@ -391,3 +391,18 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .reacts [data-react-add]{color:var(--muted);font-size:18px}
 .emoji-form{display:flex;gap:10px;margin-top:14px}
 .emoji-form input{flex:1;min-width:0;font-size:32px;text-align:center;padding:8px;border-radius:14px;border:0;background:var(--fill);color:var(--ink)}
+
+/* ligne des réactions : boutons de même largeur qui se partagent la place, jamais coupés ni défilants */
+.reacts{display:flex;flex-wrap:wrap;overflow:visible}
+.reacts button{flex:1 1 0;min-width:40px;padding:0 2px}
+/* « lu par » sur la photo, à côté du nombre de lecteurs */
+.meta .read-by{flex:none;justify-content:flex-start;padding:0 0 0 4px}
+.meta .read-by:empty{display:none}
+.meta .read-by i{border-color:rgba(0,0,0,.25)}
+/* carte fermée : jamais de défilement interne, le geste va toujours à la carte suivante */
+.slide>.card:not(.open){overflow:hidden}
+.slide>.card:not(.open):has(.bullets) .head.hero{min-height:min(23dvh,185px)}
+@media (max-height:740px){.slide>.card:not(.open) .info{display:none}}
+.slide>.card:not(.open):has(.bullets) .head.hero{min-height:min(20dvh,165px)}
+.slide .src-line{margin-top:6px}
+.slide .bullets{margin-top:8px}
