@@ -492,7 +492,7 @@ function burst(el, emoji, n = 5) { // l'emoji jaillit du bouton
 }
 function countUp(b) { // le chiffre clé défile jusqu'à sa valeur
   if (!b || calm || b.dataset.done) return;
-  const m = b.textContent.match(/^(\D*)([\d\s.,]+)(.*)$/); if (!m) return;
+  const m = b.textContent.match(/^(\D*)(\d[\d.,]*(?:\s\d{3})*)(.*)$/); // « 1 200 € », « 2,32 M », « 13 sur 14 » if (!m) return;
   const end = parseFloat(m[2].replace(/\s/g, '').replace(',', '.')); if (!isFinite(end)) return;
   b.dataset.done = 1;
   const dec = (m[2].split(/[.,]/)[1] || '').length, orig = b.textContent;
