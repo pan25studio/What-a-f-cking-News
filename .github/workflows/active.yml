@@ -3,7 +3,10 @@
 name: Catégories actives
 on:
   schedule:
-    - cron: '35 4 * * *'   # ~5h35 à Paris en hiver, 6h35 en été : avant la tâche de 6h08 (hiver)
+    # GitHub lance souvent ses tâches planifiées avec 30 à 60 min de retard (le 16/12 : 6h12 au lieu de 5h35) :
+    # premier passage vers 3h05 à Paris, second vers 5h05 en secours. Le tirage est stable sur la journée.
+    - cron: '5 2 * * *'
+    - cron: '5 4 * * *'
   workflow_dispatch:
 permissions:
   contents: write
