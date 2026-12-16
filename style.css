@@ -546,3 +546,17 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .emoji-grid button{position:relative;height:64px;border-radius:16px;background:var(--fill);font-size:32px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .emoji-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
 .emoji-grid b{position:absolute;right:6px;bottom:4px;font:700 12px/1 system-ui,sans-serif;color:var(--muted)}
+
+/* j'aime : un cœur classique (contour blanc, rouge une fois aimé) */
+.like .hrt::before{content:none}
+.like .hrt svg{display:block;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:fill .2s,stroke .2s}
+.like[aria-pressed=true] .hrt svg{fill:#ff3b30;stroke:#ff3b30}
+.like.pop .hrt svg{animation:likepop .55s cubic-bezier(.2,1.6,.4,1)}
+.heart::before{content:"";display:block;width:110px;height:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff3b30' d='M12 20.5s-7.5-4.35-9.5-9.2C1.2 8 3.3 4.5 6.9 4.5c2.1 0 3.9 1.2 5.1 3 1.2-1.8 3-3 5.1-3 3.6 0 5.7 3.5 4.4 6.8-2 4.85-9.5 9.2-9.5 9.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* le chiffre clé en premier, juste sous la photo : l'info tout de suite, le texte en faisant défiler */
+.slide .info.key{margin:4px 0 18px;padding:16px 18px}
+/* chiffre au-dessus, texte dessous sur toute la largeur : plus de colonnes d'un mot à côté d'un grand vide */
+.slide .fig{display:block}
+.slide .fig b{display:block;font-size:clamp(38px,11vw,48px)}
+.slide .fig span{display:block;margin-top:6px;font-size:16px;line-height:1.4}
+.slide .fig a{display:inline-block;margin-top:6px;padding:4px 0}

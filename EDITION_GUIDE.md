@@ -22,9 +22,9 @@
   - **un chercheur par catégorie active, et seulement celles-là**, tous lancés en parallèle dans le même tour. Le prompt de chaque chercheur reprend les règles de ce guide qui le concernent : fraîcheur (24 h), sources officielles et médias reconnus, chiffre clé avec sa source exacte, et la recherche d'une photo libre selon la section 3 (Wikimedia Commons d'abord) ;
   - pas de seconde vague de recherche, et pas de rapport final : l'étape « report writer » est remplacée par l'écriture du JSON (section 4), faite à partir des notes des chercheurs.
 - **Écriture avec le skill `humanizer:humanizer`** : le charger avant d'écrire, en mode « embedded », et l'appliquer à chaque `title`, `subtitle` et paragraphe de `body` (pas de « ce n'est pas X mais Y », pas de tirets cadratins, pas de formules creuses ni de conclusion qui répète). Les chiffres, noms, dates et sources ne doivent pas changer.
-- **Chiffre clé** (`figure`) : une donnée chiffrée vérifiée, avec la source exacte (`figure.source.url`).
+- **Chiffre clé** (`figure`) : une donnée chiffrée vérifiée, avec la source exacte (`figure.source.url`). Il s'affiche en premier, juste sous la photo : choisir le chiffre qui résume le mieux la news, et un `label` court (une phrase de 12 mots maximum).
 - **Structure d'une news** (la carte se lit en 1 min, l'article déplié en 2-3 min) :
-  - `title` : gros titre court et informatif (60 à 80 caractères).
+  - `title` : gros titre court et informatif, **50 caractères maximum** (environ 8 mots). Le détail va dans les puces.
   - `subtitle` : une phrase qui complète le titre, sans le répéter.
   - `body[0]` : l'accroche affichée sur la carte, 50 à 80 mots, qui donne l'essentiel.
   - `body[1…]` : la suite, 4 à 6 paragraphes (300 à 450 mots), affichée sous l'accroche quand on fait défiler la carte. Le chiffre clé, le graphique et les deux points de vue s'intercalent tout seuls entre ces paragraphes : garder des paragraphes courts (3 ou 4 phrases). Sur la carte, les puces remplacent le sous-titre et l'accroche (gardés pour les vieilles éditions sans puces) : la suite doit donc se lire seule juste après les puces, sans redire ni le titre ni les puces. Le premier paragraphe pose le contexte. Contexte, chiffres, pourquoi c'est important, ce qu'il faut surveiller.

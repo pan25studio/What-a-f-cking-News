@@ -105,16 +105,16 @@ function card(it, i) {
       ${im ? `<img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="if(!this.dataset.retry){this.dataset.retry=1;setTimeout(()=>this.src=this.src,2500)}else{this.closest('.head').classList.remove('hero');this.remove()}">` : ''}
       <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}<span class="read-by" role="img" data-s="${esc(it.theme)}"></span>${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
       <h2>${esc(it.title)}</h2>
-      <button class="like" data-like="${esc(it.theme)}" aria-pressed="false" aria-label="J'aime"><span class="hrt" aria-hidden="true"></span><b></b></button>
+      <button class="like" data-like="${esc(it.theme)}" aria-pressed="false" aria-label="J'aime"><span class="hrt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.35-9.5-9.2C1.2 8 3.3 4.5 6.9 4.5c2.1 0 3.9 1.2 5.1 3 1.2-1.8 3-3 5.1-3 3.6 0 5.7 3.5 4.4 6.8-2 4.85-9.5 9.2-9.5 9.2z"/></svg></span><b></b></button>
     </div>
     <p class="credit-line"><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
     <div class="body">
+      <div class="info key"><div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div></div>
       ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
       ${it.bullets?.length ? `<ul class="bullets">${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
       <p class="sum">${esc(it.body[0])}</p>
       ${it.sources?.length ? `<p class="src-line"><span>Sources</span>${it.sources.slice(0, 3).map(x => ext(x.url, esc(x.name))).join('')}</p>` : ''}
       <div class="more">${flow(it.body.slice(1), [
-        `<div class="info"><div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div></div>`,
         ch && `<div class="info chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>`,
         it.views?.length === 2 && `<div class="views"><h4>Deux points de vue</h4>${it.views.map(v => `<div><b>${esc(v.who)}</b><p>${esc(v.text)}</p></div>`).join('')}</div>`])}
         ${it.media_url ? `<div class="links">${ext(it.media_url, 'Voir les photos sur ' + esc(host) + ' ↗').replace('<a ', '<a class="pill" ')}</div>` : ''}
