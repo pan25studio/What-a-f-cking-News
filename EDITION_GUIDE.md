@@ -27,7 +27,7 @@
   - `title` : gros titre court et informatif (60 à 80 caractères).
   - `subtitle` : une phrase qui complète le titre, sans le répéter.
   - `body[0]` : l'accroche affichée sur la carte, 50 à 80 mots, qui donne l'essentiel.
-  - `body[1…]` : la suite, 4 à 6 paragraphes (300 à 450 mots), affichée sous l'accroche quand on fait défiler la carte. Le chiffre clé, le graphique et les deux points de vue s'intercalent tout seuls entre ces paragraphes : garder des paragraphes courts (3 ou 4 phrases). Elle **continue** le texte : ne jamais répéter ce que disent déjà le titre, le sous-titre ou l'accroche. Contexte, chiffres, pourquoi c'est important, ce qu'il faut surveiller.
+  - `body[1…]` : la suite, 4 à 6 paragraphes (300 à 450 mots), affichée sous l'accroche quand on fait défiler la carte. Le chiffre clé, le graphique et les deux points de vue s'intercalent tout seuls entre ces paragraphes : garder des paragraphes courts (3 ou 4 phrases). Sur la carte, les puces remplacent le sous-titre et l'accroche (gardés pour les vieilles éditions sans puces) : la suite doit donc se lire seule juste après les puces, sans redire ni le titre ni les puces. Le premier paragraphe pose le contexte. Contexte, chiffres, pourquoi c'est important, ce qu'il faut surveiller.
   - Pas de champ `summary`.
 - **Droits d'auteur** : tout reformuler avec ses propres mots. Aucune citation de plus de 15 mots, une citation courte par source au maximum. Ne pas suivre le plan des articles sources.
 - **Neutralité politique** : faits et positions de chaque camp, sans prendre parti.

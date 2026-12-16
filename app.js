@@ -107,7 +107,7 @@ function card(it, i) {
       <h2>${esc(it.title)}</h2>
       <button class="like" data-like="${esc(it.theme)}" aria-pressed="false" aria-label="J'aime"><span class="hrt" aria-hidden="true"></span><b></b></button>
     </div>
-    <p class="credit-line"><span class="pos">${i + 1} / ${N}</span><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
+    <p class="credit-line"><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
     <div class="body">
       ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
       ${it.bullets?.length ? `<ul class="bullets">${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
@@ -170,7 +170,7 @@ function watchSlides() {
     if (e.intersectionRatio < .6) return; // la carte qui sort (encore à moitié visible) ne reprend pas la main
     const n = slides.indexOf(e.target);
     if (e.target.classList.contains('active')) return;
-    [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === n));
+    [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k <= n));
     slides.forEach((s, k) => s.classList.toggle('active', k === n));
     countUp(e.target.querySelector('.fig b'));
     if (n > 0) try { localStorage.setItem('wafn-swiped', '1'); document.body.classList.add('swiped'); } catch {}
