@@ -592,7 +592,7 @@ async function like(t, btn) {
   const l = (SOCIAL.likes ||= {})[t] ||= [], i = l.indexOf(prefs.name), on = i < 0;
   if (on) l.push(prefs.name); else l.splice(i, 1);
   paintSocial(); sfx(on ? 'like' : 'off');
-  if (on && btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); burst(btn, '❤️', 6); }
+  if (on && btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
   const res = await post({ d: current.date, theme: t, like: true });
   if (res) { SOCIAL.likes = res.likes; paintSocial(); }
 }
