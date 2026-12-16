@@ -394,7 +394,7 @@ $('#meClose').onclick = () => $('#meDlg').close();
 $('#sendClose').onclick = () => $('#sendDlg').close();
 $('#emojiClose').onclick = () => $('#emojiDlg').close();
 for (const d of ['#meDlg', '#sendDlg', '#emojiDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
-$('#tabbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) go(b.dataset.v); });
+$('#tabbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { if (!b.hasAttribute('aria-current')) sfx('tab'); go(b.dataset.v); } });
 $('#usView').addEventListener('click', e => {
   const r = e.target.closest('.rk'); if (r) return showReaders(r.dataset.r);
   const v = e.target.closest('[data-bet]'); if (v) return bet(v.dataset.bet, +v.dataset.opt);
@@ -425,6 +425,7 @@ $('#feed').addEventListener('click', e => {
   const t = e.target.closest('.toggle');
   if (t) {
     const card = t.closest('.card'), open = card.classList.toggle('open');
+    sfx('toggle');
     t.setAttribute('aria-expanded', open);
     if (!open) card.scrollTo({ top: 0, behavior: 'smooth' }); // en refermant, on revient au début de la carte
   }
@@ -455,57 +456,27 @@ function tint(card, url) {
 }
 
 // ---------- petits sons ----------
-// Bruitages façon grandes apps sociales (style, pas copie) : très courts, doux, ronds, avec une pointe de « clic » tactile
-// et un soupçon de réverbération. Fabriqués à la volée, aucun fichier.
-let AC, OUT, NOISE;
+// Bruitages fournis par Louis (sfx/), joués par Web Audio : sans délai, et la hauteur varie selon l'emoji.
+let AC; const BUF = {};
+const FILES = ['like', 'react', 'off', 'send', 'streak', 'toggle', 'tab'];
+const RATE = { '😮': 1.12, '😂': 1.25, '🤔': .9, '😡': .8 }; // même « pop », une hauteur par réaction
 function audio() {
   if (AC) return;
   AC = new (window.AudioContext || window.webkitAudioContext)();
-  const dry = AC.createGain(), wet = AC.createGain(), rev = AC.createConvolver(), comp = AC.createDynamicsCompressor();
-  const ir = AC.createBuffer(2, AC.sampleRate * .35, AC.sampleRate); // petite pièce : la queue qui rend le son « réel »
-  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); }
-  rev.buffer = ir; dry.gain.value = .9; wet.gain.value = .16;
-  OUT = AC.createGain(); OUT.gain.value = .55;
-  OUT.connect(dry).connect(comp); OUT.connect(rev).connect(wet).connect(comp); comp.connect(AC.destination);
-  NOISE = AC.createBuffer(1, AC.sampleRate * .2, AC.sampleRate);
-  const n = NOISE.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
+  FILES.forEach(n => fetch(`sfx/${n}.mp3`).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(d => { BUF[n] = d; }).catch(() => {}));
 }
-function tone(t, f0, f1, dur, vol, type = 'sine') { // note ronde avec glissé rapide
-  const o = AC.createOscillator(), g = AC.createGain();
-  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * .6);
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(g).connect(OUT); o.start(t); o.stop(t + dur + .02);
-}
-function tick(t, vol = .12, freq = 4000) { // le « clic » tactile qui accompagne chaque geste
-  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-  s.buffer = NOISE; f.type = 'highpass'; f.frequency.value = freq;
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .018);
-  s.connect(f).connect(g).connect(OUT); s.start(t); s.stop(t + .03);
-}
-function swish(t, dur, vol) { // souffle qui monte
-  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-  s.buffer = NOISE; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.4;
-  f.frequency.setValueAtTime(600, t); f.frequency.exponentialRampToValueAtTime(5000, t + dur);
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .5); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  s.connect(f).connect(g).connect(OUT); s.start(t); s.stop(t + dur);
-}
-const NOTE = { '😮': 784, '😂': 880, '🤔': 587, '😡': 392 }; // une note par réaction, gamme pentatonique (toujours juste)
-const SFX = {
-  like: t => { tick(t, .1); tone(t, 520, 1040, .13, .32); tone(t + .005, 1040, 2080, .09, .06, 'triangle'); },   // « pop » montant, comme un cœur
-  off: t => { tick(t, .06, 3000); tone(t, 600, 420, .07, .12); },                                                // petit « tuc » descendant
-  send: t => { swish(t, .28, .14); tone(t + .2, 880, 880, .12, .14); tone(t + .28, 1318, 1318, .18, .12); },      // souffle puis « ding-dong » de confirmation
-  streak: t => [523, 659, 784, 1047].forEach((f, i) => tone(t + i * .07, f, f * 1.01, .22, .16, 'triangle')),     // petit arpège de succès
-};
 function sfx(kind) { // coupables dans le profil
   try {
     if (localStorage.getItem('wafn-mute')) return;
     audio(); if (AC.state === 'suspended') AC.resume();
-    const t = AC.currentTime + .005;
-    if (SFX[kind]) return SFX[kind](t);
-    const f = NOTE[kind] || 659; // réaction : « bloop » rond sur sa note, emoji libre sur un mi
-    tick(t, .08); tone(t, f * .75, f, .12, .26); tone(t + .045, f * 1.5, f * 1.5, .08, .05, 'triangle');
+    const name = BUF[kind] ? kind : 'react', buf = BUF[name]; if (!buf) return; // pas encore chargé : silence
+    const src = AC.createBufferSource(), g = AC.createGain();
+    src.buffer = buf; src.playbackRate.value = name === 'react' ? (RATE[kind] || 1.05) : 1;
+    g.gain.value = name === 'tab' ? .5 : .8;
+    src.connect(g).connect(AC.destination); src.start();
   } catch {}
 }
+addEventListener('pointerdown', audio, { once: true }); // charge les sons au premier geste (iPhone n'autorise pas avant)
 
 // ---------- petites animations ----------
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -524,10 +495,14 @@ function countUp(b) { // le chiffre clé défile jusqu'à sa valeur
   const m = b.textContent.match(/^(\D*)([\d\s.,]+)(.*)$/); if (!m) return;
   const end = parseFloat(m[2].replace(/\s/g, '').replace(',', '.')); if (!isFinite(end)) return;
   b.dataset.done = 1;
-  const dec = (m[2].split(/[.,]/)[1] || '').length, t0 = performance.now(), orig = b.textContent;
-  const step = t => { const k = Math.min(1, (t - t0) / 900), v = end * (1 - Math.pow(1 - k, 3));
-    b.textContent = k < 1 ? m[1] + v.toFixed(dec).replace('.', ',') + m[3] : orig; if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+  const dec = (m[2].split(/[.,]/)[1] || '').length, orig = b.textContent;
+  b.textContent = m[1] + (0).toFixed(dec).replace('.', ',') + m[3]; // part de zéro…
+  setTimeout(() => { // …et défile une fois les textes affichés
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 900), v = end * (1 - Math.pow(1 - k, 3));
+      b.textContent = k < 1 ? m[1] + v.toFixed(dec).replace('.', ',') + m[3] : orig; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, 500);
 }
 
 // ---------- hors ligne ----------

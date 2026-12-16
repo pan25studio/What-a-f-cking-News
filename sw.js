@@ -1,6 +1,6 @@
 // Coquille en cache pour l'ouverture hors ligne ; données toujours récupérées en priorité sur le réseau.
 const CACHE = 'wafn-v10';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'sfx/like.mp3', 'sfx/react.mp3', 'sfx/off.mp3', 'sfx/send.mp3', 'sfx/streak.mp3', 'sfx/toggle.mp3', 'sfx/tab.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
