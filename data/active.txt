@@ -1,9 +1,13 @@
-# date: 2026-12-15
-# lecteurs: 3
-ia 3 or
+# date: 2026-12-16
+# lecteurs: 6
+# en pause (absents > 3 jours): 0
+ia 5 or
+international 2 or
 chine-asie 1 or
 theatre-danse 1 or
-esport 2 tirage
-nba 2 tirage
-oceans 2 tirage
-basket-fr 2 tirage
+jardin 1 or
+lois-absurdes 1 or
+politique-fr 2 tirage
+deces 2 tirage
+rap-fr 2 tirage
+societe 1 tirage
