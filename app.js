@@ -11,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
 const fmt = n => String(n).replace('.', ',');
 
-let editions = [], current = null, theme = 'mine', lastData = null, READERS = {};
+let N = 0, editions = [], current = null, theme = 'mine', lastData = null, READERS = {};
 
 async function getJSON(url) {
   const r = await fetch(url, { cache: 'no-cache' });
@@ -96,7 +96,7 @@ function card(it, i) {
       <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}<span class="read-by" role="img" data-s="${esc(it.theme)}"></span>${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
       <h2>${esc(it.title)}</h2>
     </div>
-    <p class="credit-line"><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
+    <p class="credit-line"><span class="pos">${i + 1} / ${N}</span><span class="ai" title="Texte rédigé par une IA à partir des sources citées">${SPARK}Rédigé par IA</span>${im ? ` · Photo : ${ext(im.credit_url, esc(im.credit))}${im.credit === im.source_name ? '' : ' · ' + esc(im.source_name)}` : ''}</p>
     <div class="body">
       ${it.subtitle ? `<h3>${esc(it.subtitle)}</h3>` : ''}
       ${it.bullets?.length ? `<ul class="bullets">${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
@@ -133,6 +133,7 @@ function renderFeed(data) {
     .filter(it => theme === 'all' || (theme === 'mine' ? it.theme === prefs?.gold || it.common : it.theme === theme))
     .sort((a, b) => rank(a.theme) - rank(b.theme));
   const feed = $('#feed');
+  N = items.length;
   feed.innerHTML = items.length ? items.map(card).join('') + endSlide()
     : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, tu reçois ta catégorie d'or et 4 catégories « À la une », tirées au sort parmi les 5 plus suivies.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
@@ -401,6 +402,16 @@ $('#feed').addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) return go(g.dataset.go);
   const rb = e.target.closest('[data-react]'); if (rb) return react(rb.closest('.social').dataset.s, rb.dataset.react);
   const ra = e.target.closest('[data-react-add]'); if (ra) return openEmoji(ra.closest('.social').dataset.s);
+  const hd = e.target.closest('.head');
+  if (hd && !e.target.closest('button,a')) { // double-tap sur la photo : ❤️
+    const now = Date.now(), t = hd.closest('.card').dataset.theme;
+    if (now - (hd._tap || 0) < 350) {
+      hd._tap = 0;
+      if ((SOCIAL.reacts[t] || {})[prefs?.name] !== '❤️') react(t, '❤️');
+      hd.insertAdjacentHTML('beforeend', '<span class="heart" aria-hidden="true">❤️</span>');
+      setTimeout(() => hd.querySelector('.heart')?.remove(), 900);
+    } else hd._tap = now;
+  }
   const sb = e.target.closest('[data-send]'); if (sb) return openSend(sb.dataset.send);
   const r = e.target.closest('.readers');
   if (r) return showReaders(r.dataset.r);

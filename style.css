@@ -406,3 +406,24 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .slide>.card:not(.open):has(.bullets) .head.hero{min-height:min(20dvh,165px)}
 .slide .src-line{margin-top:6px}
 .slide .bullets{margin-top:8px}
+
+/* carte légèrement teintée de la couleur de sa catégorie */
+.slide>.card:not(.end):not(.skel){background:color-mix(in srgb,var(--c) 6%,var(--card))}
+.slide .info{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+/* position dans l'édition */
+.credit-line{display:flex;align-items:center;gap:0 4px;flex-wrap:wrap}
+.pos{order:2;margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+/* double-tap : cœur qui apparaît sur la photo */
+.head{touch-action:manipulation}
+.heart{position:absolute;left:50%;top:45%;font-size:84px;transform:translate(-50%,-50%) scale(.2);animation:heart .9s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none;filter:drop-shadow(0 4px 16px rgba(0,0,0,.35))}
+@keyframes heart{30%{transform:translate(-50%,-50%) scale(1.15);opacity:1}60%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
+/* squelette pendant le chargement */
+.skel{display:flex;flex-direction:column;gap:12px;padding:0 0 var(--pad)}
+.skel>*{background:linear-gradient(90deg,var(--fill) 0%,color-mix(in srgb,var(--fill) 40%,var(--card)) 50%,var(--fill) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-radius:12px;margin:0 var(--pad)}
+.sk-hero{height:min(30dvh,230px);margin:0!important;border-radius:0!important}
+.sk-l{height:16px}.sk-l.short{width:55%}
+.sk-box{height:90px;border-radius:20px!important}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel>*,.heart{animation:none}}
+.credit-line{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.pos{order:0;margin:0 6px 0 0;flex:none}
