@@ -401,7 +401,7 @@ $('#meClose').onclick = () => $('#meDlg').close();
 $('#sendClose').onclick = () => $('#sendDlg').close();
 $('#emojiClose').onclick = () => $('#emojiDlg').close();
 for (const d of ['#meDlg', '#sendDlg', '#emojiDlg']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
-$('#tabbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { if (!b.hasAttribute('aria-current')) sfx('tab'); go(b.dataset.v); } });
+$('#tabbar').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { go(b.dataset.v); } });
 $('#usView').addEventListener('click', e => {
   const r = e.target.closest('.rk'); if (r) return showReaders(r.dataset.r);
   const v = e.target.closest('[data-bet]'); if (v) return bet(v.dataset.bet, +v.dataset.opt);
@@ -472,7 +472,7 @@ function sfx(kind) { // coupables dans le profil
     const name = BUF[kind] ? kind : 'react', buf = BUF[name]; if (!buf) return; // pas encore chargé : silence
     const src = AC.createBufferSource(), g = AC.createGain();
     src.buffer = buf; src.playbackRate.value = name === 'react' ? (RATE[kind] || 1.05) : 1;
-    g.gain.value = name === 'tab' ? .25 : .4; // discret
+    g.gain.value = .2; // très discret
     src.connect(g).connect(AC.destination); src.start();
   } catch {}
 }
@@ -556,17 +556,19 @@ function paintSocial() {
   });
   document.querySelectorAll('#feed .social').forEach(el => {
     const t = el.dataset.s, r = SOCIAL.reacts[t] || {}, reads = SOCIAL.reads[t] || [], mine = prefs && r[prefs.name];
-    const all = [...REACTS, ...new Set(Object.values(r).filter(x => !REACTS.includes(x)))]; // les 4 proposés + ceux choisis par les proches
-    el.innerHTML = `<div class="reacts">${all.map(x => {
-      const who = Object.keys(r).filter(n => r[n] === x);
-      return `<button data-react="${x}" aria-pressed="${mine === x}" aria-label="${x} ${who.length}${who.length ? ' : ' + esc(who.join(', ')) : ''}">${x}${who.length ? `<b>${who.length}</b>` : ''}</button>`;
-    }).join('')}<button data-react-add aria-label="Réagir avec un autre emoji">＋</button></div>
+    const n = Object.keys(r).length, top = [...new Set(Object.values(r))].slice(0, 3).join(''); // un seul bouton : les emojis des proches + le total
+    el.innerHTML = `<button class="react-btn${mine ? ' on' : ''}" data-react-add aria-haspopup="dialog" aria-label="Réagir${n ? ' · ' + n + ' réaction' + (n > 1 ? 's' : '') : ''}"><span class="em">${top || '🙂'}</span><span class="lbl">${n || 'Réagir'}</span></button>
     <button class="send-btn" data-send="${esc(t)}" aria-label="Envoyer cette news à un proche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>`;
   });
 }
 const isEmoji = x => x.length <= 16 && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x) && !/[\p{L}\p{N}<>&"']/u.test(x);
 function openEmoji(t) {
-  $('#emojiIn').value = ''; $('#emojiErr').hidden = true; $('#emojiDlg').showModal(); $('#emojiIn').focus();
+  const r = SOCIAL.reacts[t] || {}, mine = prefs && r[prefs.name];
+  const all = [...REACTS, ...new Set(Object.values(r).filter(x => !REACTS.includes(x)))]; // les 4 proposés + ceux choisis par les proches
+  $('#emojiGrid').innerHTML = all.map(x => { const who = Object.keys(r).filter(n => r[n] === x);
+    return `<button type="button" data-pick="${x}" aria-pressed="${mine === x}" aria-label="${x}${who.length ? ' : ' + esc(who.join(', ')) : ''}">${x}${who.length ? `<b>${who.length}</b>` : ''}</button>`; }).join('');
+  $('#emojiGrid').onclick = e => { const b = e.target.closest('[data-pick]'); if (b) { $('#emojiDlg').close(); react(t, b.dataset.pick); } };
+  $('#emojiIn').value = ''; $('#emojiErr').hidden = true; $('#emojiDlg').showModal();
   $('#emojiForm').onsubmit = e => {
     e.preventDefault();
     const x = $('#emojiIn').value.trim();
@@ -592,6 +594,8 @@ async function react(t, x) {
   const r = SOCIAL.reacts[t] ||= {}; // affichage immédiat, le serveur confirme ensuite
   if (r[prefs?.name] === x) delete r[prefs.name]; else if (prefs) r[prefs.name] = x;
   paintSocial();
+  const btn = document.querySelector(`#feed .slide.active .social[data-s="${CSS.escape(t)}"] .react-btn`);
+  if (btn && r[prefs?.name] === x) burst(btn, x, 6); // l'emoji jaillit du bouton
   const res = await post({ d: current.date, theme: t, react: x });
   if (res) { SOCIAL.reacts = res.reacts; SOCIAL.reads = res.reads; paintSocial(); }
 }
@@ -617,7 +621,7 @@ function openSend(t) {
 }
 function paintStreak() {
   const n = SOCIAL.streak || 0;
-  if (n > (paintStreak.last ?? n)) { const s = $('#streak'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); sfx('streak'); }
+  if (n > (paintStreak.last ?? n)) { const s = $('#streak'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
   paintStreak.last = n;
   $('#streak').hidden = !n;
   $('#streak').innerHTML = `<i class="flame" aria-hidden="true">🔥</i>${n}`;
