@@ -161,8 +161,9 @@ function watchSlides() {
   $('#dots').innerHTML = slides.length > 1 ? slides.map(() => '<i></i>').join('') : '';
   slideObs?.disconnect();
   slideObs = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
+    if (e.intersectionRatio < .6) return; // la carte qui sort (encore à moitié visible) ne reprend pas la main
     const n = slides.indexOf(e.target);
+    if (e.target.classList.contains('active')) return;
     [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === n));
     slides.forEach((s, k) => s.classList.toggle('active', k === n));
     countUp(e.target.querySelector('.fig b'));
@@ -427,7 +428,7 @@ $('#feed').addEventListener('click', e => {
     const card = t.closest('.card'), open = card.classList.toggle('open');
     sfx('toggle');
     t.setAttribute('aria-expanded', open);
-    if (!open) card.scrollTo({ top: 0, behavior: 'smooth' }); // en refermant, on revient au début de la carte
+    card.scrollTo({ top: open ? card.clientHeight * .45 : 0, behavior: calm ? 'auto' : 'smooth' }); // à l'ouverture la suite remonte sous les yeux ; en refermant on revient au début
   }
 });
 
@@ -472,7 +473,7 @@ function sfx(kind) { // coupables dans le profil
     const name = BUF[kind] ? kind : 'react', buf = BUF[name]; if (!buf) return; // pas encore chargé : silence
     const src = AC.createBufferSource(), g = AC.createGain();
     src.buffer = buf; src.playbackRate.value = name === 'react' ? (RATE[kind] || 1.05) : 1;
-    g.gain.value = name === 'tab' ? .5 : .8;
+    g.gain.value = name === 'tab' ? .25 : .4; // discret
     src.connect(g).connect(AC.destination); src.start();
   } catch {}
 }
@@ -491,15 +492,17 @@ function burst(el, emoji, n = 5) { // l'emoji jaillit du bouton
   }
 }
 function countUp(b) { // le chiffre clé défile jusqu'à sa valeur
-  if (!b || calm || b.dataset.done) return;
-  const m = b.textContent.match(/^(\D*)(\d[\d.,]*(?:\s\d{3})*)(.*)$/); // « 1 200 € », « 2,32 M », « 13 sur 14 » if (!m) return;
+  if (!b || calm) return;
+  const orig = b.dataset.orig ||= b.textContent; // rejoué à chaque retour sur la carte
+  const m = orig.match(/^(\D*)(\d[\d.,]*(?:\s\d{3})*)(.*)$/); // « 1 200 € », « 2,32 M », « 13 sur 14 »
+  if (!m) return;
   const end = parseFloat(m[2].replace(/\s/g, '').replace(',', '.')); if (!isFinite(end)) return;
-  b.dataset.done = 1;
-  const dec = (m[2].split(/[.,]/)[1] || '').length, orig = b.textContent;
+  const run = b.dataset.run = (+b.dataset.run || 0) + 1; // un nouveau passage annule le précédent
+  const dec = (m[2].split(/[.,]/)[1] || '').length;
   b.textContent = m[1] + (0).toFixed(dec).replace('.', ',') + m[3]; // part de zéro…
-  setTimeout(() => { // …et défile une fois les textes affichés
+  setTimeout(() => { if (+b.dataset.run !== run) return; // …et défile une fois les textes affichés
     const t0 = performance.now();
-    const step = t => { const k = Math.min(1, (t - t0) / 900), v = end * (1 - Math.pow(1 - k, 3));
+    const step = t => { if (+b.dataset.run !== run) return; const k = Math.min(1, (t - t0) / 900), v = end * (1 - Math.pow(1 - k, 3));
       b.textContent = k < 1 ? m[1] + v.toFixed(dec).replace('.', ',') + m[3] : orig; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }, 500);

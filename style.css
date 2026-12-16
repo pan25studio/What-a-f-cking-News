@@ -248,7 +248,7 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .hint{bottom:calc(6px + env(safe-area-inset-bottom))}
 .dateline{font-size:clamp(26px,7vw,30px);margin-bottom:10px}
 /* carte fermée : tient dans l'écran, l'accroche prend la place qui reste (fondu si elle est coupée) ; ouverte : défile */
-.slide>.card:not(.open){display:flex;flex-direction:column;overflow:hidden}
+.slide>.card:not(.open){display:flex;flex-direction:column} /* reste une zone qui défile : iOS ne réactive pas le défilement si overflow passe de hidden à auto */
 .slide>.card:not(.open) .head,.slide>.card:not(.open) .credit-line{flex:none}
 .slide>.card:not(.open) .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .slide>.card:not(.open) .sum{flex:1 1 0;min-height:4.4em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 2.6em),transparent);mask-image:linear-gradient(#000 calc(100% - 2.6em),transparent)}
@@ -399,8 +399,6 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .meta .read-by{flex:none;justify-content:flex-start;padding:0 0 0 4px}
 .meta .read-by:empty{display:none}
 .meta .read-by i{border-color:rgba(0,0,0,.25)}
-/* carte fermée : jamais de défilement interne, le geste va toujours à la carte suivante */
-.slide>.card:not(.open){overflow:hidden}
 .slide>.card:not(.open):has(.bullets) .head.hero{min-height:min(23dvh,185px)}
 @media (max-height:740px){.slide>.card:not(.open) .info{display:none}}
 .slide>.card:not(.open):has(.bullets) .head.hero{min-height:min(20dvh,165px)}
