@@ -455,43 +455,55 @@ function tint(card, url) {
 }
 
 // ---------- petits sons ----------
-// Bruitages « physiques » fabriqués à la volée (bulle qui éclate, clic, battement, souffle, crépitement), sans fichier.
-let AC, NOISE;
-function noise() { // 1 s de bruit blanc, réutilisé
-  if (NOISE) return NOISE;
-  NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
-  const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  return NOISE;
+// Bruitages façon grandes apps sociales (style, pas copie) : très courts, doux, ronds, avec une pointe de « clic » tactile
+// et un soupçon de réverbération. Fabriqués à la volée, aucun fichier.
+let AC, OUT, NOISE;
+function audio() {
+  if (AC) return;
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  const dry = AC.createGain(), wet = AC.createGain(), rev = AC.createConvolver(), comp = AC.createDynamicsCompressor();
+  const ir = AC.createBuffer(2, AC.sampleRate * .35, AC.sampleRate); // petite pièce : la queue qui rend le son « réel »
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); }
+  rev.buffer = ir; dry.gain.value = .9; wet.gain.value = .16;
+  OUT = AC.createGain(); OUT.gain.value = .55;
+  OUT.connect(dry).connect(comp); OUT.connect(rev).connect(wet).connect(comp); comp.connect(AC.destination);
+  NOISE = AC.createBuffer(1, AC.sampleRate * .2, AC.sampleRate);
+  const n = NOISE.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
 }
-function pop(t, f0, f1, dur, vol) { // bulle : la hauteur chute très vite, comme une goutte ou un « plop »
+function tone(t, f0, f1, dur, vol, type = 'sine') { // note ronde avec glissé rapide
   const o = AC.createOscillator(), g = AC.createGain();
-  o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur * 1.6);
-  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur * 1.7);
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * .6);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(OUT); o.start(t); o.stop(t + dur + .02);
 }
-function hiss(t, dur, from, to, vol, q = 1.2) { // souffle filtré (clic, froissement, « whoosh »)
+function tick(t, vol = .12, freq = 4000) { // le « clic » tactile qui accompagne chaque geste
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-  s.buffer = noise(); f.type = 'bandpass'; f.Q.value = q;
-  f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .25); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  s.connect(f).connect(g).connect(AC.destination); s.start(t, Math.random() * .5); s.stop(t + dur);
+  s.buffer = NOISE; f.type = 'highpass'; f.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .018);
+  s.connect(f).connect(g).connect(OUT); s.start(t); s.stop(t + .03);
 }
+function swish(t, dur, vol) { // souffle qui monte
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = NOISE; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.4;
+  f.frequency.setValueAtTime(600, t); f.frequency.exponentialRampToValueAtTime(5000, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .5); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f).connect(g).connect(OUT); s.start(t); s.stop(t + dur);
+}
+const NOTE = { '😮': 784, '😂': 880, '🤔': 587, '😡': 392 }; // une note par réaction, gamme pentatonique (toujours juste)
 const SFX = {
-  '😮': t => { pop(t, 380, 900, .09, .22); hiss(t, .04, 3000, 2500, .05, 3); },            // bulle qui monte
-  '😂': t => [0, .08, .16].forEach((d, i) => pop(t + d, 700 - i * 90, 260, .06, .18)),       // trois petits rebonds
-  '🤔': t => { pop(t, 300, 220, .12, .2); },                                               // plop grave et lent
-  '😡': t => { pop(t, 160, 55, .14, .35); hiss(t, .09, 900, 300, .08, .8); },               // coup sourd
-  like: t => { pop(t, 120, 60, .08, .45); pop(t + .13, 100, 50, .09, .35); },               // « boum-boum » de cœur
-  off: t => hiss(t, .05, 2200, 1500, .06, 2),                                              // petit clic
-  send: t => hiss(t, .35, 500, 4000, .12, .9),                                             // « whoosh » de l'avion
-  streak: t => { for (let i = 0; i < 9; i++) hiss(t + Math.random() * .35, .03 + Math.random() * .03, 1500 + Math.random() * 3000, 900, .1, 4); }, // crépitement du feu
+  like: t => { tick(t, .1); tone(t, 520, 1040, .13, .32); tone(t + .005, 1040, 2080, .09, .06, 'triangle'); },   // « pop » montant, comme un cœur
+  off: t => { tick(t, .06, 3000); tone(t, 600, 420, .07, .12); },                                                // petit « tuc » descendant
+  send: t => { swish(t, .28, .14); tone(t + .2, 880, 880, .12, .14); tone(t + .28, 1318, 1318, .18, .12); },      // souffle puis « ding-dong » de confirmation
+  streak: t => [523, 659, 784, 1047].forEach((f, i) => tone(t + i * .07, f, f * 1.01, .22, .16, 'triangle')),     // petit arpège de succès
 };
 function sfx(kind) { // coupables dans le profil
   try {
     if (localStorage.getItem('wafn-mute')) return;
-    AC ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === 'suspended') AC.resume();
-    (SFX[kind] || (t => pop(t, 500, 300, .07, .18)))(AC.currentTime + .01); // emoji libre : une bulle neutre
+    audio(); if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime + .005;
+    if (SFX[kind]) return SFX[kind](t);
+    const f = NOTE[kind] || 659; // réaction : « bloop » rond sur sa note, emoji libre sur un mi
+    tick(t, .08); tone(t, f * .75, f, .12, .26); tone(t + .045, f * 1.5, f * 1.5, .08, .05, 'triangle');
   } catch {}
 }
 
