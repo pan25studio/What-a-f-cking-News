@@ -499,6 +499,8 @@ function countUp(b) { // le chiffre clé défile jusqu'à sa valeur
   const end = parseFloat(m[2].replace(/\s/g, '').replace(',', '.')); if (!isFinite(end)) return;
   const run = b.dataset.run = (+b.dataset.run || 0) + 1; // un nouveau passage annule le précédent
   const dec = (m[2].split(/[.,]/)[1] || '').length;
+  b.textContent = orig; b.style.minWidth = b.style.minHeight = ''; // la place du chiffre final est gardée : rien ne bouge autour
+  const r = b.getBoundingClientRect(); b.style.minWidth = r.width + 'px'; b.style.minHeight = r.height + 'px';
   b.textContent = m[1] + (0).toFixed(dec).replace('.', ',') + m[3]; // part de zéro…
   setTimeout(() => { if (+b.dataset.run !== run) return; // …et défile une fois les textes affichés
     const t0 = performance.now();
