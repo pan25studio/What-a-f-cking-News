@@ -437,12 +437,8 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 /* j'aime : sur la photo, à part des réactions */
 .slide .head h2{padding-right:52px}
 .like{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:0;min-width:44px;min-height:44px;color:#fff;font-weight:700;font-size:12px}
-.like .hrt::before{content:"🤍";font-size:26px;line-height:1;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));transition:transform .2s}
-.like[aria-pressed=true] .hrt::before{content:"❤️"}
 .like b{text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.like.pop .hrt::before{animation:likepop .55s cubic-bezier(.2,1.6,.4,1)}
 @keyframes likepop{0%{transform:scale(.6)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
-.heart::before{content:"❤️"}
 .heart{font-size:96px}
 
 /* ================= animations ================= */
@@ -548,7 +544,6 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .emoji-grid b{position:absolute;right:6px;bottom:4px;font:700 12px/1 system-ui,sans-serif;color:var(--muted)}
 
 /* j'aime : un cœur classique (contour blanc, rouge une fois aimé) */
-.like .hrt::before{content:none}
 .like .hrt svg{display:block;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:fill .2s,stroke .2s}
 .like[aria-pressed=true] .hrt svg{fill:#ff3b30;stroke:#ff3b30}
 .like.pop .hrt svg{animation:likepop .55s cubic-bezier(.2,1.6,.4,1)}
