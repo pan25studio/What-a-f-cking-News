@@ -455,20 +455,43 @@ function tint(card, url) {
 }
 
 // ---------- petits sons ----------
-let AC;
-const SFX = { '😮': [660, 880], '😂': [520, 780, 1040], '🤔': [440, 392], '😡': [220, 180], like: [740, 1110], off: [500, 380], send: [400, 1200], streak: [523, 659, 784, 1047] };
-function sfx(kind) { // synthétisés à la volée (aucun fichier) ; coupables dans le profil
+// Bruitages « physiques » fabriqués à la volée (bulle qui éclate, clic, battement, souffle, crépitement), sans fichier.
+let AC, NOISE;
+function noise() { // 1 s de bruit blanc, réutilisé
+  if (NOISE) return NOISE;
+  NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+  const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return NOISE;
+}
+function pop(t, f0, f1, dur, vol) { // bulle : la hauteur chute très vite, comme une goutte ou un « plop »
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur * 1.6);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur * 1.7);
+}
+function hiss(t, dur, from, to, vol, q = 1.2) { // souffle filtré (clic, froissement, « whoosh »)
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = noise(); f.type = 'bandpass'; f.Q.value = q;
+  f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .25); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f).connect(g).connect(AC.destination); s.start(t, Math.random() * .5); s.stop(t + dur);
+}
+const SFX = {
+  '😮': t => { pop(t, 380, 900, .09, .22); hiss(t, .04, 3000, 2500, .05, 3); },            // bulle qui monte
+  '😂': t => [0, .08, .16].forEach((d, i) => pop(t + d, 700 - i * 90, 260, .06, .18)),       // trois petits rebonds
+  '🤔': t => { pop(t, 300, 220, .12, .2); },                                               // plop grave et lent
+  '😡': t => { pop(t, 160, 55, .14, .35); hiss(t, .09, 900, 300, .08, .8); },               // coup sourd
+  like: t => { pop(t, 120, 60, .08, .45); pop(t + .13, 100, 50, .09, .35); },               // « boum-boum » de cœur
+  off: t => hiss(t, .05, 2200, 1500, .06, 2),                                              // petit clic
+  send: t => hiss(t, .35, 500, 4000, .12, .9),                                             // « whoosh » de l'avion
+  streak: t => { for (let i = 0; i < 9; i++) hiss(t + Math.random() * .35, .03 + Math.random() * .03, 1500 + Math.random() * 3000, 900, .1, 4); }, // crépitement du feu
+};
+function sfx(kind) { // coupables dans le profil
   try {
     if (localStorage.getItem('wafn-mute')) return;
     AC ||= new (window.AudioContext || window.webkitAudioContext)();
-    const notes = SFX[kind] || [600, 900], t0 = AC.currentTime;
-    notes.forEach((f, i) => {
-      const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * .06;
-      o.type = kind === '😡' ? 'square' : 'sine'; o.frequency.setValueAtTime(f, t);
-      o.frequency.exponentialRampToValueAtTime(f * (kind === 'off' ? .8 : 1.12), t + .12);
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(kind === '😡' ? .05 : .12, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .18);
-      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .2);
-    });
+    if (AC.state === 'suspended') AC.resume();
+    (SFX[kind] || (t => pop(t, 500, 300, .07, .18)))(AC.currentTime + .01); // emoji libre : une bulle neutre
   } catch {}
 }
 

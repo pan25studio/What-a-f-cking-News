@@ -503,3 +503,10 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .slide>.card .head.hero .cat{color:color-mix(in oklab,var(--p) 72%,#000)}
 .credit-line{display:block;text-overflow:ellipsis}
 .pos{display:inline-block}
+
+/* emojis : rendu Apple sur iPhone/Mac, sinon celui du téléphone */
+.reacts button,.fly,.heart,.like .hrt,.flame,.emoji-form input{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* carte fermée : « Lire la suite » et les réactions collés en bas, sans grand vide dessous */
+.slide>.card:not(.open) .body{padding-bottom:12px}
+.slide>.card:not(.open) .toggle{margin-top:auto}
+.slide>.card:not(.open) .info{margin-bottom:10px}
