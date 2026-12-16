@@ -272,9 +272,16 @@ async function enablePush() {
       ? "Ajoute d'abord l'app à ton écran d'accueil (bouton Partager → « Sur l'écran d'accueil »), ouvre-la depuis l'icône, puis touche à nouveau la cloche."
       : "Ton navigateur ne permet pas les notifications. Essaie depuis l'app installée sur l'écran d'accueil.");
   }
-  if (await paintBell()) return info('Notifications activées', 'Tu reçois une notification chaque matin dès que tes news sont prêtes. Pour les couper : Réglages du téléphone → Notifications → What a f*cking-News.');
+  const ios = /iPhone|iPad/.test(navigator.userAgent);
+  const where = ios ? 'Ouvre Réglages → Notifications → What a f*cking-News, puis active « Autoriser les notifications ».'
+    : "Appuie longuement sur l'icône de l'app → Infos sur l'appli → Notifications, puis active-les.";
+  if (!('Notification' in window)) return info('Notifications', "Ajoute d'abord l'app à ton écran d'accueil, ouvre-la depuis l'icône, puis touche à nouveau ce bouton.");
+  // une page web ne peut pas ouvrir les Réglages du téléphone : si l'accès a été refusé une fois, seul ce chemin le rétablit
+  if (Notification.permission === 'denied') return info('Notifications bloquées', where);
   try {
-    if (await Notification.requestPermission() !== 'granted') return info('Notifications refusées', 'Tu peux les autoriser plus tard dans les réglages du téléphone, rubrique Notifications.');
+    // demandé tout de suite, dans le geste : sur iPhone, la moindre attente avant fait échouer la demande sans rien afficher
+    if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') return info('Notifications refusées', where);
+    if (await paintBell()) return info('Notifications activées', 'Tu reçois une notification chaque matin dès que tes news sont prêtes. Pour les couper : ' + where.replace('active « Autoriser les notifications »', 'désactive-les').replace('puis active-les', 'puis coupe-les'));
     const reg = await navigator.serviceWorker.ready;
     const { pub } = await getJSON('api/push');
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(pub) });
