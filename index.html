@@ -23,10 +23,10 @@
 { let n = ''; try { n = JSON.parse(localStorage.getItem('lefil-prefs'))?.name || ''; } catch {}
   const e = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const words = ['Hello' + (n ? '' : ','), ...(n ? [{ nm: n + ',' }] : []), 'prêt', 'pour', 'tes', 'news', '?'];
-  // le pseudo en bleu, qui sautille ; le reste apparaît mot par mot
+  // le pseudo en bleu, lettre par lettre en vague ; le reste apparaît mot par mot
   document.getElementById('splashText').innerHTML = words.map((w, i) => typeof w === 'string'
     ? `<span style="--d:${i * 110}ms">${e(w)}</span>`
-    : `<span class="nm" style="--d:${i * 110}ms"><i>${e(w.nm.slice(0, -1))}</i>,</span>`).join(' '); }
+    : `<span class="nm" style="--d:${i * 110}ms">${[...w.nm.slice(0, -1)].map((c, k) => `<i style="--k:${k}">${c === ' ' ? '&nbsp;' : e(c)}</i>`).join('')},</span>`).join(' '); }
 </script>
 <header class="top">
   <div class="bar">
