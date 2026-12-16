@@ -506,6 +506,30 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 /* emojis : rendu Apple sur iPhone/Mac, sinon celui du téléphone */
 .reacts button,.fly,.heart,.like .hrt,.flame,.emoji-form input{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 /* carte fermée : « Lire la suite » et les réactions collés en bas, sans grand vide dessous */
-.slide>.card:not(.open) .body{padding-bottom:12px}
+
 .slide>.card:not(.open) .toggle{margin-top:auto}
 .slide>.card:not(.open) .info{margin-bottom:10px}
+
+/* en-tête compact : petite date, puis filtres + série + profil sur une seule ligne ; les cartes gagnent la place */
+.top{padding:calc(env(safe-area-inset-top) + 6px) var(--pad) 10px}
+.top .dateline{max-width:680px;margin:0 auto 6px;font-size:13px;line-height:1.25;font-weight:600;letter-spacing:0;color:var(--muted)}
+.top .bar{gap:8px;align-items:center}
+.top .seg-row{flex:1;min-width:0;margin:0}
+.top .chips button{padding:8px 4px;font-size:14px}
+.top .streak{margin:0 0 0 auto;min-height:36px;padding:0 10px;font-size:14px}
+.top .me-btn{width:36px;height:36px;margin:0;font-size:15px}
+/* plus d'air en hauteur entre le texte et les bords de la carte */
+.slide .body{padding-top:16px}
+.slide .credit-line{margin-top:12px}
+
+/* fil horizontal : on glisse de gauche à droite entre les news, de haut en bas pour lire la news entière */
+.feed{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.feed::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:center}
+.slide>.card{overflow-y:auto;overscroll-behavior-y:contain}
+.slide>.card .body{padding-bottom:0}
+/* réactions toujours visibles en bas de la carte, avec de l'air autour */
+.slide .social{position:sticky;bottom:0;z-index:2;margin:22px calc(-1 * var(--pad)) 0;padding:18px var(--pad) 22px;background:linear-gradient(to bottom,transparent,var(--pdd) 18px)}
+.dots{display:none}
+.hint{animation-name:nudge-x}
+@keyframes nudge-x{50%{transform:translateX(-6px)}}

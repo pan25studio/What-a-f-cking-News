@@ -29,14 +29,12 @@
     : `<span class="nm" style="--d:${i * 110}ms">${[...w.nm.slice(0, -1)].map((c, k) => `<i style="--k:${k}">${c === ' ' ? '&nbsp;' : e(c)}</i>`).join('')},</span>`).join(' '); }
 </script>
 <header class="top">
+  <h1 class="dateline"><span id="dateline" aria-live="polite"></span></h1>
   <div class="bar">
-    <div>
-      <p class="logo">What a f*cking-News</p>
-      <h1 class="dateline"><span id="dateline" aria-live="polite"></span> <button class="streak" id="streak" hidden></button></h1>
-    </div>
+    <div class="seg-row" id="segRow"><nav class="chips" id="chips" aria-label="Filtrer les news"></nav></div>
+    <button class="streak" id="streak" hidden></button>
     <button class="me-btn" id="meBtn" aria-label="Mon profil et réglages" aria-haspopup="dialog"></button>
   </div>
-  <div class="seg-row" id="segRow"><nav class="chips" id="chips" aria-label="Filtrer les news"></nav></div>
 </header>
 
 <p class="offline" id="offline" hidden>Hors ligne · tu lis l'édition enregistrée</p>

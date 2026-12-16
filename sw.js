@@ -1,5 +1,5 @@
 // Coquille en cache pour l'ouverture hors ligne ; données toujours récupérées en priorité sur le réseau.
-const CACHE = 'wafn-v11';
+const CACHE = 'wafn-v12';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'sfx/like.mp3', 'sfx/react.mp3', 'sfx/off.mp3', 'sfx/send.mp3', 'sfx/streak.mp3', 'sfx/toggle.mp3', 'sfx/tab.mp3'];
 
 self.addEventListener('install', e => {
@@ -11,7 +11,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.destination === 'image' && url.origin !== location.origin) { // photos : cache d'abord, pour lire hors ligne
-    return e.respondWith(caches.open(CACHE + '-img').then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { c.put(e.request, r.clone()); return r; }))));
+    // en mode CORS pour voir le statut : une erreur (ex. 429 de Wikimedia) n'est jamais gardée, sinon la photo resterait cassée jusqu'au vidage du cache
+    const req = new Request(e.request.url, { mode: 'cors', credentials: 'omit' });
+    return e.respondWith(caches.open(CACHE + '-img').then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })
+      .catch(() => fetch(e.request))))); // site sans CORS : la photo s'affiche, sans cache
   }
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('/api/admin')) return; // données admin jamais en cache
   e.respondWith(

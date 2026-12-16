@@ -90,9 +90,9 @@ function card(it, i) {
   const host = it.media_url ? new URL(it.media_url).hostname.replace(/^www\./, '') : '';
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
   const ext = (u, label) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${label}</a>`;
-  return `<section class="slide"><article class="card" style="--i:${i};--p:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
+  return `<section class="slide"><article class="card open" style="--i:${i};--p:var(--g${GROUP[it.theme] ?? 0})" data-theme="${esc(it.theme)}">
     <div class="head${im ? ' hero' : ''}">
-      ${im ? `<img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="this.closest('.head').classList.remove('hero');this.remove()">` : ''}
+      ${im ? `<img src="${safeUrl(im.url)}" alt="${esc(im.alt)}" loading="lazy" decoding="async" onerror="if(!this.dataset.retry){this.dataset.retry=1;setTimeout(()=>this.src=this.src,2500)}else{this.closest('.head').classList.remove('hero');this.remove()}">` : ''}
       <div class="meta"><span class="cat">${esc(THEMES[it.theme] || it.theme)}</span>${readersBtn(it.theme)}<span class="read-by" role="img" data-s="${esc(it.theme)}"></span>${it.theme === prefs?.gold ? `<span class="badge gold" title="Ta catégorie d'or" aria-label="Ta catégorie d'or">${STAR}</span>` : it.common ? `<span class="badge une" title="À la une pour tous" aria-label="À la une pour tous">${FLAME}</span>` : ''}</div>
       <h2>${esc(it.title)}</h2>
       <button class="like" data-like="${esc(it.theme)}" aria-pressed="false" aria-label="J'aime"><span class="hrt" aria-hidden="true"></span><b></b></button>
@@ -114,10 +114,9 @@ function card(it, i) {
         <div class="src"><h4>Sources</h4><ul>${(it.sources || []).map(x => `<li>${ext(x.url, esc(x.name))}</li>`).join('')}</ul>
         ${ch ? '<p class="credit">Graphique réalisé à partir des données des sources citées.</p>' : ''}</div>
       </div>
-      <button class="toggle" aria-expanded="false" aria-controls="more-${i}"><span class="open-l">Lire la suite · ${readTime(it)} min</span><span class="close-l">Réduire</span></button>
       <div class="social" data-s="${esc(it.theme)}"></div>
     </div>
-  </article>${i === 0 ? '<p class="hint" aria-hidden="true">Glisse vers le haut pour la suite</p>' : ''}</section>`;
+  </article>${i === 0 ? '<p class="hint" aria-hidden="true">Glisse vers la gauche pour la news suivante</p>' : ''}</section>`;
 }
 
 function renderChips() {
@@ -138,7 +137,7 @@ function renderFeed(data) {
   feed.innerHTML = items.length ? items.map(card).join('') + endSlide()
     : `<p class="empty">Rien dans tes catégories pour cette édition.<br>Chaque matin à 6h30, tu reçois ta catégorie d'or et 4 catégories « À la une », tirées au sort parmi les 5 plus suivies.<br><button class="pill" data-show-all>Voir toute l'édition</button></p>`;
   feed.setAttribute('aria-busy', 'false');
-  feed.scrollTop = 0;
+  feed.scrollLeft = 0;
   watchSlides(); paintSocial();
   data.items.forEach(it => { if (it.image?.url) new Image().src = it.image.url; }); // passe par le service worker : photos dispo hors ligne
   document.querySelectorAll('#feed .card[data-theme]').forEach(c => { const im = c.querySelector('.head img'); if (im) tint(c, im.getAttribute('src')); });
@@ -169,7 +168,7 @@ function watchSlides() {
     countUp(e.target.querySelector('.fig b'));
     if (n > 0) try { localStorage.setItem('wafn-swiped', '1'); document.body.classList.add('swiped'); } catch {}
     const t = e.target.querySelector('.card[data-theme]')?.dataset.theme;
-    if (t) setTimeout(() => { if (slides[n]?.isConnected && Math.abs(slides[n].getBoundingClientRect().top - $('#feed').getBoundingClientRect().top) < 40) markRead(t); }, 2000);
+    if (t) setTimeout(() => { if (slides[n]?.isConnected && Math.abs(slides[n].getBoundingClientRect().left - $('#feed').getBoundingClientRect().left) < 40) markRead(t); }, 2000);
   }), { root: $('#feed'), threshold: .6 });
   slides.forEach(s => slideObs.observe(s));
 }
@@ -423,13 +422,6 @@ $('#feed').addEventListener('click', e => {
   const sb = e.target.closest('[data-send]'); if (sb) return openSend(sb.dataset.send);
   const r = e.target.closest('.readers');
   if (r) return showReaders(r.dataset.r);
-  const t = e.target.closest('.toggle');
-  if (t) {
-    const card = t.closest('.card'), open = card.classList.toggle('open');
-    sfx('toggle');
-    t.setAttribute('aria-expanded', open);
-    card.scrollTo({ top: open ? card.clientHeight * .45 : 0, behavior: calm ? 'auto' : 'smooth' }); // à l'ouverture la suite remonte sous les yeux ; en refermant on revient au début
-  }
 });
 
 // fin de l'écran d'accueil : on laisse l'animation se jouer, puis fondu
