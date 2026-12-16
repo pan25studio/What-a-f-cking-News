@@ -86,6 +86,16 @@ const readersBtn = t => {
   return n ? `<button class="readers" data-r="${esc(t)}" aria-haspopup="dialog" aria-label="${n} lecteur${n > 1 ? 's' : ''}, voir qui">${PEOPLE}${n}</button>` : '';
 };
 
+// Le texte entrecoupé des encadrés (chiffre clé, graphique, deux points de vue), répartis entre les paragraphes plutôt qu'empilés à la fin.
+function flow(paras, boxes) {
+  boxes = boxes.filter(Boolean);
+  const at = boxes.map((_, k) => Math.max(1, Math.round((k + 1) * paras.length / (boxes.length + 1)))); // après quel paragraphe
+  let out = '';
+  paras.forEach((p, n) => { out += `<p>${esc(p)}</p>`; boxes.forEach((b, k) => { if (at[k] === n + 1) out += b; }); });
+  boxes.forEach((b, k) => { if (at[k] > paras.length) out += b; });
+  return out || boxes.join('');
+}
+
 function card(it, i) {
   const host = it.media_url ? new URL(it.media_url).hostname.replace(/^www\./, '') : '';
   const im = it.image, ch = it.chart && CHARTS[it.chart.kind] ? it.chart : null;
@@ -103,13 +113,10 @@ function card(it, i) {
       ${it.bullets?.length ? `<ul class="bullets">${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
       <p class="sum">${esc(it.body[0])}</p>
       ${it.sources?.length ? `<p class="src-line"><span>Sources</span>${it.sources.slice(0, 3).map(x => ext(x.url, esc(x.name))).join('')}</p>` : ''}
-      <div class="more" id="more-${i}">${it.body.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
-      <div class="info">
-        <div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div>
-      </div>
-      <div class="more">
-        ${it.views?.length === 2 ? `<div class="views"><h4>Deux points de vue</h4>${it.views.map(v => `<div><b>${esc(v.who)}</b><p>${esc(v.text)}</p></div>`).join('')}</div>` : ''}
-        ${ch ? `<div class="info chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>` : ''}
+      <div class="more">${flow(it.body.slice(1), [
+        `<div class="info"><div class="fig"><b>${esc(it.figure.value)}</b><span>${esc(it.figure.label)}</span>${ext(it.figure.source.url, 'Source : ' + esc(it.figure.source.name))}</div></div>`,
+        ch && `<div class="info chart"><p class="chart-cap">${esc(ch.caption)}</p>${CHARTS[ch.kind](ch)}</div>`,
+        it.views?.length === 2 && `<div class="views"><h4>Deux points de vue</h4>${it.views.map(v => `<div><b>${esc(v.who)}</b><p>${esc(v.text)}</p></div>`).join('')}</div>`])}
         ${it.media_url ? `<div class="links">${ext(it.media_url, 'Voir les photos sur ' + esc(host) + ' ↗').replace('<a ', '<a class="pill" ')}</div>` : ''}
         <div class="src"><h4>Sources</h4><ul>${(it.sources || []).map(x => `<li>${ext(x.url, esc(x.name))}</li>`).join('')}</ul>
         ${ch ? '<p class="credit">Graphique réalisé à partir des données des sources citées.</p>' : ''}</div>

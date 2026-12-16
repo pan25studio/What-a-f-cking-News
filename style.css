@@ -533,3 +533,5 @@ svg .ln.hl{stroke:var(--c)} svg .pt{fill:color-mix(in srgb,var(--c) 30%,var(--ca
 .dots{display:none}
 .hint{animation-name:nudge-x}
 @keyframes nudge-x{50%{transform:translateX(-6px)}}
+/* encadrés glissés dans le texte : de l'air au-dessus et en dessous */
+.slide .more>.info,.slide .more>.views{margin:26px 0 10px}
