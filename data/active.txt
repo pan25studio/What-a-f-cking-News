@@ -1,14 +1,13 @@
-# date: 2026-12-17
+# date: 2026-12-18
 # lecteurs: 7
-# en pause (absents > 3 jours): 0
+# en pause (absents > 3 jours): 1
 ia 6 or
 international 3 or
 medecine 2 or
-chine-asie 1 or
 theatre-danse 1 or
 jardin 1 or
 lois-absurdes 1 or
-societe 2 tirage
 nba 4 tirage
+basket-fr 3 tirage
 politique-fr 2 tirage
-deces 2 tirage
+societe 2 tirage
