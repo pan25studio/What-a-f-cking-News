@@ -1,9 +1,8 @@
-# date: 2026-12-20
+# date: 2026-12-21
 # lecteurs: 7
-# en pause (absents > 3 jours): 5
-ia 6 or
+# en pause (absents > 3 jours): 6
 international 3 or
-basket-fr 3 tirage
 nba 4 tirage
-deces 2 tirage
+basket-fr 3 tirage
 politique-fr 2 tirage
+ia 6 tirage
