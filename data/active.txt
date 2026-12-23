@@ -1,7 +1,7 @@
-# date: 2026-12-22
+# date: 2026-12-23
 # lecteurs: 7
 # en pause (absents > 3 jours): 7
-deces 2 tirage
 nba 4 tirage
-basket-fr 3 tirage
+international 3 tirage
 ia 6 tirage
+deces 2 tirage
