@@ -1,8 +1,8 @@
-# date: 2026-12-27
+# date: 2026-12-28
 # lecteurs: 7
 # en pause (absents > 3 jours): 6
 lois-absurdes 1 or
-international 3 tirage
 nba 4 tirage
 basket-fr 3 tirage
 ia 6 tirage
+international 3 tirage
