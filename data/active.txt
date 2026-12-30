@@ -1,8 +1,7 @@
-# date: 2026-12-29
+# date: 2026-12-30
 # lecteurs: 7
-# en pause (absents > 3 jours): 6
-lois-absurdes 1 or
+# en pause (absents > 3 jours): 7
 deces 2 tirage
-ia 6 tirage
-nba 4 tirage
+international 3 tirage
 basket-fr 3 tirage
+nba 4 tirage
